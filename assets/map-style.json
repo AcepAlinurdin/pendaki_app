@@ -1,0 +1,34 @@
+{
+  "version": 8,
+  "name": "Pendaki 3D",
+  "sources": {
+    "osm": {
+      "type": "raster",
+      "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 19,
+      "attribution": "© OpenStreetMap contributors"
+    }
+  },
+  "layers": [
+    {
+      "id": "osm-layer",
+      "type": "raster",
+      "source": "osm",
+      "minzoom": 0,
+      "maxzoom": 22
+    }
+  ],
+  "terrain": {
+    "source": "dem",
+    "exaggeration": 1.5
+  },
+  "sky": {
+    "sky-color": "#b8d4f0",
+    "horizon-color": "#f0e8d0",
+    "horizon-fog-blend": 0.5,
+    "fog-color": "#d8e8f8",
+    "fog-ground-blend": 0.3
+  }
+}
