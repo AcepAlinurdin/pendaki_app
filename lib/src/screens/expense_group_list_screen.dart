@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models.dart';
 import '../theme.dart';
+import '../widgets/app_widgets.dart';
 import 'expense_group_detail_screen.dart';
 
 const _storageKey = 'expense_groups';
@@ -85,8 +86,9 @@ class _ExpenseGroupListScreenState extends State<ExpenseGroupListScreen> {
               child: const Text('Batal')),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Hapus',
-                  style: TextStyle(color: Color(0xFFFF3B30)))),
+              child: Text('Hapus',
+                  style: TextStyle(
+                      color: ThemeController.instance.theme.notification))),
         ],
       ),
     );
@@ -107,8 +109,9 @@ class _ExpenseGroupListScreenState extends State<ExpenseGroupListScreen> {
         backgroundColor: t.background,
         foregroundColor: t.text,
         elevation: 0,
+        centerTitle: false,
         title: Text('Iuran',
-            style: TextStyle(fontWeight: FontWeight.bold, color: t.text)),
+            style: t.title(20)),
       ),
       body: SafeArea(
         child: Column(
@@ -156,37 +159,18 @@ class _ExpenseGroupListScreenState extends State<ExpenseGroupListScreen> {
             ),
             Expanded(
               child: groups.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(40),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.payments,
-                                color: t.textSecondary, size: 60),
-                            const SizedBox(height: 20),
-                            Text('Belum ada grup iuran.',
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: t.textSecondary),
-                                textAlign: TextAlign.center),
-                            const SizedBox(height: 10),
-                            Text(
-                                'Buat grup untuk mulai mencatat dan membagi pengeluaran pendakian.',
-                                style: TextStyle(
-                                    fontSize: 14, color: t.textSecondary),
-                                textAlign: TextAlign.center),
-                          ],
-                        ),
-                      ),
+                  ? const EmptyState(
+                      icon: Icons.payments_outlined,
+                      title: 'Belum ada grup iuran',
+                      message:
+                          'Buat grup untuk mulai mencatat dan membagi pengeluaran pendakian.',
                     )
                   : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                       itemCount: sorted.length,
                       itemBuilder: (context, i) {
                         final item = sorted[i];
-                        return GestureDetector(
+                        return AppCard(
                           onTap: () {
                             Navigator.push(
                               context,
@@ -196,71 +180,60 @@ class _ExpenseGroupListScreenState extends State<ExpenseGroupListScreen> {
                               ),
                             ).then((_) => loadGroups());
                           },
-                          child: Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: t.card,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: t.border),
-                            ),
-                            child: Column(
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Expanded(
-                                      child: Row(
-                                        children: [
-                                          Expanded(
-                                            child: Text(item.name,
-                                                style: TextStyle(
-                                                    fontSize: 17,
-                                                    fontWeight:
-                                                        FontWeight.bold,
-                                                    color: t.text)),
-                                          ),
-                                          Icon(Icons.chevron_right,
-                                              color: t.textSecondary,
-                                              size: 18),
-                                        ],
-                                      ),
-                                    ),
-                                    GestureDetector(
-                                      onTap: () => deleteGroup(item.id),
-                                      child: Icon(Icons.delete_outline,
-                                          color: t.notification, size: 18),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 12),
-                                Row(
-                                  children: [
-                                    _stat(t, Icons.groups,
-                                        '${item.members.length} anggota'),
-                                    const SizedBox(width: 16),
-                                    _stat(t, Icons.receipt_long,
-                                        '${item.expenses.length} pengeluaran'),
-                                    const SizedBox(width: 16),
-                                    Row(
+                          margin: const EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Row(
                                       children: [
-                                        Icon(Icons.payments,
-                                            color: t.accent, size: 14),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                            formatRupiah(
-                                                getTotalExpense(item)),
-                                            style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: t.accent)),
+                                        Expanded(
+                                          child: Text(item.name,
+                                              style: t.title(16)),
+                                        ),
+                                        Icon(Icons.chevron_right,
+                                            color: t.textSecondary,
+                                            size: 18),
                                       ],
                                     ),
-                                  ],
-                                ),
-                              ],
-                            ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () => deleteGroup(item.id),
+                                    child: Icon(Icons.delete_outline,
+                                        color: t.notification, size: 18),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  _stat(t, Icons.groups,
+                                      '${item.members.length} anggota'),
+                                  const SizedBox(width: 16),
+                                  _stat(t, Icons.receipt_long,
+                                      '${item.expenses.length} pengeluaran'),
+                                  const Spacer(),
+                                  Row(
+                                    children: [
+                                      Icon(Icons.payments,
+                                          color: t.accent, size: 14),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                          formatRupiah(
+                                              getTotalExpense(item)),
+                                          style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w800,
+                                              color: t.accent)),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         );
                       },

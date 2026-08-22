@@ -18,27 +18,29 @@ class JejakApp extends StatelessWidget {
       builder: (context, _) {
         final t = ThemeController.instance.theme;
         return MaterialApp(
-          title: 'Jejak',
-          debugShowCheckedModeBanner: false,
-          themeMode: t.isDark ? ThemeMode.dark : ThemeMode.light,
-          darkTheme: ThemeData(
-            brightness: Brightness.dark,
-            scaffoldBackgroundColor: t.background,
-            colorScheme: ColorScheme.dark(
-              primary: t.primary,
-              secondary: t.accent,
-              surface: t.card,
-            ),
-          ),
-          theme: ThemeData(
-            brightness: Brightness.light,
-            scaffoldBackgroundColor: t.background,
-            colorScheme: ColorScheme.light(
-              primary: t.primary,
-              secondary: t.accent,
-              surface: t.card,
-            ),
-          ),
+                  title: 'Jejak',
+                  debugShowCheckedModeBanner: false,
+                  themeMode: t.isDark ? ThemeMode.dark : ThemeMode.light,
+                  darkTheme: ThemeData(
+                    fontFamily: 'PlusJakartaSans',
+                    brightness: Brightness.dark,
+                    scaffoldBackgroundColor: t.background,
+                    colorScheme: ColorScheme.dark(
+                      primary: t.primary,
+                      secondary: t.accent,
+                      surface: t.card,
+                    ),
+                  ),
+                  theme: ThemeData(
+                    fontFamily: 'PlusJakartaSans',
+                    brightness: Brightness.light,
+                    scaffoldBackgroundColor: t.background,
+                    colorScheme: ColorScheme.light(
+                      primary: t.primary,
+                      secondary: t.accent,
+                      surface: t.card,
+                    ),
+                  ),
           home: const HomeShell(),
         );
       },

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/mountain_pack.dart';
 import '../services/mountains.dart';
 import '../theme.dart';
+import '../widgets/app_widgets.dart';
 import 'mountain_map_screen.dart';
 
 /// Tab "Peta Gunung": katalog gunung Indonesia per provinsi.
@@ -20,6 +21,7 @@ class MountainListScreen extends StatefulWidget {
 
 class _MountainListScreenState extends State<MountainListScreen> {
   final ThemeController theme = ThemeController.instance;
+  bool _kustomExpanded = true; // dropdown daftar gunung kustom
   List<MountainGroup>? groups;
   final Map<String, MountainPackStatus> statuses = {};
   final List<MyArea> myAreas = [];
@@ -86,6 +88,9 @@ class _MountainListScreenState extends State<MountainListScreen> {
   /// Download peta area sekitar posisi GPS (yang tidak ada di katalog gunung).
   Future<void> downloadMyArea() async {
     if (_addingArea) return; // proteksi double-klik
+    // Kalau dropdown sedang minimize, buka dulu biar progress & daftar
+    // area terlihat (bug: terlihat "tidak berfungsi" saat collapsed).
+    if (!_kustomExpanded) setState(() => _kustomExpanded = true);
     setState(() => _addingArea = true);
     try {
       var perm = await Geolocator.checkPermission();
@@ -183,8 +188,8 @@ class _MountainListScreenState extends State<MountainListScreen> {
               child: const Text('Batal')),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Hapus',
-                  style: TextStyle(color: Color(0xFFFF3B30)))),
+              child: Text('Hapus',
+                  style: TextStyle(color: ThemeController.instance.theme.notification))),
         ],
       ),
     );
@@ -238,9 +243,13 @@ class _MountainListScreenState extends State<MountainListScreen> {
                 minHeight: 8,
               ),
               const SizedBox(height: 8),
-              Text('${p.done} / ${p.total}',
-                  style:
-                      TextStyle(fontSize: 12, color: theme.theme.textSecondary)),
+              Text(
+                p.total > 0
+                    ? '${(p.done / p.total * 100).round().clamp(0, 100)}%'
+                    : '...',
+                style:
+                    TextStyle(fontSize: 12, color: theme.theme.textSecondary),
+              ),
               const SizedBox(height: 8),
               const Text(
                   'Download sekali, peta jalan offline selamanya (~2-5 MB).',
@@ -351,55 +360,157 @@ class _MountainListScreenState extends State<MountainListScreen> {
   Widget build(BuildContext context) {
     final t = theme.theme;
     final filtered = _filtered;
+    final totalMountains =
+        groups?.fold<int>(0, (s, g) => s + g.mountains.length) ?? 0;
+    final totalProvinces = groups?.length ?? 0;
     return Scaffold(
       backgroundColor: t.background,
-      appBar: AppBar(
-        backgroundColor: t.background,
-        foregroundColor: t.text,
-        title: Text('Peta Gunung',
-            style: TextStyle(fontWeight: FontWeight.bold, color: t.text)),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: TextField(
-              controller: _searchCtrl,
-              style: TextStyle(color: t.text),
-              decoration: InputDecoration(
-                hintText: 'Cari gunung / provinsi...',
-                hintStyle: TextStyle(color: t.textSecondary),
-                prefixIcon: Icon(Icons.search, color: t.textSecondary),
-                filled: true,
-                fillColor: t.card,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: t.border),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: t.border),
-                ),
-              ),
-              onChanged: (v) => setState(() => _query = v),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: groups == null
-                ? const Center(child: CircularProgressIndicator())
-                : filtered.isEmpty
-                    ? Center(
-                        child: Text('Gunung tidak ditemukan.',
-                            style: TextStyle(color: t.textSecondary)))
-                    : ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+      body: groups == null
+          ? const Center(child: CircularProgressIndicator())
+          : filtered.isEmpty
+              ? const EmptyState(
+                  icon: Icons.landscape_outlined,
+                  title: 'Gunung tidak ditemukan',
+                  message: 'Coba kata kunci lain atau nama provinsi.',
+                )
+              : ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    _buildHero(t, totalMountains, totalProvinces),
+                    // Beri jarak lebih lega dari search pill
+                    Transform.translate(
+                      offset: const Offset(0, 8),
+                      child: Padding(
+                        padding:
+                            const EdgeInsets.symmetric(horizontal: 16),
+                        child: _myAreasCard(t),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+                      child: Column(
                         children: [
-                          _myAreasCard(t),
-                          const SizedBox(height: 8),
                           for (final g in filtered) _provinceSection(g),
                         ],
                       ),
+                    ),
+                  ],
+                ),
+    );
+  }
+
+  /// Hero header imersif: gradien hutan + siluet gunung + wordmark +
+  /// statistik + pencarian (search pill putih di dalam hero).
+  Widget _buildHero(AppTheme t, int totalMountains, int totalProvinces) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.primary, AppColors.primaryDark],
+        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: MountainBackdrop(
+              height: 150,
+              layers: [
+                AppColors.primaryDark.withValues(alpha: 0.55),
+                Colors.white.withValues(alpha: 0.05),
+                Colors.white.withValues(alpha: 0.10),
+              ],
+            ),
+          ),
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Text('JEJAK',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 4)),
+                      const Spacer(),
+                      Text(
+                          '$totalMountains gunung · $totalProvinces provinsi',
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.7),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  const Text('Jelajahi Gunung\nIndonesia',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 27,
+                          height: 1.08,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.5)),
+                  const SizedBox(height: 8),
+                  Text('Unduh peta offline & catat perjalananmu.',
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.7),
+                          fontSize: 13)),
+                  const SizedBox(height: 18),
+                  // Search pill putih (teks gelap tetap di mode gelap)
+                  TextField(
+                    controller: _searchCtrl,
+                    style: const TextStyle(color: Color(0xFF161B17)),
+                    decoration: InputDecoration(
+                      hintText: 'Cari gunung atau provinsi...',
+                      hintStyle:
+                          const TextStyle(color: Color(0xFF8A918B)),
+                      prefixIcon: const Icon(Icons.search,
+                          color: Color(0xFF8A918B)),
+                      suffixIcon: _query.isEmpty
+                          ? null
+                          : GestureDetector(
+                              onTap: () {
+                                _searchCtrl.clear();
+                                setState(() => _query = '');
+                              },
+                              child: const Icon(Icons.close,
+                                  color: Color(0xFF8A918B), size: 18),
+                            ),
+                      filled: true,
+                      fillColor: Colors.white,
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      border: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(AppRadii.pill),
+                        borderSide: BorderSide.none,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(AppRadii.pill),
+                        borderSide: BorderSide.none,
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(AppRadii.pill),
+                        borderSide:
+                            const BorderSide(color: AppColors.accent, width: 2),
+                      ),
+                    ),
+                    onChanged: (v) => setState(() => _query = v),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -437,134 +548,156 @@ class _MountainListScreenState extends State<MountainListScreen> {
     await _saveMyAreas();
   }
 
-  /// Card "Gunung Kustom": tambah area baru + daftar area (rename/buka/hapus).
+  /// Card "Gunung Kustom": hero gradien hutan + tambah area + daftar area.
   Widget _myAreasCard(AppTheme t) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 6),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: t.border),
-      ),
+    return AppCard(
+      hero: true,
+      radius: AppRadii.lg,
+      padding: EdgeInsets.zero,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            // Saat collapsed card berakhir di header → padding atas/bawah
+            // simetris (16/16) biar teks & tombol CENTER, tidak mepet bawah.
+            padding: EdgeInsets.fromLTRB(16, _kustomExpanded ? 14 : 16, 14,
+                _kustomExpanded ? 6 : 16),
             child: Row(
               children: [
-                Icon(Icons.near_me, color: t.accent, size: 20),
+                Icon(Icons.near_me, color: Colors.white, size: 20),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text('Gunung Kustom',
-                      style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: t.text)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Gunung Kustom',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 2),
+                      Text('Download peta di posisi GPS-mu',
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.7),
+                              fontSize: 11.5)),
+                    ],
+                  ),
                 ),
+                PillButton(
+                  label: 'Tambah',
+                  icon: Icons.add,
+                  accent: true,
+                  busy: _addingArea,
+                  onTap: downloadMyArea,
+                ),
+                const SizedBox(width: 4),
+                // Dropdown: sembunyikan/tampilkan daftar area kustom
                 GestureDetector(
-                  onTap: _addingArea ? null : downloadMyArea,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 8),
+                  onTap: () => setState(() => _kustomExpanded = !_kustomExpanded),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: 32,
+                    height: 32,
                     decoration: BoxDecoration(
-                      color: t.accent,
-                      borderRadius: BorderRadius.circular(20),
+                      color: Colors.white.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
                     ),
-                    child: _addingArea
-                        ? const SizedBox(
-                            width: 14,
-                            height: 14,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
-                          )
-                        : const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.add, color: Colors.white, size: 16),
-                              SizedBox(width: 4),
-                              Text('Tambah',
-                                  style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold)),
-                            ],
-                          ),
+                    child: Icon(
+                      _kustomExpanded ? Icons.expand_less : Icons.expand_more,
+                      color: Colors.white, size: 20),
                   ),
                 ),
               ],
             ),
           ),
+          if (_kustomExpanded) ...[
           if (_addingArea)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(14, 0, 14, 10),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text('Mencari lokasi GPS...',
-                    style: TextStyle(fontSize: 11, fontStyle: FontStyle.italic)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 12,
+                    height: 12,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white.withValues(alpha: 0.8)),
+                  ),
+                  const SizedBox(width: 8),
+                  Text('Mencari lokasi GPS...',
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withValues(alpha: 0.8))),
+                ],
               ),
             ),
           if (myAreas.isEmpty && !_addingArea)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(14, 0, 14, 12),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Gunung yang tidak ada di katalog: download peta di posisi GPS, beri nama, tandai puncaknya.',
-                  style: TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
-                ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 22),
+              child: Text(
+                'Gunung yang tidak ada di katalog: download peta di posisi GPS, beri nama, tandai puncaknya.',
+                style: TextStyle(
+                    fontSize: 11,
+                    height: 1.4,
+                    color: Colors.white.withValues(alpha: 0.65)),
               ),
             ),
           for (final area in myAreas)
             Container(
+              margin: const EdgeInsets.fromLTRB(10, 4, 10, 16),
               padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                border: Border(
-                    top: BorderSide(color: t.border, width: 0.5)),
+                color: Colors.white.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.terrain, color: t.textSecondary, size: 16),
+                  Icon(Icons.terrain,
+                      color: Colors.white.withValues(alpha: 0.8), size: 16),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(area.name,
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: t.text)),
+                            style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white)),
                         Text(
                           area.hasPeak
                               ? 'Puncak: ${area.peakLat!.toStringAsFixed(4)}, ${area.peakLng!.toStringAsFixed(4)}'
                               : 'Belum ada titik puncak',
                           style: TextStyle(
-                              fontSize: 11, color: t.textSecondary),
+                              fontSize: 10.5,
+                              color: Colors.white.withValues(alpha: 0.6)),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
-                    icon: Icon(Icons.map, color: t.success, size: 22),
+                    icon: Icon(Icons.map,
+                        color: Colors.white.withValues(alpha: 0.9), size: 20),
                     tooltip: 'Buka peta',
                     onPressed: () => openMyAreaMap(area),
                   ),
                   IconButton(
                     icon: Icon(Icons.edit_outlined,
-                        color: t.textSecondary, size: 20),
+                        color: Colors.white.withValues(alpha: 0.7), size: 18),
                     tooltip: 'Ganti nama',
                     onPressed: () => renameMyArea(area),
                   ),
                   IconButton(
                     icon: Icon(Icons.delete_outline,
-                        color: t.notification, size: 20),
+                        color: Colors.white.withValues(alpha: 0.7), size: 18),
                     tooltip: 'Hapus',
                     onPressed: () => deleteMyArea(area),
                   ),
                 ],
               ),
             ),
+          ], // tutup if (_kustomExpanded)
         ],
       ),
     );
@@ -576,12 +709,9 @@ class _MountainListScreenState extends State<MountainListScreen> {
     final searching = _query.trim().isNotEmpty;
     final isOpen = _expanded.contains(g.region) || searching;
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: t.border),
-      ),
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: t.cardDeco(),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           GestureDetector(
@@ -594,23 +724,34 @@ class _MountainListScreenState extends State<MountainListScreen> {
               }
             }),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
               child: Row(
                 children: [
                   Icon(Icons.location_city, color: t.accent, size: 18),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(g.region,
-                        style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: t.text)),
+                        style: t.title(15)),
                   ),
-                  Text('${g.mountains.length} gunung',
-                      style:
-                          TextStyle(fontSize: 12, color: t.textSecondary)),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: t.accent.withValues(
+                          alpha: t.isDark ? 0.18 : 0.10),
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                    ),
+                    child: Text('${g.mountains.length}',
+                        style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: t.accent)),
+                  ),
+                  const SizedBox(width: 6),
                   Icon(
-                    isOpen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                    isOpen
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
                     color: t.textSecondary,
                   ),
                 ],
@@ -629,14 +770,22 @@ class _MountainListScreenState extends State<MountainListScreen> {
     final ready = s?.ready ?? false;
     final downloading = _downloadingSlug == m.slug;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: t.border, width: 0.5)),
       ),
       child: Row(
         children: [
-          Icon(Icons.terrain, color: t.textSecondary, size: 16),
-          const SizedBox(width: 8),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: t.accent.withValues(alpha: t.isDark ? 0.16 : 0.10),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(Icons.terrain, color: t.accent, size: 18),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -645,38 +794,56 @@ class _MountainListScreenState extends State<MountainListScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(m.name,
-                      style: TextStyle(fontSize: 14, color: t.text)),
-                  Text('${m.elevation} m',
                       style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w600,
-                          color: t.accent)),
+                          color: t.text)),
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      Icon(Icons.straighten,
+                          color: t.textSecondary, size: 12),
+                      const SizedBox(width: 4),
+                      Text('${m.elevation} mdpl',
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: t.accent)),
+                    ],
+                  ),
                 ],
               ),
             ),
           ),
           if (downloading)
-            const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
+            const Padding(
+              padding: EdgeInsets.all(7),
+              child: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
             )
           else if (ready) ...[
-            IconButton(
-              icon: Icon(Icons.map, color: t.success, size: 22),
-              tooltip: 'Buka peta offline',
-              onPressed: () => _openMap(m),
+            IconChip(
+              icon: Icons.map,
+              color: t.success,
+              size: 36,
+              onTap: () => _openMap(m),
             ),
-            IconButton(
-              icon: Icon(Icons.delete_outline, color: t.notification, size: 20),
-              tooltip: 'Hapus peta',
-              onPressed: () => _deletePack(m),
+            const SizedBox(width: 6),
+            IconChip(
+              icon: Icons.delete_outline,
+              color: t.notification,
+              size: 36,
+              onTap: () => _deletePack(m),
             ),
           ] else
-            IconButton(
-              icon: Icon(Icons.download, color: t.accent, size: 22),
-              tooltip: 'Download peta',
-              onPressed: () => _downloadPack(m),
+            PillButton(
+              label: 'Unduh',
+              icon: Icons.download,
+              accent: true,
+              onTap: () => _downloadPack(m),
             ),
         ],
       ),

@@ -1,0 +1,461 @@
+<!doctype html>
+
+
+
+<html lang="en-US" dir="ltr">
+
+<head>
+    
+    
+
+
+
+<script type="text/javascript">(function(){function i(e){if(!window.frames[e]){if(document.body&&document.body.firstChild){var t=document.body;var n=document.createElement("iframe");n.style.display="none";n.name=e;n.title=e;t.insertBefore(n,t.firstChild)}else{setTimeout(function(){i(e)},5)}}}function e(n,o,r,f,s){function e(e,t,n,i){if(typeof n!=="function"){return}if(!window[o]){window[o]=[]}var a=false;if(s){a=s(e,i,n)}if(!a){window[o].push({command:e,version:t,callback:n,parameter:i})}}e.stub=true;e.stubVersion=2;function t(i){if(!window[n]||window[n].stub!==true){return}if(!i.data){return}var a=typeof i.data==="string";var e;try{e=a?JSON.parse(i.data):i.data}catch(t){return}if(e[r]){var o=e[r];window[n](o.command,o.version,function(e,t){var n={};n[f]={returnValue:e,success:t,callId:o.callId};if(i.source){i.source.postMessage(a?JSON.stringify(n):n,"*")}},o.parameter)}}if(typeof window[n]!=="function"){window[n]=e;if(window.addEventListener){window.addEventListener("message",t,false)}else{window.attachEvent("onmessage",t)}}}e("__tcfapi","__tcfapiBuffer","__tcfapiCall","__tcfapiReturn");i("__tcfapiLocator")})();</script>
+<script type="text/javascript">(function(){window.__gpp_addFrame=function(e){if(!window.frames[e]){if(document.body){var t=document.createElement("iframe");t.style.cssText="display:none";t.name=e;document.body.appendChild(t)}else{window.setTimeout(window.__gpp_addFrame,10,e)}}};window.__gpp_stub=function(){var e=arguments;__gpp.queue=__gpp.queue||[];__gpp.events=__gpp.events||[];if(!e.length||e.length==1&&e[0]=="queue"){return __gpp.queue}if(e.length==1&&e[0]=="events"){return __gpp.events}var t=e[0];var p=e.length>1?e[1]:null;var s=e.length>2?e[2]:null;if(t==="ping"){p({gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:"7",sectionList:[],applicableSections:[],gppString:"",parsedSections:{}},true)}else if(t==="addEventListener"){if(!("lastId"in __gpp)){__gpp.lastId=0}__gpp.lastId++;var n=__gpp.lastId;__gpp.events.push({id:n,callback:p,parameter:s});p({eventName:"listenerRegistered",listenerId:n,data:true,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:"7",sectionList:[],applicableSections:[],gppString:"",parsedSections:{}}},true)}else if(t==="removeEventListener"){var a=false;for(var i=0;i<__gpp.events.length;i++){if(__gpp.events[i].id==s){__gpp.events.splice(i,1);a=true;break}}p({eventName:"listenerRemoved",listenerId:s,data:a,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:"7",sectionList:[],applicableSections:[],gppString:"",parsedSections:{}}},true)}else if(t==="hasSection"){p(false,true)}else if(t==="getSection"||t==="getField"){p(null,true)}else{__gpp.queue.push([].slice.apply(e))}};window.__gpp_msghandler=function(s){var n=typeof s.data==="string";try{var e=n?JSON.parse(s.data):s.data}catch(t){var e=null}if(typeof e==="object"&&e!==null&&"__gppCall"in e){var a=e.__gppCall;window.__gpp(a.command,function(e,t){var p={__gppReturn:{returnValue:e,success:t,callId:a.callId}};s.source.postMessage(n?JSON.stringify(p):p,"*")},"parameter"in a?a.parameter:null,"version"in a?a.version:"1.1")}};if(!("__gpp"in window)||typeof window.__gpp!=="function"){window.__gpp=window.__gpp_stub;window.addEventListener("message",window.__gpp_msghandler,false);window.__gpp_addFrame("__gppLocator")}})();</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+window.didomiConfig = window.didomiConfig || {};
+window.didomiConfig.integrations = {vendors: {gcm: {
+    enable: true,
+    setDefaultStatus: true,
+    defaultStatus: {analytics: false, ad: false, ad_user_data: false, ad_personalization: false}
+}}};
+</script>
+<script type="text/javascript">(function(){(function(e,i,o){var n=document.createElement("link");n.rel="preconnect";n.as="script";var t=document.createElement("link");t.rel="dns-prefetch";t.as="script";var r=document.createElement("script");r.id="spcloader";r.type="text/javascript";r["async"]=true;r.charset="utf-8";window.didomiConfig=window.didomiConfig||{};window.didomiConfig.sdkPath=window.didomiConfig.sdkPath||o||"https://sdk.privacy-center.org/";const d=window.didomiConfig.sdkPath;var a=d+e+"/loader.js?target_type=notice&target="+i;if(window.didomiConfig&&window.didomiConfig.user){var c=window.didomiConfig.user;var s=c.country;var f=c.region;if(s){a=a+"&country="+s;if(f){a=a+"&region="+f}}}n.href=d;t.href=d;r.src=a;var m=document.getElementsByTagName("script")[0];m.parentNode.insertBefore(n,m);m.parentNode.insertBefore(t,m);m.parentNode.insertBefore(r,m)})("b75bfd12-dd77-4666-b322-90d931005677","P4LcLWQJ")})();</script>
+
+
+    
+    
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <meta name="copyright" content="Copyright &copy; 2026 Gaia GPS.">
+    
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="preload" as="fetch" href="/api/v3/user/" crossorigin="use-credentials">
+
+    <!-- Favicon and related icons -->
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+<link rel="shortcut icon" href="/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Gaia GPS" />
+<link rel="manifest" href="/favicon/site.webmanifest" />
+
+
+    
+
+    <title>Hiking Trail Maps, Ski Touring, 4x4 Offroad App | Gaia GPS</title>
+
+    <script>
+        window.Gaia = {
+            nextFromRegister: "",
+            userAnalyticsEnabled: true,
+        };
+    </script>
+
+    <link rel="stylesheet" type="text/css" href="https://www-static.gaiagps.com/assets/29787588-9e701606/OutsideAnnouncement-D1hNdtD5.css"/>
+<link rel="stylesheet" type="text/css" href="https://www-static.gaiagps.com/assets/29787588-9e701606/Footer-g1_yXY-J.css"/>
+<link rel="stylesheet" type="text/css" href="https://www-static.gaiagps.com/assets/29787588-9e701606/PlanComparison-CNH4KTYL.css"/>
+<link rel="stylesheet" type="text/css" href="https://www-static.gaiagps.com/assets/29787588-9e701606/ssr_Homepage-b6ZaTVBL.css"/>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/polyfills-BJv2GfD4.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/chunk-BdJ35_7z.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/colors-BH14M7pl.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/zod-BoxkD5Zc.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/createTheme-GhccFaij.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useForkRef-BrzQxPR6.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/clsx-B0Xfkdw0.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/TransitionGroupContext-t_caSrJD.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/GaiaIcon-D1yN-xW4.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useEventCallback-C-15O6PN.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/isFocusVisible-Dlg7dbOM.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ButtonBase-DBSFiEZV.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/createSimplePaletteValueFilter-BV-zc9Ih.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/CircularProgress-Da1LKkld.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useId-CW-yNhN5.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useId-ChfYcv2_.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Button-6R71uWlH.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Typography-BHvy-ZXI.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Link-DF-if431.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Button-Deg5_YKq.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Alert-DaaKPGYo.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/theme-CVwRRV7u.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Box-DrmOKByF.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/dividerClasses-DwFaNyy5.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Divider-CDnfurL_.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/getThemeProps-Df5W6do2.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useMediaQuery-B-tNwkZC.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/LoginFormContainer-I4vLkpEF.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useLayoutEffectIsomorphic-DVACTfI_.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/isObject-BBQ_K4pN.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/eq-Cq8ScVLn.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/memoize-D7eIJyKE.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/gettext-BiUPCo6R.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/urls-s_gT64bA.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/responseCodes-DZf-Y8Ep.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/PrivacyPolicyImplicit-eQaAt8wp.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/tanstackReactQueryClient-Cargti-u.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useUser-BjVav_af.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useFormControl-BcBVMlov.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/formControlState-BWvfh_Lk.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/FormHelperText-BUCqrg0x.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/utils-Ds4GLy3G.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/isHostComponent-CyQ73V_Z.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useEnhancedEffect-CZ2tCNGI.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/debounce-DDufSrSE.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ownerDocument-z9xpMW45.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ownerWindow-CFUcC59_.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/InputBase-CYGOfFYM.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/FilledInput-BYp0UB9C.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/isMuiElement-DfABdDlk.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/FormControl-DL7PeQ3Q.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/react-dom-CvKRCWxe.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Portal-B2m0gAGW.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/utils-Ljwks6vR.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/resolveComponentProps-DIeaMGuZ.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useSlot-BRRuptDx.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/createChainedFunction-DLGnVrLl.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Modal-Bt0zPqlk.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Grow-Dvje8J03.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ListContext-CzZLkqT7.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/List-BEXFfP8L.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Paper-D1eeWjtN.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ownerWindow-thjFDCQf.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/mergeSlotProps-Co-ktyun.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/RtlProvider-Cw7gUX67.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useSlotProps-xjbboX9t.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Menu-Dq2_Bavo.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/OutlinedInput-DK6fVCnN.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/createSvgIcon-DfigLLyw.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useControlled-CqFn944d.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Select-BlM83Hhd.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/FormLabel-DVVfzSyA.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/InputLabel-COZ1WcZH.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/TextField-B-a9OD1k.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/lib-CfCQufvo.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/LoginForm-Be_fYCN4.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/OutsideButton-CUnSyik6.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/RegistrationForm-CramxDuF.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/icons-oRGeUtX9.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Avatar-CggQcQ-k.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/UserAvatar-BCnPysM2.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ampli-Bm82ggCm.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/utils-BCjhQG0O.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/trackAnalytics-nsLgWt2u.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/hashing-DwSrEk8u.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Close-imskpN4J.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/usePreviousProps-Cly1BGEG.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Badge-ChzOSj3d.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Collapse-BFIME_m9.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Dialog-CZ7GYKZ-.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/DialogContent-DrB5B2Lf.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/IconButton-DHL3fVDa.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/listItemIconClasses-BExY8VAO.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/listItemTextClasses-B-ffeyfo.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/MenuItem-CWrjVc_g.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Slide-ka0kzzEK.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/react-error-boundary-C6zxLRDg.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/OutsideAnnouncement-PkmAjtzP.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/administrativeDivisions-CTSJLkoI.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/exports-BWwgwyzR.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/isSymbol-D0cp5nM9.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/_baseFlatten-DzpAZXnr.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/_setToString-DUitZx8c.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/flatten-yEu2xqrU.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/omit-R8KYkIL8.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/hasIn-BEGMb_Q7.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/_basePickBy-CVTDEpWt.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/pick-BFxsv--P.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/toNumber-BWhzKfEo.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/debounce-BjlXQCFq.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/_baseIsEqual-BThXtL_m.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/isEqual-Bi3UTjD6.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/WAHealthPrivacy-CG6bNwSJ.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useIsSSR-T2hBc4A9.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/NoSSR-C-p7N10M.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useMediaQuery-D9yEZPHU.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/google-play-C52R8ksC.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Footer-Bstnwdke.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/offline-mapping-BKh-R3KK.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/watch-HKII227R.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/formatPrice-CaS7_76i.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Cancel-ChOA8Zdl.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/CheckCircle-CNRyiecQ.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/TableCell-qR8Ipo7N.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/TableRow-C4j7STmx.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/PlanComparison-_EO3UVjb.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/queryNavigator-BYza7PeI.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/AppIcons-VT3hG0Oz.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Toolbar-C81x_5ih.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/Header-RApE1lYo.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useLatest-CcRlB-qn.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/useResizeObserver-tKoovbxa.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/outside-plus-black-text-BCMvn6UI.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/jotai-Ixoc0wiW.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/sentry-BeMMBtt6.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ThemeProvider-DDvypN3f.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/toFinite-DprsBDB0.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/toInteger-dGRjjmV2.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/once-Bm1yIRvS.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/client-YURwVHah.js"></script>
+<script type="module" src="https://www-static.gaiagps.com/assets/29787588-9e701606/ssr_Homepage-CjAXb8Gp.js"></script>
+
+    
+
+    <!-- BEGIN Meta Pixel Code -->
+
+
+
+
+
+
+
+
+
+<script>
+{
+    const VENDOR = 'facebook';
+    const PUBLISHER = 'outsidein-rJhEYH4R';
+
+    const loadMetaPixel = () => {
+        if (window.fbq) return;
+        // Verbatim from Meta — do not modernize, keeps merges with their docs clean.
+        (function(f,b,e,v,n,t,s){
+            if(f.fbq)return;n=f.fbq=function(){
+                n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];
+            t=b.createElement(e);t.async=!0;t.src=v;
+            s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+        })(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+        fbq('init', '1304750436225011');
+        fbq('track', 'PageView');
+    };
+
+    window.didomiOnReady ??= [];
+    window.didomiOnReady.push((Didomi) => {
+        const status = Didomi.getCurrentUserStatus();
+
+        if (status.regulation === 'gdpr') {
+            if (status.vendors?.[VENDOR]?.enabled) {
+                loadMetaPixel();
+                return;
+            }
+
+            const onConsentChanged = () => {
+                const s = Didomi.getCurrentUserStatus();
+                if (s.vendors?.[VENDOR]?.enabled) {
+                    Didomi.off('consent.changed', onConsentChanged);
+                    loadMetaPixel();
+                }
+            };
+
+            Didomi.on('consent.changed', onConsentChanged);
+
+            return;
+        }
+
+        if (status.vendors?.[PUBLISHER]?.enabled !== false) loadMetaPixel();
+    });
+}
+</script>
+<!-- END Meta Pixel Code -->
+
+
+    
+
+
+
+
+
+
+<!-- BEGIN Global site tag (gtag.js) - Google Ads + Analytics -->
+<script>
+(function() {
+    function loadGtag() {
+        if (window.gtag) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NTTSJVMCT5';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-NTTSJVMCT5');
+        gtag('config', 'AW-724793397');
+    }
+
+    window.didomiOnReady = window.didomiOnReady || [];
+    window.didomiOnReady.push(function() {
+        loadGtag();
+    });
+})();
+</script>
+<!-- END Global site tag (gtag.js) - Google Ads + Analytics -->
+
+
+
+    
+
+<!-- BEGIN AppsFlyer -->
+
+
+
+
+
+
+
+
+
+
+<script>
+{
+    const VENDOR = 'appsflyer-YrPdGF63';
+    const PUBLISHER = 'outsidein-rJhEYH4R';
+
+    const shouldOptOut = (status) => status.vendors?.[PUBLISHER]?.enabled === false;
+
+    const loadAppsFlyer = () => {
+        
+        if (window.AF) return;
+        // Verbatim from AppsFlyer — do not modernize, keeps merges with their docs clean.
+        !function(t,e,n,s,a,c,i,o,p){t.AppsFlyerSdkObject=a,t.AF=t.AF||function(){
+        (t.AF.q=t.AF.q||[]).push([Date.now()].concat(Array.prototype.slice.call(arguments)))},
+        t.AF.id=t.AF.id||i,t.AF.plugins={},o=e.createElement(n),p=e.getElementsByTagName(n)[0],o.async=1,
+        o.src="https://websdk.appsflyer.com?"+(c.length>0?"st="+c.split(",").sort().join(",")+"&":"")+(i.length>0?"af_id="+i:""),
+        p.parentNode.insertBefore(o,p)}(window,document,"script",0,"AF", "pba,banners",{pba: {webAppId: "49c8a588-ae26-4dc7-aa50-0fc55401a408"}, banners: {key: "e1d1614a-cefb-4cd0-924f-28a4c3eaf402"}});
+        // Smart Banners are by default set to the max z-index value, so they won't be hidden by the website elements. This can be changed if you want some website components to be on top of the banner.
+        AF('banners', 'showBanner', { bannerZIndex: 1000, additionalParams: { p1: "v1", p2: "v2"}});
+        
+    };
+
+    const applyOptOutState = (status) => {
+        if (shouldOptOut(status)) AF('pba', 'stop');
+        else AF('pba', 'start');
+    };
+
+    window.didomiOnReady ??= [];
+    window.didomiOnReady.push((Didomi) => {
+        const status = Didomi.getCurrentUserStatus();
+
+        if (status.regulation === 'gdpr') {
+            if (status.vendors?.[VENDOR]?.enabled) {
+                loadAppsFlyer();
+                return;
+            }
+            const onConsentChanged = () => {
+                const s = Didomi.getCurrentUserStatus();
+                if (s.vendors?.[VENDOR]?.enabled) {
+                    Didomi.off('consent.changed', onConsentChanged);
+                    loadAppsFlyer();
+                }
+            };
+            Didomi.on('consent.changed', onConsentChanged);
+            return;
+        }
+
+        loadAppsFlyer();
+        applyOptOutState(status);
+
+        
+        
+        
+        Didomi.on('consent.changed', () => {
+            applyOptOutState(Didomi.getCurrentUserStatus());
+        });
+    });
+}
+</script>
+<!-- END AppsFlyer -->
+
+
+
+
+</head>
+
+<body class="homepage">
+
+    <div id="root"><link rel="preload" as="image" href="https://www-static.gaiagps.com/assets/app-store-transparent-BXC6vPUt.svg"/><link rel="preload" as="image" href="https://www-static.gaiagps.com/assets/google-play-transparent-DNlfQQgN.svg"/><link rel="preload" as="image" href="https://www-static.gaiagps.com/assets/masthead-hero-Z47ItEHp.webp"/><link rel="preload" as="image" href="https://www-static.gaiagps.com/assets/gaia-white-text-BQFhkAl9.svg"/><link rel="preload" as="image" href="https://www-static.gaiagps.com/assets/app-store-D5t-SIq-.svg"/><link rel="preload" as="image" href="https://www-static.gaiagps.com/assets/google-play-DVbFJQ2Y.png"/><div style="block-size:64px"></div><main class="Homepage-module__homepage--xTgrx"><header class="Masthead-module__masthead--hWMDu"><div class="Masthead-module__container--W-ky9"><div class="Masthead-module__header--G6Kbu"><div class="Masthead-module__taglines--nuMFR"><h1>Maps for Every Adventure</h1><p>Leave cell service and your worries behind with Gaia GPS.</p></div><div class="Masthead-module__ctaButtons--ovlzv"><div class="Masthead-module__buttons--AVusw"><div class="Masthead-module__cta--o-o99 Masthead-module__gaiaBasic--qrZkK"><a href="/register/">Get Gaia GPS Free</a></div><div class="Masthead-module__cta--o-o99 Masthead-module__gaiaPremium--3c6aM"><a href="/checkout/premium/">Get Gaia GPS Premium</a></div></div><div class="Masthead-module__storeButtons--T47LW"><a href="https://itunes.apple.com/us/app/gaia-gps/id1201979492?mt=8&amp;uo=4&amp;at=10lqtF&amp;ct=" class="Masthead-module__storeButton--7lIx-"><img src="https://www-static.gaiagps.com/assets/app-store-transparent-BXC6vPUt.svg" alt="App Store download badge"/></a><a href="https://market.android.com/details?id=com.trailbehind.android.gaiagps.pro&amp;hl=en" class="Masthead-module__storeButton--7lIx-"><img src="https://www-static.gaiagps.com/assets/google-play-transparent-DNlfQQgN.svg" alt="Play Store download badge"/></a></div></div></div><img class="Masthead-module__prettyGraphic--xON5e" alt="colorfull fall foliage" src="https://www-static.gaiagps.com/assets/masthead-hero-Z47ItEHp.webp"/></div></header><div style="block-size:100vh"></div><div style="block-size:100vh"></div><div style="block-size:100vh"></div></main><footer class="Footer-module__footer--19lqY"><nav class="Footer-module__links--WCCEn"><section><h4>Web App</h4><ul><li><a href="/map/">Map</a></li><li><a href="/hike/">Find Trails</a></li><li><a href="/map/?sidebar=import">Upload</a></li></ul></section><section><h4>Resources</h4><ul><li><a href="/maps/">Map Catalog</a></li><li><a href="https://help.gaiagps.com">Help &amp; Forums</a></li></ul></section><section><h4>Purchase</h4><ul><li><a href="/outsideplus/">Individuals</a></li><li><a href="/team/">Professional</a></li><li><a href="/user/gift/">Gifts</a></li></ul></section><section><h4>Company</h4><ul><li><a href="https://blog.gaiagps.com">Blog</a></li><li><a href="/outandback/">Podcast</a></li><li><a href="/company/jobs/">Jobs</a></li><li><a href="/company/dei/">Diversity</a></li><li><a href="/company/partnerships/">Partnerships</a></li><li><a href="/company/media/">Media</a></li><li><a href="https://www.avantlink.com/programs/26893/" target="_blank" rel="noopener noreferrer">Affiliates</a></li></ul></section><aside><img src="https://www-static.gaiagps.com/assets/gaia-white-text-BQFhkAl9.svg" alt="Gaia Logo"/><section class="Footer-module__apps--1a-Hp"><ul><li><a href="https://itunes.apple.com/us/app/gaia-gps/id1201979492?mt=8&amp;uo=4&amp;at=10lqtF&amp;ct="><img src="https://www-static.gaiagps.com/assets/app-store-D5t-SIq-.svg" alt="App Store"/></a></li><li><a href="https://market.android.com/details?id=com.trailbehind.android.gaiagps.pro&amp;hl=en"><img src="https://www-static.gaiagps.com/assets/google-play-DVbFJQ2Y.png" alt="Google Play"/></a></li></ul></section></aside></nav></footer></div>
+
+    
+
+<!-- BEGIN Avantlink -->
+
+
+
+
+
+
+
+
+
+
+<script>
+{
+    const VENDOR = 'avantlink-JUfwJJXC';
+    const PUBLISHER = 'outsidein-rJhEYH4R';
+
+    const loadAvantlink = () => {
+        const avm = document.createElement('script');
+        avm.type = 'text/javascript';
+        avm.async = true;
+        avm.src = `${document.location.protocol === 'https:' ? 'https:' : 'http:'}//cdn.avmws.com/1026893/`;
+        const s = document.getElementsByTagName('script')[0];
+        s.parentNode.insertBefore(avm, s);
+    };
+
+    window.didomiOnReady ??= [];
+    window.didomiOnReady.push((Didomi) => {
+        const status = Didomi.getCurrentUserStatus();
+
+        if (status.regulation === 'gdpr') {
+            if (status.vendors?.[VENDOR]?.enabled) {
+                loadAvantlink();
+                return;
+            }
+
+            const onConsentChanged = () => {
+                const s = Didomi.getCurrentUserStatus();
+                if (s.vendors?.[VENDOR]?.enabled) {
+                    Didomi.off('consent.changed', onConsentChanged);
+                    loadAvantlink();
+                }
+            };
+
+            Didomi.on('consent.changed', onConsentChanged);
+
+            return;
+        }
+
+        if (status.vendors?.[PUBLISHER]?.enabled !== false) loadAvantlink();
+    });
+}
+</script>
+<!-- END Avantlink -->
+
+
+
+
+    <input type="hidden" name="csrfmiddlewaretoken" value="1GLOi48MXwEHCP13IbBUNhXAuJKo61cpKzHZqgsPrhpqhYykQ7msMPys0zC0eeHg">
+</body>
+
+</html>

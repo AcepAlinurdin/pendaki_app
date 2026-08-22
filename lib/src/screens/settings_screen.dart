@@ -3,6 +3,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme.dart';
+import '../widgets/app_widgets.dart';
 
 /// Port dari src/screens/SettingsScreen.tsx
 class SettingsScreen extends StatefulWidget {
@@ -14,7 +15,6 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   final ThemeController theme = ThemeController.instance;
-  bool notifications = true;
   String emergencyContact = '';
   String e2bKey = '';
   String elevationSource = 'auto'; // gps | peta | auto
@@ -28,24 +28,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> loadSettings() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final nt = prefs.getString('settings_notifications');
       final ec = prefs.getString('settings_emergency_contact');
       final ek = prefs.getString('e2b_api_key');
       final es = prefs.getString('elevation_source');
       if (!mounted) return;
       setState(() {
-        if (nt != null) notifications = nt == 'true';
         if (ec != null) emergencyContact = ec;
         if (ek != null) e2bKey = ek;
         if (es != null) elevationSource = es;
       });
     } catch (_) {}
-  }
-
-  Future<void> toggleNotifications(bool value) async {
-    setState(() => notifications = value);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('settings_notifications', value.toString());
   }
 
   Future<void> handleEmergencyContact() async {
@@ -168,16 +160,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = theme.theme;
-    final isDark = theme.isDark;
-    return Scaffold(
+    // Layar harus REBUILD saat tema berubah — kalau tidak, toggle mode
+    // gelap terlihat macet (tidak bisa dimatikan/nyalakan).
+    return ListenableBuilder(
+      listenable: theme,
+      builder: (context, _) {
+        final t = theme.theme;
+        final isDark = theme.isDark;
+        return Scaffold(
       backgroundColor: t.background,
       appBar: AppBar(
         backgroundColor: t.background,
         foregroundColor: t.text,
         elevation: 0,
+        centerTitle: false,
         title: Text('Pengaturan',
-            style: TextStyle(fontWeight: FontWeight.bold, color: t.text)),
+            style: t.title(20)),
       ),
       body: SafeArea(
         child: ListView(
@@ -223,15 +221,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 isSwitch: true,
                 value: isDark,
                 onValueChange: (v) => theme.toggle(v),
-              ),
-              _settingItem(
-                t,
-                isDark,
-                Icons.notifications,
-                'Notifikasi Jalur',
-                isSwitch: true,
-                value: notifications,
-                onValueChange: toggleNotifications,
               ),
               _settingItem(
                 t,
@@ -304,9 +293,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     Icon(Icons.logout, color: t.notification, size: 20),
                     const SizedBox(width: 10),
-                    const Text('Keluar Akun',
+                    Text('Keluar Akun',
                         style: TextStyle(
-                            color: Color(0xFFFF3B30),
+                            color: ThemeController.instance.theme.notification,
                             fontWeight: FontWeight.bold,
                             fontSize: 16)),
                   ],
@@ -322,28 +311,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ),
     );
+      },
+    );
   }
 
   Widget _section(AppTheme t, String title, List<Widget> children) {
     return Padding(
-      padding: const EdgeInsets.only(top: 25),
+      padding: const EdgeInsets.only(top: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 25, bottom: 10),
-            child: Text(
-              title.toUpperCase(),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                color: t.textSecondary,
-                letterSpacing: 0.5,
-              ),
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: SectionHeader(title: title),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(children: children),
           ),
         ],
@@ -363,15 +346,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     VoidCallback? onPress,
   }) {
     return GestureDetector(
-      onTap: isSwitch ? null : onPress,
+      // Seluruh row bisa diklik — satu-satunya handler untuk switch.
+      // (Toggle-nya murni visual; tidak ada race gesture/rebuild tema.)
+      onTap: isSwitch
+          ? () => onValueChange?.call(!value)
+          : onPress,
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-          color: t.card,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: t.border),
-        ),
+        decoration: t.cardDeco(radius: AppRadii.md),
         child: Row(
           children: [
             Container(
@@ -404,22 +387,42 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             if (isSwitch)
-              Switch(
-                value: value,
-                onChanged: onValueChange,
-                trackColor: WidgetStateProperty.resolveWith((states) =>
-                    states.contains(WidgetState.selected)
-                        ? t.accent
-                        : (isDark
-                            ? const Color(0xFF3A3A3C)
-                            : const Color(0xFFE5E5EA))),
-                thumbColor: WidgetStateProperty.resolveWith(
-                    (states) => Colors.white),
-              )
+              _toggleSwitch(t, value)
             else
               Icon(Icons.chevron_right,
                   color: t.textSecondary, size: 20),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// Toggle custom (bukan Material Switch) — murni visual, andal 100%.
+  Widget _toggleSwitch(AppTheme t, bool value) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      width: 46,
+      height: 26,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: value
+            ? t.accent
+            : (t.isDark ? const Color(0xFF3A3A3C) : const Color(0xFFE5E5EA)),
+        borderRadius: BorderRadius.circular(13),
+      ),
+      child: AnimatedAlign(
+        duration: const Duration(milliseconds: 180),
+        alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+        child: Container(
+          width: 20,
+          height: 20,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: const [
+              BoxShadow(color: Colors.black26, blurRadius: 4)
+            ],
+          ),
         ),
       ),
     );

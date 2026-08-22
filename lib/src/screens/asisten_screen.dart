@@ -10,7 +10,7 @@ import '../theme.dart';
 const _chatStorage = 'asisten_chat_history';
 
 /// Port dari src/screens/AsistenScreen.tsx — chat dengan model lokal,
-/// download Gemma 3 1B (~800MB) dengan resume, hapus chat/model.
+/// download Qwen3.5 0.8B (~380MB) dengan resume, hapus chat/model.
 class AsistenScreen extends StatefulWidget {
   const AsistenScreen({super.key});
 
@@ -36,14 +36,22 @@ class _AsistenScreenState extends State<AsistenScreen> {
     loadHistory();
     checkModel();
     downloadState.addListener(_onDownload);
+    downloadMode.addListener(_onModeChange);
+    notificationGranted.addListener(_onModeChange);
   }
 
   @override
   void dispose() {
     downloadState.removeListener(_onDownload);
+    downloadMode.removeListener(_onModeChange);
+    notificationGranted.removeListener(_onModeChange);
     _inputCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();
+  }
+
+  void _onModeChange() {
+    if (mounted) setState(() {});
   }
 
   void _onDownload() {
@@ -96,18 +104,16 @@ class _AsistenScreenState extends State<AsistenScreen> {
   Future<void> handleDownload() async {
     final confirmed = await _confirm(
       'Download Model',
-      'Model Gemma 3 1B ~800 MB akan diunduh. Pastikan koneksi WiFi.\n\nLanjutkan?',
+      'Model Qwen3.5 0.8B ~380 MB akan diunduh.\n'
+      'Download berjalan di background — tetap lanjut meski layar terkunci '
+      'atau membuka aplikasi lain.\n\nLanjutkan?',
       okText: 'Download',
     );
     if (confirmed != true) return;
     setState(() => loadAttempted = false);
     await startDownload();
-    final ok = await loadModel();
-    if (!mounted) return;
-    setState(() {
-      modelReady = ok;
-      loadAttempted = true;
-    });
+    // DownloadManager sistem yang lanjut di background; saat selesai,
+    // listener _onDownload otomatis memuat model.
   }
 
   Future<void> handlePickFolder() async {
@@ -249,8 +255,9 @@ class _AsistenScreenState extends State<AsistenScreen> {
         backgroundColor: t.background,
         foregroundColor: t.text,
         elevation: 0,
+        centerTitle: false,
         title: Text('Asisten AI',
-            style: TextStyle(fontWeight: FontWeight.bold, color: t.text)),
+            style: t.title(20)),
       ),
       body: SafeArea(
         child: Column(
@@ -425,7 +432,7 @@ class _AsistenScreenState extends State<AsistenScreen> {
             Text(
               modelReady
                   ? 'Rute, logistik, cuaca, gear, dan lainnya.'
-                  : 'Gemma 3 1B berjalan 100% di HP, tanpa internet.',
+                  : 'Qwen3.5 0.8B berjalan 100% di HP, tanpa internet.',
               style: TextStyle(fontSize: 13, color: t.textSecondary),
               textAlign: TextAlign.center,
             ),
@@ -521,7 +528,7 @@ class _AsistenScreenState extends State<AsistenScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Mengunduh Gemma 3 1B...',
+                    Text('Mengunduh Qwen3.5 0.8B...',
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -530,16 +537,29 @@ class _AsistenScreenState extends State<AsistenScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(3),
                       child: LinearProgressIndicator(
-                        value: s.progress / 100,
+                        value: s.progress < 0 ? null : s.progress / 100,
                         minHeight: 6,
                         backgroundColor: t.border,
                         color: t.accent,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text('${s.progress.toStringAsFixed(0)}% (~800 MB)',
+                    Text(
+                      s.progress < 0
+                          ? 'Mengunduh... (menentukan ukuran)'
+                          : '${s.progress.toStringAsFixed(0)}%',
+                      style: TextStyle(fontSize: 11, color: t.textSecondary),
+                    ),
+                    if (s.totalBytes > 0 || lastSpeedBps > 0)
+                      Text(
+                        s.totalBytes > 0
+                            ? '${(s.doneBytes / 1048576).toStringAsFixed(1)} MB / ${(s.totalBytes / 1048576).toStringAsFixed(0)} MB · ${formatDownloadSpeed(lastSpeedBps)}'
+                            : formatDownloadSpeed(lastSpeedBps),
                         style: TextStyle(
-                            fontSize: 11, color: t.textSecondary)),
+                            fontSize: 11, color: t.textSecondary),
+                      ),
+                    const SizedBox(height: 6),
+                    _buildDownloadHint(t),
                   ],
                 ),
               ),
@@ -563,15 +583,18 @@ class _AsistenScreenState extends State<AsistenScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(3),
                       child: LinearProgressIndicator(
-                        value: s.progress / 100,
+                        value: s.progress < 0 ? null : s.progress / 100,
                         minHeight: 6,
                         backgroundColor: t.border,
                         color: t.notification,
                       ),
                     ),
-                    Text('${s.progress.toStringAsFixed(0)}% — akan dilanjutkan',
-                        style: TextStyle(
-                            fontSize: 11, color: t.textSecondary)),
+                    Text(
+                      s.progress < 0
+                          ? '— akan dilanjutkan'
+                          : '${s.progress.toStringAsFixed(0)}% — akan dilanjutkan',
+                      style: TextStyle(
+                          fontSize: 11, color: t.textSecondary)),
                     GestureDetector(
                       onTap: handleDownload,
                       child: Padding(
@@ -612,12 +635,12 @@ class _AsistenScreenState extends State<AsistenScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Download Gemma 3 1B',
+                          const Text('Download Qwen3.5 0.8B',
                               style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700)),
-                          Text('~800 MB — WiFi disarankan',
+                          Text('~380 MB — WiFi disarankan',
                               style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.white
@@ -654,6 +677,29 @@ class _AsistenScreenState extends State<AsistenScreen> {
           ),
       },
     );
+  }
+
+  /// Petunjuk mode download di banner: sistem (notifikasi) vs aplikasi,
+  /// plus ajakan aktifkan notifikasi kalau izin ditolak.
+  Widget _buildDownloadHint(AppTheme t) {
+    if (downloadMode.value == 'dio') {
+      return Text('Download berjalan di aplikasi — jangan tutup aplikasi.',
+          style: TextStyle(fontSize: 11, color: t.textSecondary));
+    }
+    if (!notificationGranted.value) {
+      return GestureDetector(
+        onTap: openNotificationSettings,
+        child: Text(
+          'Notifikasi dimatikan — ketuk untuk mengaktifkan di Pengaturan.',
+          style: TextStyle(
+              fontSize: 11,
+              color: t.notification,
+              fontWeight: FontWeight.w600),
+        ),
+      );
+    }
+    return Text('Progress ada di notifikasi — lanjut meski layar terkunci.',
+        style: TextStyle(fontSize: 11, color: t.textSecondary));
   }
 
   Widget _bannerRow(AppTheme t, IconData icon, Color color, String title,

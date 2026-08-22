@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models.dart';
 import '../theme.dart';
+import '../widgets/app_widgets.dart';
 import 'trip_detail_screen.dart';
 
 /// Port dari src/screens/HistoryScreen.tsx
@@ -73,34 +74,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
         backgroundColor: t.background,
         foregroundColor: t.text,
         elevation: 0,
+        centerTitle: false,
         title: Text('Riwayat',
-            style: TextStyle(fontWeight: FontWeight.bold, color: t.text)),
+            style: t.title(20)),
       ),
       body: SafeArea(
         child: trips.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(40),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.history,
-                          color: t.textSecondary, size: 60),
-                      const SizedBox(height: 20),
-                      Text('Belum ada riwayat perjalanan.',
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: t.textSecondary),
-                          textAlign: TextAlign.center),
-                      const SizedBox(height: 10),
-                      Text('Mulai merekam pendakian Anda di menu Navigasi.',
-                          style: TextStyle(
-                              fontSize: 14, color: t.textSecondary),
-                          textAlign: TextAlign.center),
-                    ],
-                  ),
-                ),
+            ? const EmptyState(
+                icon: Icons.history,
+                title: 'Belum ada riwayat perjalanan',
+                message:
+                    'Buka peta gunung, tekan tombol rekam, lalu simpan saat selesai.',
               )
             : RefreshIndicator(
                 onRefresh: loadTrips,
@@ -140,84 +124,74 @@ class _TripCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = ThemeController.instance.theme;
-    return GestureDetector(
+    return AppCard(
       onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 15),
-        padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-          color: t.card,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: t.border),
-          boxShadow: const [
-            BoxShadow(color: Colors.black12, blurRadius: 3),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: t.accent.withValues(
+                      alpha: t.isDark ? 0.18 : 0.10),
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.calendar_today,
-                        color: t.accent, size: 14),
-                    const SizedBox(width: 6),
+                    Icon(Icons.calendar_today, color: t.accent, size: 11),
+                    const SizedBox(width: 5),
                     Text(trip.date,
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: t.textSecondary)),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: t.accent)),
                   ],
                 ),
-                GestureDetector(
-                  onTap: onDelete,
-                  child: Icon(Icons.delete_outline,
-                      color: t.notification, size: 18),
+              ),
+              GestureDetector(
+                onTap: onDelete,
+                child: Icon(Icons.delete_outline,
+                    color: t.textSecondary, size: 19),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(trip.mountainName ?? 'Pendakian Gunung',
+              style: t.title(17)),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: StatTile(
+                  value: trip.distance.toDouble().toStringAsFixed(1),
+                  label: 'km · Jarak',
                 ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text('Pendakian Gunung',
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: t.text)),
-            const SizedBox(height: 15),
-            Row(
-              children: [
-                _stat(t, Icons.route, '${trip.distance.toDouble().toStringAsFixed(2)} km'),
-                if (trip.maxElev != null)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 20),
-                    child: _stat(t, Icons.trending_up,
-                        '${trip.maxElev} m',
-                        valueColor: t.accent),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 20),
-                  child: _stat(t, Icons.schedule, trip.durationStr),
+              ),
+              Expanded(
+                child: StatTile(
+                  value: trip.maxElev != null ? '${trip.maxElev}' : '—',
+                  label: 'm · Tertinggi',
+                  valueColor:
+                      trip.maxElev != null ? t.accent : t.textSecondary,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+              Expanded(
+                child: StatTile(
+                  value: trip.durationStr,
+                  label: 'Durasi',
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
-    );
-  }
-
-  Widget _stat(AppTheme t, IconData icon, String value, {Color? valueColor}) {
-    return Row(
-      children: [
-        Icon(icon, color: t.textSecondary, size: 16),
-        const SizedBox(width: 8),
-        Text(value,
-            style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: valueColor ?? t.text)),
-      ],
     );
   }
 }

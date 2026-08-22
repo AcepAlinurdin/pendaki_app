@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:gal/gal.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../models.dart';
@@ -15,12 +17,17 @@ import '../widgets/hiking_card.dart';
 
 /// Port dari src/screens/TripDetailScreen.tsx — peta Leaflet di WebView
 /// (HTML sama persis), replay animasi, statistik, Hiking Card Flex, export GPX.
+///
+/// Leaflet di-bundle LOKAL (assets) — peta & garis rute tetap tampil
+/// OFFLINE (tile OSM butuh internet, garis rute tidak).
 const _mapHtml = '''
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+{{LEAFLET_CSS}}
+</style>
 <style>
 * { margin:0; padding:0; } html,body,#map { width:100%; height:100vh; }
 .leaflet-control-attribution { font-size:9px !important; }
@@ -28,7 +35,9 @@ const _mapHtml = '''
 </head>
 <body>
 <div id="map"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{{LEAFLET_JS}}
+</script>
 <script>
 var map = L.map('map', { zoomControl: true, attributionControl: true }).setView([-7.4, 109.85], 14);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -38,6 +47,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 var pathLine = null;
 var replayHeadMarker = null;
+var replayCoords = null;
 
 function updatePath(coords) {
   if (pathLine) { map.removeLayer(pathLine); pathLine = null; }
@@ -53,15 +63,28 @@ function updateReplayHead(lat, lng) {
   }
 }
 
-function flyTo(lat, lng, zoom, pitch) { map.flyTo([lat, lng], zoom, { duration: 2 }); }
-function easeTo(lat, lng) { map.panTo([lat, lng], { duration: 0.4 }); }
+// Simpan koordinat rute sekali, lalu replay cukup kirim counter (hemat
+// kerja: tidak ada jsonEncode jalur penuh tiap langkah).
+function setReplayCoords(coords) { replayCoords = coords || []; }
+function replayTo(n) {
+  if (!replayCoords || replayCoords.length < 2) return;
+  var slice = replayCoords.slice(0, n);
+  updatePath(slice);
+  var last = slice[slice.length - 1];
+  updateReplayHead(last ? last[0] : null, last ? last[1] : null);
+}
+
+function flyTo(lat, lng, zoom, pitch, durationMs) { map.flyTo([lat, lng], zoom, { duration: durationMs / 1000 }); }
+function easeTo(lat, lng, durationMs) { map.panTo([lat, lng], { duration: durationMs / 1000 }); }
 
 document.addEventListener('message', function(e) {
   var d = JSON.parse(e.data);
   if (d.action === 'path') updatePath(d.coords);
   if (d.action === 'replayHead') updateReplayHead(d.lat, d.lng);
-  if (d.action === 'flyTo') flyTo(d.lat, d.lng, d.zoom, d.pitch);
-  if (d.action === 'easeTo') easeTo(d.lat, d.lng);
+  if (d.action === 'setReplayCoords') setReplayCoords(d.coords);
+  if (d.action === 'replayTo') replayTo(d.n);
+  if (d.action === 'flyTo') flyTo(d.lat, d.lng, d.zoom, d.pitch, d.duration);
+  if (d.action === 'easeTo') easeTo(d.lat, d.lng, d.duration);
 });
 </script>
 </body>
@@ -83,10 +106,10 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
   WebViewController? _webController;
   bool _webReady = false;
   bool isReplaying = false;
-  List<GpxPoint> replayPath = [];
-  GpxPoint? replayHead;
   String? flexImage;
   bool _replayCancelled = false;
+  double _replaySpeed = 1.0; // pengali kecepatan replay (0.5x, 1x, 2x, 4x)
+  List<List<double>>? _displayCoords; // cache jalur untuk tampilan
 
   num get _maxElev {
     final trip = widget.trip;
@@ -103,6 +126,8 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
   @override
   void initState() {
     super.initState();
+    // Controller dibuat SINKRON supaya frame pertama WebViewWidget tidak
+    // null-crash (sebelumnya async -> eror merah saat buka trip).
     _webController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
@@ -112,8 +137,30 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
             _sendPath();
           },
         ),
-      )
-      ..loadHtmlString(_mapHtml);
+      );
+    _loadHtmlAsync();
+  }
+
+  /// Muat Leaflet dari ASSET lokal (offline) lalu isi template HTML.
+  /// Dipanggil async — controller sudah ada sejak initState.
+  Future<void> _loadHtmlAsync() async {
+    String html = _mapHtml;
+    try {
+      final css = await rootBundle.loadString(
+        'assets/vendor/leaflet/leaflet.css',
+      );
+      final js = await rootBundle.loadString(
+        'assets/vendor/leaflet/leaflet.js',
+      );
+      html = html
+          .replaceAll('{{LEAFLET_CSS}}', css)
+          .replaceAll('{{LEAFLET_JS}}', js);
+    } catch (_) {
+      // Asset tidak terbaca — biarkan template polos (Leaflet tidak
+      // termuat, tapi halaman tetap tampil).
+    }
+    if (!mounted) return;
+    _webController?.loadHtmlString(html);
   }
 
   void _runJs(String js) {
@@ -123,45 +170,57 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
   }
 
   void _sendPath() {
-    final path = isReplaying ? replayPath : widget.trip.path;
-    _runJs('updatePath(${jsonEncode(path.map((p) => [p.latitude, p.longitude]).toList())});');
+    _runJs('updatePath(${jsonEncode(_displayCoordsCached)});');
   }
 
-  void _sendReplayHead() {
-    final h = replayHead;
-    _runJs(
-        'updateReplayHead(${h?.latitude ?? 'null'}, ${h?.longitude ?? 'null'});');
+  /// Jalur untuk tampilan peta/replay — di-downsample maks 3000 titik
+  /// (rekaman berjam-jam = puluhan ribu titik; tampilannya sama di zoom
+  /// peta, tapi tidak membekukan UI / WebView).
+  List<List<double>> get _displayCoordsCached =>
+      _displayCoords ??= _downsample(widget.trip.path);
+
+  List<List<double>> _downsample(List<GpxPoint> path) {
+    const maxPoints = 3000;
+    final out = <List<double>>[];
+    if (path.length <= maxPoints) {
+      for (final p in path) {
+        out.add([p.latitude, p.longitude]);
+      }
+      return out;
+    }
+    final step = (path.length / maxPoints).ceil();
+    for (var i = 0; i < path.length; i += step) {
+      final p = path[i];
+      out.add([p.latitude, p.longitude]);
+    }
+    final last = path.last;
+    if (out.last[0] != last.latitude || out.last[1] != last.longitude) {
+      out.add([last.latitude, last.longitude]);
+    }
+    return out;
   }
 
   Future<void> startReplay() async {
     if (isReplaying || widget.trip.path.length < 2) return;
-    setState(() {
-      isReplaying = true;
-      replayPath = [];
-    });
+    setState(() => isReplaying = true);
     _replayCancelled = false;
-    final path = widget.trip.path;
-    _runJs(
-        'flyTo(${path.first.latitude}, ${path.first.longitude}, 16, 45);');
-    await Future.delayed(const Duration(milliseconds: 2200));
+    final coords = _displayCoordsCached;
+    final flyMs = (2200 / _replaySpeed).round();
+    final stepMs = ((400 / _replaySpeed).round()).clamp(20, 5000).toInt();
+    // Kirim koordinat SEKALI, lalu cukup counter per langkah (O(1)).
+    _runJs('setReplayCoords(${jsonEncode(coords)});');
+    _runJs('flyTo(${coords.first[0]}, ${coords.first[1]}, 16, 45, $flyMs);');
+    await Future.delayed(Duration(milliseconds: flyMs));
     if (!mounted || _replayCancelled) return;
-    for (var i = 0; i < path.length; i++) {
+    for (var i = 0; i < coords.length; i++) {
       if (!mounted || _replayCancelled) return;
-      setState(() {
-        replayPath = [...replayPath, path[i]];
-        replayHead = path[i];
-      });
-      _sendPath();
-      _sendReplayHead();
-      _runJs('easeTo(${path[i].latitude}, ${path[i].longitude});');
-      await Future.delayed(const Duration(milliseconds: 400));
+      _runJs('replayTo(${i + 1});');
+      _runJs('easeTo(${coords[i][0]}, ${coords[i][1]}, $stepMs);');
+      await Future.delayed(Duration(milliseconds: stepMs));
     }
     if (!mounted) return;
-    setState(() {
-      isReplaying = false;
-      replayHead = null;
-    });
-    _sendReplayHead();
+    _runJs('updateReplayHead(null, null);');
+    setState(() => isReplaying = false);
   }
 
   Future<void> pickImage(bool useCamera) async {
@@ -194,9 +253,11 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
     }
   }
 
-  Future<void> downloadGpx() async {
+  /// String GPX trip — dipakai untuk simpan & bagikan.
+  String _buildGpx() {
     final trip = widget.trip;
-    var gpx = '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="PendakiApp">';
+    var gpx =
+        '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Jejak">';
     for (final wp in trip.waypoints) {
       gpx +=
           '<wpt lat="${wp.latitude}" lon="${wp.longitude}"><name>${wp.name ?? ''}</name></wpt>';
@@ -206,17 +267,40 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
       gpx += '<trkpt lat="${p.latitude}" lon="${p.longitude}"></trkpt>';
     }
     gpx += '</trkseg></trk></gpx>';
+    return gpx;
+  }
+
+  Future<void> downloadGpx() async {
     try {
       final params = SaveFileDialogParams(
-        fileName: 'Trip_${trip.id}.gpx',
+        fileName: 'Trip_${widget.trip.id}.gpx',
         mimeTypesFilter: const ['text/xml'],
-        data: utf8.encode(gpx),
+        data: utf8.encode(_buildGpx()),
       );
       final saved = await FlutterFileDialog.saveFile(params: params);
       if (!mounted) return;
       if (saved != null) _showAlert('Sukses', 'GPX Tersimpan.');
     } catch (_) {
       _showAlert('Gagal', 'Error.');
+    }
+  }
+
+  /// Bagikan GPX ke aplikasi lain (WhatsApp, Drive, dll).
+  Future<void> shareTrip() async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              utf8.encode(_buildGpx()),
+              mimeType: 'text/xml',
+              name: 'Trip_${widget.trip.id}.gpx',
+            ),
+          ],
+        ),
+      );
+    } catch (_) {
+      _showAlert('Gagal', 'Gagal membagikan GPX.');
     }
   }
 
@@ -244,50 +328,26 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
         backgroundColor: t.background,
         foregroundColor: t.text,
         elevation: 0,
-        title: Text('Detail Perjalanan',
-            style: TextStyle(fontWeight: FontWeight.bold, color: t.text)),
+        title: Text(
+          'Detail Perjalanan',
+          style: TextStyle(fontWeight: FontWeight.bold, color: t.text),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.download, color: t.text),
+            tooltip: 'Simpan GPX',
+            onPressed: downloadGpx,
+          ),
+          IconButton(
+            icon: Icon(Icons.share, color: t.text),
+            tooltip: 'Bagikan GPX',
+            onPressed: shareTrip,
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Icon(Icons.chevron_left, color: t.text, size: 28),
-                  ),
-                  Expanded(
-                    child: Text('Detail Trip',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: t.text)),
-                  ),
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: downloadGpx,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 7),
-                          child: Icon(Icons.download,
-                              color: t.text, size: 22),
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 7),
-                          child: Icon(Icons.share, color: t.text, size: 22),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
             Expanded(
               child: ListView(
                 children: [
@@ -301,8 +361,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                         child: Stack(
                           children: [
                             Positioned.fill(
-                              child: WebViewWidget(
-                                  controller: _webController!),
+                              child: WebViewWidget(controller: _webController!),
                             ),
                             Positioned(
                               bottom: 20,
@@ -311,29 +370,89 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                 onTap: startReplay,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 15, vertical: 10),
+                                    horizontal: 15,
+                                    vertical: 10,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF007AFF),
                                     borderRadius: BorderRadius.circular(20),
                                     boxShadow: const [
                                       BoxShadow(
-                                          color: Colors.black26,
-                                          blurRadius: 5),
+                                        color: Colors.black26,
+                                        blurRadius: 5,
+                                      ),
                                     ],
                                   ),
                                   child: const Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(Icons.replay,
-                                          color: Colors.white, size: 20),
+                                      Icon(
+                                        Icons.replay,
+                                        color: Colors.white,
+                                        size: 20,
+                                      ),
                                       SizedBox(width: 8),
-                                      Text('Replay',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold)),
+                                      Text(
+                                        'Replay',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
+                              ),
+                            ),
+                            // Pengatur kecepatan replay garis rute
+                            Positioned(
+                              bottom: 70,
+                              right: 20,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  for (final s in const [0.5, 1.0, 2.0, 4.0])
+                                    GestureDetector(
+                                      onTap: isReplaying
+                                          ? null
+                                          : () => setState(
+                                              () => _replaySpeed = s,
+                                            ),
+                                      child: Container(
+                                        margin: const EdgeInsets.only(left: 6),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 9,
+                                          vertical: 5,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: _replaySpeed == s
+                                              ? const Color(0xFF007AFF)
+                                              : Colors.white.withValues(
+                                                  alpha: 0.9,
+                                                ),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                          boxShadow: const [
+                                            BoxShadow(
+                                              color: Colors.black26,
+                                              blurRadius: 4,
+                                            ),
+                                          ],
+                                        ),
+                                        child: Text(
+                                          s == 0.5 ? '0.5x' : '${s.toInt()}x',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.bold,
+                                            color: _replaySpeed == s
+                                                ? Colors.white
+                                                : Colors.black87,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                           ],
@@ -347,21 +466,30 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(trip.date,
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: t.textSecondary)),
+                        Text(
+                          trip.date,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: t.textSecondary,
+                          ),
+                        ),
                         const SizedBox(height: 15),
                         Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _statBox(t, 'JARAK',
-                                '${trip.distance.toDouble().toStringAsFixed(2)} km'),
+                            _statBox(
+                              t,
+                              'JARAK',
+                              '${trip.distance.toDouble().toStringAsFixed(2)} km',
+                            ),
                             _statBox(t, 'WAKTU', trip.durationStr),
-                            _statBox(t, 'ELEV MAKS', '$_maxElev m',
-                                valueColor: t.accent),
+                            _statBox(
+                              t,
+                              'ELEV MAKS',
+                              '$_maxElev m',
+                              valueColor: t.accent,
+                            ),
                           ],
                         ),
                       ],
@@ -371,22 +499,26 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(25),
                     decoration: BoxDecoration(
-                      border: Border(
-                        top: BorderSide(color: t.border),
-                      ),
+                      border: Border(top: BorderSide(color: t.border)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Hiking Card Flex \u{1F4F8}',
-                            style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                                color: t.text)),
+                        Text(
+                          'Hiking Card Flex \u{1F4F8}',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: t.text,
+                          ),
+                        ),
                         const SizedBox(height: 5),
                         const Text(
                           'Pamerkan rute siluet dan statistik rekap pendakianmu.',
-                          style: TextStyle(fontSize: 12, color: Color(0xFF888888)),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF888888),
+                          ),
                         ),
                         const SizedBox(height: 20),
                         if (flexImage != null)
@@ -395,15 +527,21 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                           Row(
                             children: [
                               Expanded(
-                                child: _flexBtn(t.primary,
-                                    Icons.photo_camera, 'Kamera',
-                                    () => pickImage(true)),
+                                child: _flexBtn(
+                                  t.primary,
+                                  Icons.photo_camera,
+                                  'Kamera',
+                                  () => pickImage(true),
+                                ),
                               ),
                               const SizedBox(width: 15),
                               Expanded(
-                                child: _flexBtn(t.accent,
-                                    Icons.photo_library, 'Galeri',
-                                    () => pickImage(false)),
+                                child: _flexBtn(
+                                  t.accent,
+                                  Icons.photo_library,
+                                  'Galeri',
+                                  () => pickImage(false),
+                                ),
                               ),
                             ],
                           ),
@@ -419,28 +557,37 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
     );
   }
 
-  Widget _statBox(AppTheme t, String label, String value,
-      {Color? valueColor}) {
+  Widget _statBox(AppTheme t, String label, String value, {Color? valueColor}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label,
-            style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF888888))),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF888888),
+          ),
+        ),
         const SizedBox(height: 5),
-        Text(value,
-            style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: valueColor ?? t.text)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: valueColor ?? t.text,
+          ),
+        ),
       ],
     );
   }
 
   Widget _flexBtn(
-      Color color, IconData icon, String label, VoidCallback onTap) {
+    Color color,
+    IconData icon,
+    String label,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -454,9 +601,13 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
           children: [
             Icon(icon, color: Colors.white, size: 22),
             const SizedBox(width: 10),
-            Text(label,
-                style: const TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.bold)),
+            Text(
+              label,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
       ),
@@ -471,7 +622,8 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
           borderRadius: BorderRadius.circular(30),
           child: HikingCard(
             controller: _shotController,
-            imageFile: FileImageFallback.file(flexImage!),            title: 'HIKING ADVENTURE',
+            imageFile: FileImageFallback.file(flexImage!),
+            title: 'HIKING ADVENTURE',
             date: trip.date.toUpperCase(),
             distance: '${trip.distance.toDouble().toStringAsFixed(2)} km',
             pace: trip.paceStr,
@@ -496,14 +648,16 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.check_circle,
-                          color: Colors.white, size: 20),
+                      Icon(Icons.check_circle, color: Colors.white, size: 20),
                       SizedBox(width: 10),
-                      Text('Simpan & Pamerkan',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16)),
+                      Text(
+                        'Simpan & Pamerkan',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -518,8 +672,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                   color: Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Icon(Icons.close,
-                    color: t.textSecondary, size: 20),
+                child: Icon(Icons.close, color: t.textSecondary, size: 20),
               ),
             ),
           ],

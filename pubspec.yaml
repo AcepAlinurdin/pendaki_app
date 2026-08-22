@@ -68,9 +68,16 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans.ttf
+
   assets:
     - assets/map-style.json
     - assets/topo-style.json
     - assets/mountains.json
     - assets/logo.png
+    - assets/vendor/leaflet/leaflet.js
+    - assets/vendor/leaflet/leaflet.css
 

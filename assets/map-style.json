@@ -4,11 +4,11 @@
   "sources": {
     "osm": {
       "type": "raster",
-      "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      "tiles": ["https://tile.opentopomap.org/{z}/{x}/{y}.png"],
       "tileSize": 256,
       "minzoom": 0,
-      "maxzoom": 19,
-      "attribution": "© OpenStreetMap contributors"
+      "maxzoom": 17,
+      "attribution": "© OpenTopoMap (CC-BY-SA), © OpenStreetMap contributors"
     }
   },
   "layers": [

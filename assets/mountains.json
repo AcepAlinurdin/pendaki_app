@@ -1,0 +1,3314 @@
+[
+ {
+  "slug": "papua",
+  "name": "Puncak Jaya \\u2013 Carstensz Pyramid",
+  "lat": -4.07888,
+  "lng": 137.15953,
+  "elevation": 4884,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "puncak-jaya",
+  "name": "Puncak Jaya \\u2013 Carstensz Pyramid",
+  "lat": -4.07888,
+  "lng": 137.15953,
+  "elevation": 4884,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "puncak-mandala",
+  "name": "Puncak Mandala \\u2013 Aplim Apom",
+  "lat": -4.70873,
+  "lng": 140.28942,
+  "elevation": 4758,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "puncak-trikora",
+  "name": "Puncak Trikora",
+  "lat": -4.26176,
+  "lng": 138.68168,
+  "elevation": 4750,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "valentiyn",
+  "name": "Valentiyn",
+  "lat": -4.4192,
+  "lng": 139.73669,
+  "elevation": 4453,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "pegunungan-hens",
+  "name": "Pegunungan Hens",
+  "lat": -3.75843,
+  "lng": 137.31091,
+  "elevation": 4061,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "antares",
+  "name": "Gunung Antares",
+  "lat": -4.89507,
+  "lng": 140.90437,
+  "elevation": 3955,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "angemuk",
+  "name": "Angemuk",
+  "lat": -3.52455,
+  "lng": 138.59184,
+  "elevation": 3949,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "wairima",
+  "name": "Gunung Wairima",
+  "lat": -3.58635,
+  "lng": 138.25953,
+  "elevation": 3856,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "kerinci",
+  "name": "Gunung Kerinci",
+  "lat": -1.696621991,
+  "lng": 101.2642252,
+  "elevation": 3805,
+  "region": "Jambi",
+  "pdf": false
+ },
+ {
+  "slug": "x-chain",
+  "name": "X Chain",
+  "lat": -3.54242,
+  "lng": 137.8283,
+  "elevation": 3801,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "jumbul-ambera",
+  "name": "Jumbul Ambera",
+  "lat": -3.86754,
+  "lng": 139.00325,
+  "elevation": 3785,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "z-chain",
+  "name": "Z Chain",
+  "lat": -3.63331,
+  "lng": 136.92337,
+  "elevation": 3773,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "kobowre",
+  "name": "Pegunungan Weyland \\u2013 Kobowre",
+  "lat": -3.8708,
+  "lng": 135.8708,
+  "elevation": 3750,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "rinjani",
+  "name": "Gunung Rinjani",
+  "lat": -8.41166,
+  "lng": 116.45813,
+  "elevation": 3726,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "jawa-timur",
+  "name": "Gunung Semeru",
+  "lat": -8.107889,
+  "lng": 112.92268,
+  "elevation": 3676,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "semeru",
+  "name": "Gunung Semeru",
+  "lat": -8.107889,
+  "lng": 112.92268,
+  "elevation": 3676,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "undundi-wandandi",
+  "name": "Undundi-Wandandi",
+  "lat": -3.5067,
+  "lng": 136.4227,
+  "elevation": 3640,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "leuser",
+  "name": "Gunung Leuser \\u2013 Puncak Tanpa Nama",
+  "lat": 3.79758,
+  "lng": 97.21928,
+  "elevation": 3466,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "rantemario",
+  "name": "Latimojong \\u2013 Bulu Rantemario",
+  "lat": -3.38513,
+  "lng": 120.0243,
+  "elevation": 3440,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "slamet",
+  "name": "Gunung Slamet",
+  "lat": -7.239069188,
+  "lng": 109.2199358,
+  "elevation": 3428,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "sumbing",
+  "name": "Gunung Sumbing \\u2013 Puncak Rajawali",
+  "lat": -7.38343,
+  "lng": 110.07121,
+  "elevation": 3371,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "deyjay",
+  "name": "Deiyai",
+  "lat": -3.96917,
+  "lng": 136.19506,
+  "elevation": 3340,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "arjuno",
+  "name": "Gunung Arjuno",
+  "lat": -7.76542,
+  "lng": 112.59017,
+  "elevation": 3339,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "raung",
+  "name": "Gunung Raung \\u2013 Puncak Sejati",
+  "lat": -8.12558,
+  "lng": 114.04666,
+  "elevation": 3332,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "kemiri",
+  "name": "Gunung Kemiri",
+  "lat": 3.74773,
+  "lng": 97.47905,
+  "elevation": 3317,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "y-chain",
+  "name": "Y Chain",
+  "lat": -3.55849,
+  "lng": 137.56007,
+  "elevation": 3285,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "lawu",
+  "name": "Gunung Lawu",
+  "lat": -7.627264,
+  "lng": 111.194638,
+  "elevation": 3265,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "yaramaniapuka",
+  "name": "Yaramaniapuka",
+  "lat": -4.09914,
+  "lng": 135.74084,
+  "elevation": 3251,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "dempo",
+  "name": "Gunung Dempo",
+  "lat": -4.015477,
+  "lng": 103.127995,
+  "elevation": 3173,
+  "region": "Sumatera Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "sindoro",
+  "name": "Gunung Sindoro",
+  "lat": -7.30052,
+  "lng": 109.99724,
+  "elevation": 3153,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "jimliek",
+  "name": "Jimliek",
+  "lat": -3.80267,
+  "lng": 138.82591,
+  "elevation": 3151,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "merbabu",
+  "name": "Gunung Merbabu \\u2013 Puncak Triangulasi",
+  "lat": -7.45422,
+  "lng": 110.43968,
+  "elevation": 3145,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "argopuro",
+  "name": "Gunung Argopuro",
+  "lat": -7.964364,
+  "lng": 113.566405,
+  "elevation": 3088,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "kurik",
+  "name": "Gunung Kurik",
+  "lat": 4.25166,
+  "lng": 97.42055,
+  "elevation": 3085,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "ciremai",
+  "name": "Gunung Ciremai",
+  "lat": -6.892947216,
+  "lng": 108.406922,
+  "elevation": 3078,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "gandangdewata",
+  "name": "Tanete Gandangdewata",
+  "lat": -2.74802,
+  "lng": 119.36852,
+  "elevation": 3074,
+  "region": "Sulawesi Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sulawesi-barat",
+  "name": "Tanete Gandangdewata",
+  "lat": -2.74802,
+  "lng": 119.36852,
+  "elevation": 3074,
+  "region": "Sulawesi Barat",
+  "pdf": false
+ },
+ {
+  "slug": "mamaipiri",
+  "name": "Mamaipiri",
+  "lat": -4.05578,
+  "lng": 135.95927,
+  "elevation": 3047,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "agung",
+  "name": "Gunung Agung",
+  "lat": -8.340686,
+  "lng": 115.503622,
+  "elevation": 3031,
+  "region": "Bali",
+  "pdf": false
+ },
+ {
+  "slug": "binaiya",
+  "name": "Gunung Binaiya \\u2013 Puncak Siale",
+  "lat": -3.17333,
+  "lng": 129.45557,
+  "elevation": 3030,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "maluku",
+  "name": "Gunung Binaiya \\u2013 Puncak Siale",
+  "lat": -3.17333,
+  "lng": 129.45557,
+  "elevation": 3030,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "pangrango",
+  "name": "Gunung Pangrango",
+  "lat": -6.77006361,
+  "lng": 106.9649795,
+  "elevation": 3020,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "balease",
+  "name": "Buyu Tolangi-Balease",
+  "lat": -2.40567,
+  "lng": 120.54194,
+  "elevation": 3016,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "bandahara",
+  "name": "Gunung Bandahara",
+  "lat": 3.74917,
+  "lng": 97.78169,
+  "elevation": 3012,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "nanggroe-aceh-darussalam",
+  "name": "Gunung Bandahara",
+  "lat": 3.74917,
+  "lng": 97.78169,
+  "elevation": 3012,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "abong-abong",
+  "name": "Gunung Abong-Abong",
+  "lat": 4.24162,
+  "lng": 96.79502,
+  "elevation": 2985,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "arfak",
+  "name": "Pegunungan Arfak \\u2013 Gunung Mebo",
+  "lat": -1.15633,
+  "lng": 133.97956,
+  "elevation": 2955,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "jambi",
+  "name": "Gunung Masurai",
+  "lat": -2.5025,
+  "lng": 101.85778,
+  "elevation": 2933,
+  "region": "Jambi",
+  "pdf": false
+ },
+ {
+  "slug": "masurai",
+  "name": "Gunung Masurai",
+  "lat": -2.5025,
+  "lng": 101.85778,
+  "elevation": 2933,
+  "region": "Jambi",
+  "pdf": false
+ },
+ {
+  "slug": "merapi",
+  "name": "Gunung Merapi",
+  "lat": -7.539728,
+  "lng": 110.446937,
+  "elevation": 2930,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "talakmau",
+  "name": "Gunung Talamau",
+  "lat": 0.078864,
+  "lng": 99.983912,
+  "elevation": 2919,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "marapi",
+  "name": "Gunung Marapi \\u2013 Puncak Garuda",
+  "lat": -0.38039,
+  "lng": 100.47357,
+  "elevation": 2891,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sojol",
+  "name": "Fuyu Sojol",
+  "lat": 0.57742,
+  "lng": 120.2048,
+  "elevation": 2890,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "moncong-lompobatang",
+  "name": "Moncong Lompobatang",
+  "lat": -5.35361,
+  "lng": 119.93467,
+  "elevation": 2886,
+  "region": "Sulawesi Selatan",
+  "pdf": true
+ },
+ {
+  "slug": "bur-ni-geureudong",
+  "name": "Bur ni Geureudong",
+  "lat": 4.81058,
+  "lng": 96.81631,
+  "elevation": 2885,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": true
+ },
+ {
+  "slug": "babiloa",
+  "name": "Gunung Babiloa",
+  "lat": -3.30168,
+  "lng": 136.60591,
+  "elevation": 2884,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "singgalang",
+  "name": "Gunung Singgalang",
+  "lat": -0.389989451,
+  "lng": 100.3308135,
+  "elevation": 2877,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kandela",
+  "name": "Bulu Kandela \\/ Buyu Kondorung",
+  "lat": -1.29914,
+  "lng": 121.54292,
+  "elevation": 2870,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "butak",
+  "name": "Gunung Butak",
+  "lat": -7.95525,
+  "lng": 112.46513,
+  "elevation": 2868,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "kambuno",
+  "name": "Gunung Kambuno \\/ Lantangunta",
+  "lat": -2.35468,
+  "lng": 120.07109,
+  "elevation": 2855,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "patah",
+  "name": "Gunung Patah",
+  "lat": -4.257579796,
+  "lng": 103.3057421,
+  "elevation": 2850,
+  "region": "Sumatera Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "sumatera-selatan",
+  "name": "Gunung Patah",
+  "lat": -4.257579796,
+  "lng": 103.3057421,
+  "elevation": 2850,
+  "region": "Sumatera Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "bawakaraeng",
+  "name": "Gunung Bawakaraeng",
+  "lat": -5.31666,
+  "lng": 119.9446,
+  "elevation": 2840,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "katopasa",
+  "name": "Buyu Katopasa",
+  "lat": -1.2401,
+  "lng": 121.4264,
+  "elevation": 2825,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "cikuray",
+  "name": "Gunung Cikuray",
+  "lat": -7.322577301,
+  "lng": 107.8599492,
+  "elevation": 2821,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "ijen",
+  "name": "Gunung Ijen-Merapi",
+  "lat": -8.062683,
+  "lng": 114.261977,
+  "elevation": 2803,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "peuet-sagoe",
+  "name": "Peuet Sagoe \\u2013 Gunung Kemiki",
+  "lat": 4.91508,
+  "lng": 96.3288,
+  "elevation": 2801,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "bromo",
+  "name": "Gunung Bromo \\u2013 Gunung Penanjakan",
+  "lat": -7.903737765,
+  "lng": 112.9521129,
+  "elevation": 2782,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "tujuh",
+  "name": "Gunung Tujuh",
+  "lat": -1.701395,
+  "lng": 101.440263,
+  "elevation": 2732,
+  "region": "Jambi",
+  "pdf": false
+ },
+ {
+  "slug": "tinangko",
+  "name": "Buntu Tinangko",
+  "lat": -2.10253,
+  "lng": 119.81115,
+  "elevation": 2730,
+  "region": "Sulawesi Barat",
+  "pdf": false
+ },
+ {
+  "slug": "niefeb",
+  "name": "Niefeb \\/ Oranfebi",
+  "lat": -1.12589,
+  "lng": 133.54334,
+  "elevation": 2726,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "tambora",
+  "name": "Gunung Tambora",
+  "lat": -8.24661,
+  "lng": 117.9588,
+  "elevation": 2722,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pantaicermin",
+  "name": "Gunung Pantaicermin",
+  "lat": -1.278288294,
+  "lng": 100.8017321,
+  "elevation": 2690,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kapalatmada",
+  "name": "Gunung Kapalatmada - Kaku Ghegan",
+  "lat": -3.30065,
+  "lng": 126.21989,
+  "elevation": 2683,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "papandayan",
+  "name": "Gunung Papandayan \\u2013 Gunung Malang",
+  "lat": -7.32893,
+  "lng": 107.71585,
+  "elevation": 2675,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "mekongga",
+  "name": "Gunung Mekongga",
+  "lat": -3.6644,
+  "lng": 121.23673,
+  "elevation": 2650,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "sulawesi-tenggara",
+  "name": "Gunung Mekongga",
+  "lat": -3.6644,
+  "lng": 121.23673,
+  "elevation": 2650,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "bur-ni-kelieten",
+  "name": "Bur ni Kelieten",
+  "lat": 4.55218,
+  "lng": 96.95758,
+  "elevation": 2635,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": true
+ },
+ {
+  "slug": "dieng",
+  "name": "Dieng Plateau \\u2013 Gunung Prau",
+  "lat": -7.19716,
+  "lng": 109.93217,
+  "elevation": 2600,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "talang",
+  "name": "Gunung Talang",
+  "lat": -0.978874,
+  "lng": 100.68163,
+  "elevation": 2597,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "tokala",
+  "name": "Gunung Tokala",
+  "lat": -1.61236,
+  "lng": 121.67082,
+  "elevation": 2593,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "pompangeo",
+  "name": "Pegunungan Pompangeo - Puncak Tenamatua",
+  "lat": -1.6836,
+  "lng": 120.9986,
+  "elevation": 2575,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "tumpu",
+  "name": "Gunung Tumpu",
+  "lat": -1.06426,
+  "lng": 122.19025,
+  "elevation": 2565,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "liman",
+  "name": "Gunung Liman",
+  "lat": -7.8204,
+  "lng": 111.75685,
+  "elevation": 2563,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "raya",
+  "name": "Gunung Raya",
+  "lat": -2.22826,
+  "lng": 101.429974,
+  "elevation": 2543,
+  "region": "Jambi",
+  "pdf": false
+ },
+ {
+  "slug": "torenali",
+  "name": "Bulu Torenali",
+  "lat": -1.27582,
+  "lng": 120.30929,
+  "elevation": 2526,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "sumbing-sumatera",
+  "name": "Gunung Sumbing",
+  "lat": -2.414933689,
+  "lng": 101.7291962,
+  "elevation": 2507,
+  "region": "Jambi",
+  "pdf": false
+ },
+ {
+  "slug": "irau",
+  "name": "Bon Irau",
+  "lat": -0.66168,
+  "lng": 132.88916,
+  "elevation": 2500,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "torompupu",
+  "name": "Bulu Torompupu",
+  "lat": -1.42482,
+  "lng": 119.85634,
+  "elevation": 2495,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "daun",
+  "name": "Bukit Daun \\u2013 Gunung Hulu Palik",
+  "lat": -3.391989,
+  "lng": 102.3425,
+  "elevation": 2493,
+  "region": "Bengkulu",
+  "pdf": false
+ },
+ {
+  "slug": "tohkier",
+  "name": "Tohkier \\/ Kwoka",
+  "lat": -0.65416,
+  "lng": 132.3134,
+  "elevation": 2461,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sibuatan",
+  "name": "Gunung Sibuatan",
+  "lat": 2.91831,
+  "lng": 98.42346,
+  "elevation": 2457,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "patuha",
+  "name": "Gunung Patuha",
+  "lat": -7.16238,
+  "lng": 107.3992,
+  "elevation": 2450,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sinabung",
+  "name": "Gunung Sinabung",
+  "lat": 3.17142,
+  "lng": 98.39063,
+  "elevation": 2450,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "bengkulu",
+  "name": "Gunung Gedang",
+  "lat": -2.736184224,
+  "lng": 101.9195215,
+  "elevation": 2448,
+  "region": "Bengkulu",
+  "pdf": false
+ },
+ {
+  "slug": "gedang",
+  "name": "Gunung Gedang",
+  "lat": -2.736184224,
+  "lng": 101.9195215,
+  "elevation": 2448,
+  "region": "Bengkulu",
+  "pdf": false
+ },
+ {
+  "slug": "tambusisi",
+  "name": "Gunung Tambusisi",
+  "lat": -1.63716,
+  "lng": 121.39058,
+  "elevation": 2422,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "osu-nondoto",
+  "name": "Osu Nando\\u2019oto",
+  "lat": -3.38606,
+  "lng": 121.55774,
+  "elevation": 2421,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "mutis",
+  "name": "Gunung Mutis",
+  "lat": -9.56047,
+  "lng": 124.22755,
+  "elevation": 2417,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "malino",
+  "name": "Ibuyule Malino",
+  "lat": 0.70582,
+  "lng": 120.88763,
+  "elevation": 2410,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "buyu-lumut",
+  "name": "Buyu Lumut",
+  "lat": -1.20363,
+  "lng": 121.80338,
+  "elevation": 2403,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "anjasmoro",
+  "name": "Gunung Anjasmoro",
+  "lat": -7.76757,
+  "lng": 112.47899,
+  "elevation": 2372,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "nokilalaki",
+  "name": "Bulu Nokilalaki",
+  "lat": -1.25535,
+  "lng": 120.16663,
+  "elevation": 2370,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "poco-ngandonalu",
+  "name": "Poco Ngandonalu \\/ Poco Pajung",
+  "lat": -8.65171,
+  "lng": 120.44799,
+  "elevation": 2367,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "malabar",
+  "name": "Gunung Malabar \\u2013 Puncak Besar",
+  "lat": -7.1514397,
+  "lng": 107.62513222,
+  "elevation": 2343,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sempana",
+  "name": "Gunung Sempana",
+  "lat": -8.41911,
+  "lng": 116.5714,
+  "elevation": 2329,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "bulu-nti",
+  "name": "Bulu Nti",
+  "lat": -1.08675,
+  "lng": 119.80073,
+  "elevation": 2324,
+  "region": "Sulawesi Tengah",
+  "pdf": true
+ },
+ {
+  "slug": "hulumasen",
+  "name": "Gunung Hulumasen",
+  "lat": 5.04408,
+  "lng": 95.63336,
+  "elevation": 2315,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "bukit-raya",
+  "name": "Bukit Raya",
+  "lat": -0.65985,
+  "lng": 112.68889,
+  "elevation": 2300,
+  "region": "Kalimantan Tengah",
+  "pdf": true
+ },
+ {
+  "slug": "kalimantan-tengah",
+  "name": "Bukit Raya",
+  "lat": -0.65985,
+  "lng": 112.68889,
+  "elevation": 2300,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "poco-ranakah",
+  "name": "Poco Ranakah",
+  "lat": -8.63662,
+  "lng": 120.53103,
+  "elevation": 2282,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "batukaru",
+  "name": "Gunung Batukaru",
+  "lat": -8.33485,
+  "lng": 115.08844,
+  "elevation": 2276,
+  "region": "Bali",
+  "pdf": false
+ },
+ {
+  "slug": "hijau",
+  "name": "Gunung Hijau",
+  "lat": 0.1425,
+  "lng": 100.2417,
+  "elevation": 2274,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sago",
+  "name": "Gunung Sago",
+  "lat": -0.324129,
+  "lng": 100.67319,
+  "elevation": 2262,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sumatera-barat",
+  "name": "Gunung Sago",
+  "lat": -0.324129,
+  "lng": 100.67319,
+  "elevation": 2262,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "galang",
+  "name": "Bukii Galang",
+  "lat": 1.06256,
+  "lng": 120.93449,
+  "elevation": 2253,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "batu-jumak",
+  "name": "Batu Jumak",
+  "lat": 1.81961,
+  "lng": 115.27266,
+  "elevation": 2250,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "kalimantan-utara",
+  "name": "Batu Jumak",
+  "lat": 1.81961,
+  "lng": 115.27266,
+  "elevation": 2250,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "guntur",
+  "name": "Gunung Guntur \\u2013 Gunung Masigit",
+  "lat": -7.14263954,
+  "lng": 107.8412575,
+  "elevation": 2249,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "libukang",
+  "name": "Bulu Mopeaanooleo",
+  "lat": -3.22333,
+  "lng": 121.19504,
+  "elevation": 2242,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "galunggung",
+  "name": "Gunung Galunggung \\u2013 Gunung Beuticanar",
+  "lat": -7.234457,
+  "lng": 108.069087,
+  "elevation": 2240,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "liangpran",
+  "name": "Gunung Liangpran",
+  "lat": 1.04457,
+  "lng": 114.36708,
+  "elevation": 2240,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "gauttier",
+  "name": "Pegunungan Gauttier",
+  "lat": -2.5708,
+  "lng": 138.6742,
+  "elevation": 2230,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "pesagi",
+  "name": "Gunung Pesagi",
+  "lat": -4.92337,
+  "lng": 104.14645,
+  "elevation": 2230,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "inerie",
+  "name": "Gunung Inerie",
+  "lat": -8.87807,
+  "lng": 120.95442,
+  "elevation": 2227,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "tentolomatinan",
+  "name": "Huidu Tentolomatinan",
+  "lat": 0.938797286,
+  "lng": 121.77651,
+  "elevation": 2227,
+  "region": "Gorontalo",
+  "pdf": false
+ },
+ {
+  "slug": "curam",
+  "name": "Gunung Curam",
+  "lat": 2.27411,
+  "lng": 115.96074,
+  "elevation": 2219,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "bukittunggul",
+  "name": "Gunung Bukittunggul",
+  "lat": -6.8111,
+  "lng": 107.72638,
+  "elevation": 2215,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pangulubao",
+  "name": "Gunung Pangulubao",
+  "lat": 2.58987386,
+  "lng": 99.07922304,
+  "elevation": 2215,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "sibayak",
+  "name": "Gunung Sibayak \\u2013 Gunung Pintau",
+  "lat": 3.24736,
+  "lng": 98.50061,
+  "elevation": 2212,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "salak",
+  "name": "Gunung Salak",
+  "lat": -6.716062,
+  "lng": 106.733567,
+  "elevation": 2211,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "malea",
+  "name": "Gunung Malea",
+  "lat": 0.859979382,
+  "lng": 99.76839685,
+  "elevation": 2199,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "wayang-windu",
+  "name": "Gunung Wayang-Windu",
+  "lat": -7.21083,
+  "lng": 107.64004,
+  "elevation": 2198,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "belayan",
+  "name": "Gunung Belayan",
+  "lat": 1.5258,
+  "lng": 115.9958,
+  "elevation": 2195,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "wondiwoi",
+  "name": "Pegunungan Wondiwoi",
+  "lat": -2.73325,
+  "lng": 134.58421,
+  "elevation": 2187,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kulabu",
+  "name": "Gunung Kulabu",
+  "lat": 0.4717,
+  "lng": 99.8975,
+  "elevation": 2173,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "harun",
+  "name": "Gunung Harun",
+  "lat": 4.12558,
+  "lng": 115.80712,
+  "elevation": 2169,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "abang",
+  "name": "Gunung Abang",
+  "lat": -8.2803,
+  "lng": 115.4297,
+  "elevation": 2151,
+  "region": "Bali",
+  "pdf": false
+ },
+ {
+  "slug": "sorikmarapi",
+  "name": "Gunung Sorikmarapi",
+  "lat": 0.68603,
+  "lng": 99.5392899999999,
+  "elevation": 2145,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "ebulobo",
+  "name": "Gunung Ebulobo",
+  "lat": -8.81712,
+  "lng": 121.19052,
+  "elevation": 2137,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "tebak",
+  "name": "Gunung Tangkit Tebak",
+  "lat": -5.0084,
+  "lng": 104.57543,
+  "elevation": 2115,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "tanggamus",
+  "name": "Gunung Tanggamus",
+  "lat": -5.4271,
+  "lng": 104.6748,
+  "elevation": 2102,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "apad-runan",
+  "name": "Gunung Apad Runan",
+  "lat": 3.45042,
+  "lng": 115.58714,
+  "elevation": 2099,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "tangkuban-parahu",
+  "name": "Gunung Tangkuban Parahu",
+  "lat": -6.753212272,
+  "lng": 107.6059011,
+  "elevation": 2086,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "buku-sibela",
+  "name": "Buku Sibela",
+  "lat": -0.737,
+  "lng": 127.52441,
+  "elevation": 2085,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "pasu",
+  "name": "Gunung Pasu",
+  "lat": -3.338151924,
+  "lng": 102.621782,
+  "elevation": 2078,
+  "region": "Sumatera Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "boliohutu",
+  "name": "Gunung Boliohutu - Huido Ileile",
+  "lat": 0.886375947,
+  "lng": 122.5068553,
+  "elevation": 2072,
+  "region": "Gorontalo",
+  "pdf": false
+ },
+ {
+  "slug": "gorontalo",
+  "name": "Gunung Boliohutu - Huido Ileile",
+  "lat": 0.886375947,
+  "lng": 122.5068553,
+  "elevation": 2072,
+  "region": "Gorontalo",
+  "pdf": false
+ },
+ {
+  "slug": "siel",
+  "name": "Gunung Siel",
+  "lat": -3.3317,
+  "lng": 126.4783,
+  "elevation": 2070,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "burangrang",
+  "name": "Gunung Burangrang",
+  "lat": -6.774184,
+  "lng": 107.55566,
+  "elevation": 2064,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "latuk",
+  "name": "Gunung Latuk",
+  "lat": 2.8808,
+  "lng": 115.6833,
+  "elevation": 2064,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "batu-tiban",
+  "name": "Gunung Mudung Dadu",
+  "lat": 1.57723,
+  "lng": 114.6138,
+  "elevation": 2050,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "ungaran",
+  "name": "Gunung Ungaran \\u2013 Puncak Botak",
+  "lat": -7.18724,
+  "lng": 110.3445,
+  "elevation": 2050,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "cyclops",
+  "name": "Cyclops \\u2013 Gunung Dafonsoro",
+  "lat": -2.5067,
+  "lng": 140.5255,
+  "elevation": 2034,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "gawalise",
+  "name": "Gunung Gawalise",
+  "lat": -0.91071,
+  "lng": 119.7695,
+  "elevation": 2029,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "sembuang",
+  "name": "Gunung Sembuang",
+  "lat": 4.63584,
+  "lng": 97.40843,
+  "elevation": 2028,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "kujat",
+  "name": "Gunung Kujat",
+  "lat": 2.48295,
+  "lng": 116.49381,
+  "elevation": 2024,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "dolok-nabibong",
+  "name": "Dolok Nabibong",
+  "lat": 1.7517,
+  "lng": 99.3858,
+  "elevation": 2015,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "kerihun",
+  "name": "Gunung Kerihun",
+  "lat": 1.03539597,
+  "lng": 113.8895475,
+  "elevation": 2005,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "curunumbeng",
+  "name": "Gunung Curunumbeng \\/ Poco Desu",
+  "lat": -8.71725,
+  "lng": 120.32712,
+  "elevation": 1992,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "klabat",
+  "name": "Gunung Klabat",
+  "lat": 1.45334,
+  "lng": 125.03126,
+  "elevation": 1990,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "malintang",
+  "name": "Gunung Malintang",
+  "lat": 0.47742,
+  "lng": 99.65148,
+  "elevation": 1983,
+  "region": "Sumatera Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pusuk-buhit",
+  "name": "Pusuk Buhit",
+  "lat": 2.60109,
+  "lng": 98.65467,
+  "elevation": 1982,
+  "region": "Sumatera Utara",
+  "pdf": true
+ },
+ {
+  "slug": "ambeso",
+  "name": "Buntu Ambeso",
+  "lat": -3.21368,
+  "lng": 119.80342,
+  "elevation": 1971,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "sulawesi-selatan",
+  "name": "Buntu Ambeso",
+  "lat": -3.21368,
+  "lng": 119.80342,
+  "elevation": 1971,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "kayan",
+  "name": "Gunung Kayan",
+  "lat": 2.17541,
+  "lng": 115.29956,
+  "elevation": 1964,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "matabulawa",
+  "name": "Huidu Matabulawa",
+  "lat": 0.49022,
+  "lng": 123.67352,
+  "elevation": 1964,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "pugung",
+  "name": "Gunung Pugung",
+  "lat": -4.9758,
+  "lng": 103.86,
+  "elevation": 1964,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "rakutak",
+  "name": "Gunung Rakutak",
+  "lat": -7.147885,
+  "lng": 107.734462,
+  "elevation": 1959,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kaba",
+  "name": "Bukit Kaba",
+  "lat": -3.523,
+  "lng": 102.616,
+  "elevation": 1952,
+  "region": "Bengkulu",
+  "pdf": false
+ },
+ {
+  "slug": "sangeang",
+  "name": "Sangeang Api",
+  "lat": -8.19589,
+  "lng": 119.0698,
+  "elevation": 1949,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "batui",
+  "name": "Gunung Batui",
+  "lat": -1.36096,
+  "lng": 122.08144,
+  "elevation": 1930,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "banten",
+  "name": "Gunung Halimun Utara",
+  "lat": -6.710830466,
+  "lng": 106.4516538,
+  "elevation": 1929,
+  "region": "Banten",
+  "pdf": false
+ },
+ {
+  "slug": "halimun",
+  "name": "Gunung Halimun Utara",
+  "lat": -6.710830466,
+  "lng": 106.4516538,
+  "elevation": 1929,
+  "region": "Banten",
+  "pdf": false
+ },
+ {
+  "slug": "buntu-puang",
+  "name": "Buntu Puang",
+  "lat": -3.00768,
+  "lng": 120.08499,
+  "elevation": 1925,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "melatai",
+  "name": "Gunung Melatai",
+  "lat": 1.31047,
+  "lng": 113.56797,
+  "elevation": 1923,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sapathawung-west",
+  "name": "Bukit Sapat Hawung",
+  "lat": 0.44539,
+  "lng": 114.13043,
+  "elevation": 1906,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "besar",
+  "name": "Gunung Besar \\u2013 Halau-halau",
+  "lat": -2.71055,
+  "lng": 115.62599,
+  "elevation": 1901,
+  "region": "Kalimantan Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "jawa-tengah",
+  "name": "Gunung Telomoyo",
+  "lat": -7.361,
+  "lng": 110.39989,
+  "elevation": 1894,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "telomoyo",
+  "name": "Gunung Telomoyo",
+  "lat": -7.361,
+  "lng": 110.39989,
+  "elevation": 1894,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "kelembit",
+  "name": "Gunung Kelembit",
+  "lat": 2.86048,
+  "lng": 115.91794,
+  "elevation": 1890,
+  "region": "Kalimantan Utara",
+  "pdf": false
+ },
+ {
+  "slug": "lampung",
+  "name": "Gunung Seminung",
+  "lat": -4.91081,
+  "lng": 103.96304,
+  "elevation": 1881,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "seminung",
+  "name": "Gunung Seminung",
+  "lat": -4.91081,
+  "lng": 103.96304,
+  "elevation": 1881,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "lubuk-raya",
+  "name": "Gunung Lubuk Raya",
+  "lat": 1.477655,
+  "lng": 99.210661,
+  "elevation": 1880,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "nusa-tenggara-barat",
+  "name": "Olet Sangenges \\/ Puncak Ngengas",
+  "lat": -8.58033,
+  "lng": 117.12222,
+  "elevation": 1871,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "olet-sangenges",
+  "name": "Olet Sangenges \\/ Puncak Ngengas",
+  "lat": -8.58033,
+  "lng": 117.12222,
+  "elevation": 1871,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "manglayang",
+  "name": "Gunung Manglayang",
+  "lat": -6.87793,
+  "lng": 107.74393,
+  "elevation": 1835,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "dola-koyakoya",
+  "name": "Dola Koyakoya",
+  "lat": -8.2212,
+  "lng": 125.0206,
+  "elevation": 1832,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "karangetang",
+  "name": "Gunung Karangetang",
+  "lat": 2.77553,
+  "lng": 125.40621,
+  "elevation": 1827,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "sulawesi-utara",
+  "name": "Gunung Karangetang",
+  "lat": 2.77553,
+  "lng": 125.40621,
+  "elevation": 1827,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "seulawah-agam",
+  "name": "Seulawah Agam",
+  "lat": 5.44714,
+  "lng": 95.65589,
+  "elevation": 1810,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": false
+ },
+ {
+  "slug": "soputan",
+  "name": "Gunung Soputan",
+  "lat": 1.112518088,
+  "lng": 124.73499,
+  "elevation": 1809,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "indonesia",
+  "name": "Gunung Masamba",
+  "lat": -1.75449,
+  "lng": 121.25252,
+  "elevation": 1808,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "masamba",
+  "name": "Gunung Masamba",
+  "lat": -1.75449,
+  "lng": 121.25252,
+  "elevation": 1808,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "sulawesi-tengah",
+  "name": "Gunung Masamba",
+  "lat": -1.75449,
+  "lng": 121.25252,
+  "elevation": 1808,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "gumai",
+  "name": "Gunung Gumai",
+  "lat": -3.883681,
+  "lng": 103.278362,
+  "elevation": 1796,
+  "region": "Sumatera Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "sidole",
+  "name": "Gunung Sidole \\/ Bulu Sinio",
+  "lat": -0.54335,
+  "lng": 119.95919,
+  "elevation": 1785,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "karang",
+  "name": "Gunung Karang",
+  "lat": -6.26861,
+  "lng": 106.04911,
+  "elevation": 1778,
+  "region": "Banten",
+  "pdf": false
+ },
+ {
+  "slug": "fatu-timau",
+  "name": "Fatu Timau",
+  "lat": -9.58061,
+  "lng": 123.93999,
+  "elevation": 1774,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "ambang",
+  "name": "Gunung Ambang",
+  "lat": 0.75713,
+  "lng": 124.41595,
+  "elevation": 1772,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "batuensambang",
+  "name": "Gunung Batuensambang",
+  "lat": 0.138649846,
+  "lng": 113.1088366,
+  "elevation": 1770,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pegunungan-q",
+  "name": "Pegunungan Q",
+  "lat": -3.80213,
+  "lng": 140.65193,
+  "elevation": 1769,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "lawit",
+  "name": "Gunung Lawit",
+  "lat": 1.34203923,
+  "lng": 112.9557952,
+  "elevation": 1767,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sawal",
+  "name": "Gunung Sawal \\u2013 Karantenan",
+  "lat": -7.189202179,
+  "lng": 108.2716727,
+  "elevation": 1764,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "keli-lepembusu",
+  "name": "Keli Lepembusu",
+  "lat": -8.67273,
+  "lng": 121.81107,
+  "elevation": 1754,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "batakbual",
+  "name": "Gunung Batakbual",
+  "lat": -3.5141,
+  "lng": 127.14819,
+  "elevation": 1750,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "kiematubu",
+  "name": "Gunung Kiematubu",
+  "lat": 0.66203,
+  "lng": 127.40296,
+  "elevation": 1750,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "kerenceng",
+  "name": "Gunung Kerenceng",
+  "lat": -6.93407,
+  "lng": 107.88188,
+  "elevation": 1742,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "saran",
+  "name": "Gunung Saran",
+  "lat": -0.42415,
+  "lng": 111.29584,
+  "elevation": 1741,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kelud",
+  "name": "Gunung Kelud",
+  "lat": -7.93477,
+  "lng": 112.313927,
+  "elevation": 1724,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "liyang",
+  "name": "Gunung Liyang",
+  "lat": 0.36664,
+  "lng": 113.70024,
+  "elevation": 1720,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "batur",
+  "name": "Gunung Batur",
+  "lat": -8.23715,
+  "lng": 115.37691,
+  "elevation": 1717,
+  "region": "Bali",
+  "pdf": false
+ },
+ {
+  "slug": "gamalama",
+  "name": "Gunung Gamalama",
+  "lat": 0.80908,
+  "lng": 127.33304,
+  "elevation": 1715,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "egon",
+  "name": "Gunung Egon",
+  "lat": -8.67587,
+  "lng": 122.45503,
+  "elevation": 1708,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "lewotobi",
+  "name": "Gunung Lewotobi",
+  "lat": -8.55452,
+  "lng": 122.78185,
+  "elevation": 1703,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "samosir",
+  "name": "Samosir",
+  "lat": 2.640618,
+  "lng": 98.831913,
+  "elevation": 1698,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "dapi",
+  "name": "Gunung Dapi",
+  "lat": 0.700035956,
+  "lng": 122.0323887,
+  "elevation": 1694,
+  "region": "Gorontalo",
+  "pdf": false
+ },
+ {
+  "slug": "tondongkarambu",
+  "name": "Bulu Tondongkarambu",
+  "lat": -4.75856,
+  "lng": 119.808,
+  "elevation": 1694,
+  "region": "Sulawesi Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "tampomas",
+  "name": "Gunung Tampomas",
+  "lat": -6.763727,
+  "lng": 107.960584,
+  "elevation": 1684,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "niut",
+  "name": "Gunung Niut",
+  "lat": 1.00254,
+  "lng": 109.93332,
+  "elevation": 1682,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pesawaran",
+  "name": "Gunung Pesawaran-Ratai",
+  "lat": -5.51335,
+  "lng": 105.0952,
+  "elevation": 1682,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "buttu-tinaungan",
+  "name": "Buttu Tinaungan",
+  "lat": -2.7367,
+  "lng": 119.0458,
+  "elevation": 1681,
+  "region": "Sulawesi Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kumawa",
+  "name": "Kumawa",
+  "lat": -3.91523,
+  "lng": 133.01079,
+  "elevation": 1680,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "lamongan",
+  "name": "Gunung Lamongan \\u2013 Gunung Tarub",
+  "lat": -7.97542,
+  "lng": 113.3463,
+  "elevation": 1667,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "fudi",
+  "name": "Gunung Fudi \\/ Bukit Gnowo",
+  "lat": -3.36167,
+  "lng": 133.86418,
+  "elevation": 1663,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "nyaan",
+  "name": "Gunung Nyaan",
+  "lat": 1.00799,
+  "lng": 115.00487,
+  "elevation": 1660,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "ili-boleng",
+  "name": "Ili Boleng",
+  "lat": -8.34555,
+  "lng": 123.25626,
+  "elevation": 1658,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "penanggungan",
+  "name": "Gunung Penanggungan",
+  "lat": -7.61561,
+  "lng": 112.61996,
+  "elevation": 1653,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "kelimutu",
+  "name": "Kelimutu",
+  "lat": -8.76436,
+  "lng": 121.8123,
+  "elevation": 1647,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "berangin",
+  "name": "Gunung Berangin",
+  "lat": -0.4967,
+  "lng": 111.0675,
+  "elevation": 1644,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "batuayau",
+  "name": "Gunung Batuayau",
+  "lat": 0.7454,
+  "lng": 114.87956,
+  "elevation": 1642,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "doro-dindi",
+  "name": "Doro Dindi",
+  "lat": -8.39386,
+  "lng": 118.5424,
+  "elevation": 1628,
+  "region": "Nusa Tenggara Barat",
+  "pdf": true
+ },
+ {
+  "slug": "ili-labalekang",
+  "name": "Ili Labalekang",
+  "lat": -8.54454,
+  "lng": 123.38432,
+  "elevation": 1621,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "pulau-obi",
+  "name": "Pulau Obi",
+  "lat": -1.53814,
+  "lng": 127.66871,
+  "elevation": 1611,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "muria",
+  "name": "Gunung Muria \\u2013 Puncak Songolikur",
+  "lat": -6.616241,
+  "lng": 110.890289,
+  "elevation": 1610,
+  "region": "Jawa Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "pegunungan-charles-louis",
+  "name": "Pegunungan Charles Louis",
+  "lat": -3.7508,
+  "lng": 135.245,
+  "elevation": 1587,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "batikap",
+  "name": "Bukit Batikap",
+  "lat": 0.26082,
+  "lng": 113.42845,
+  "elevation": 1580,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "batutenobong",
+  "name": "Gunung Batutenobong",
+  "lat": 0.449870007,
+  "lng": 113.2027625,
+  "elevation": 1580,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "lokon",
+  "name": "Gunung Lokon",
+  "lat": 1.35627,
+  "lng": 124.79715,
+  "elevation": 1580,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "kanamu",
+  "name": "Gunung Kanamu",
+  "lat": -0.73071,
+  "lng": 113.14687,
+  "elevation": 1578,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "beturan",
+  "name": "Gunung Beturan",
+  "lat": -0.057852221,
+  "lng": 112.442104,
+  "elevation": 1577,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "gamkonora",
+  "name": "Gunung Gamkonora",
+  "lat": 1.37835,
+  "lng": 127.53411,
+  "elevation": 1571,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "berumput",
+  "name": "Gunung Berumput \\u2013 Gunung Kanyi",
+  "lat": 1.72075,
+  "lng": 109.6686,
+  "elevation": 1570,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sabampolulu",
+  "name": "Gunung Sabampolulu",
+  "lat": -5.30863,
+  "lng": 121.95585,
+  "elevation": 1570,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "pegunungan-jamur",
+  "name": "Pegunungan Jamur",
+  "lat": -3.5892,
+  "lng": 135.06755,
+  "elevation": 1566,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "pemancung",
+  "name": "Gunung Pemancung",
+  "lat": -0.7254,
+  "lng": 112.17545,
+  "elevation": 1552,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "papua-barat",
+  "name": "Pegunungan Maskur",
+  "lat": -3.0633,
+  "lng": 134.1992,
+  "elevation": 1540,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "tompotika",
+  "name": "Gunung Tompotika \\u2013 Bungkutnyo Seasea",
+  "lat": -0.68089,
+  "lng": 123.11115,
+  "elevation": 1540,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "pegunungan-maskur",
+  "name": "Pegunungan Maskur",
+  "lat": -3.0633,
+  "lng": 134.1992,
+  "elevation": 1540,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "ili-uyelewun",
+  "name": "Ili Uyelewun",
+  "lat": -8.21355,
+  "lng": 123.77578,
+  "elevation": 1523,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "kongpas",
+  "name": "Gunung Kongpas",
+  "lat": 2.0533,
+  "lng": 116.6325,
+  "elevation": 1516,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "rangga",
+  "name": "Gunung Rangga",
+  "lat": -0.68618,
+  "lng": 111.23708,
+  "elevation": 1506,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pulau-yapen",
+  "name": "Pulau Yapen",
+  "lat": -1.77085,
+  "lng": 136.42829,
+  "elevation": 1496,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "fak-fak-mountains",
+  "name": "Pegunungan Fak Fak",
+  "lat": -2.96336,
+  "lng": 132.55174,
+  "elevation": 1490,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "ili-mandiri",
+  "name": "Ili Mandiri",
+  "lat": -8.31428,
+  "lng": 122.9678,
+  "elevation": 1484,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "solita-batu",
+  "name": "Solita Batu",
+  "lat": -3.05653,
+  "lng": 128.63263,
+  "elevation": 1473,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "lewotolo",
+  "name": "Gunung Lewotolo",
+  "lat": -8.27406,
+  "lng": 123.50781,
+  "elevation": 1455,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "watowato",
+  "name": "Bukit Watowato",
+  "lat": 1.01336,
+  "lng": 128.10891,
+  "elevation": 1442,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "dolok-gongonan",
+  "name": "Dolok Gongonan",
+  "lat": 1.152930317,
+  "lng": 99.33005374,
+  "elevation": 1440,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "doro-pundunence",
+  "name": "Doro Pundunence",
+  "lat": -8.48245,
+  "lng": 118.92419,
+  "elevation": 1433,
+  "region": "Nusa Tenggara Barat",
+  "pdf": false
+ },
+ {
+  "slug": "ili-wukoh",
+  "name": "Ili Wukoh",
+  "lat": -8.5709,
+  "lng": 122.65503,
+  "elevation": 1431,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "bawang",
+  "name": "Gunung Bawang",
+  "lat": 0.911093663,
+  "lng": 109.3854802,
+  "elevation": 1428,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "merdai",
+  "name": "Gunung Merdai \\/ Gunung Bentuang",
+  "lat": 0.877556,
+  "lng": 110.250554,
+  "elevation": 1421,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pulau-taliabu",
+  "name": "Pulau Taliabu \\u2013 Lida Godo",
+  "lat": -1.79388,
+  "lng": 124.72475,
+  "elevation": 1415,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "lalaitu",
+  "name": "Gunung Lalaitu",
+  "lat": -7.68416,
+  "lng": 126.51331,
+  "elevation": 1412,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "ibu",
+  "name": "Gunung Ibu",
+  "lat": 1.49067,
+  "lng": 127.6305,
+  "elevation": 1377,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "sebayan",
+  "name": "Gunung Sebayan",
+  "lat": -1.106258423,
+  "lng": 110.9887567,
+  "elevation": 1377,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kie-besi",
+  "name": "Gunung Kie Besi",
+  "lat": 0.31886,
+  "lng": 127.39111,
+  "elevation": 1357,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "dua-saudara",
+  "name": "Gunung Dua Saudara",
+  "lat": 1.48538,
+  "lng": 125.15831,
+  "elevation": 1351,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "pulosari",
+  "name": "Gunung Pulosari",
+  "lat": -6.341661175,
+  "lng": 105.9783492,
+  "elevation": 1346,
+  "region": "Banten",
+  "pdf": false
+ },
+ {
+  "slug": "legiggar",
+  "name": "Gunung Legiggar",
+  "lat": -8.51917,
+  "lng": 124.10539,
+  "elevation": 1344,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "nusa-tenggara-timur",
+  "name": "Gunung Legiggar",
+  "lat": -8.51917,
+  "lng": 124.10539,
+  "elevation": 1344,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "awu",
+  "name": "Gunung Awu",
+  "lat": 3.68832,
+  "lng": 125.44768,
+  "elevation": 1340,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "olet-takan",
+  "name": "Olet Takan",
+  "lat": -8.83692,
+  "lng": 117.4899,
+  "elevation": 1336,
+  "region": "Nusa Tenggara Barat",
+  "pdf": true
+ },
+ {
+  "slug": "toplana",
+  "name": "Gunung Toplana \\/ Totaniwel",
+  "lat": -3.38354,
+  "lng": 128.5,
+  "elevation": 1334,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "legare",
+  "name": "Pegunungan Legare",
+  "lat": -3.46079,
+  "lng": 135.78418,
+  "elevation": 1332,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "penrissen",
+  "name": "Gunung Penrissen",
+  "lat": 1.114455,
+  "lng": 110.222835,
+  "elevation": 1326,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "beriun",
+  "name": "Gunung Beriun",
+  "lat": 1.31637,
+  "lng": 117.46782,
+  "elevation": 1325,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "bukit-buru",
+  "name": "Bukit Buru",
+  "lat": -4.22581,
+  "lng": 134.93084,
+  "elevation": 1322,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "biwa",
+  "name": "Gunung Biwa",
+  "lat": -0.6,
+  "lng": 110.8233,
+  "elevation": 1321,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kujau",
+  "name": "Gunung Kujau",
+  "lat": -0.2258,
+  "lng": 111.2667,
+  "elevation": 1308,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "sangga-buana",
+  "name": "Gunung Sangga Buana",
+  "lat": -6.59077,
+  "lng": 107.2206,
+  "elevation": 1300,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "nyapa",
+  "name": "Gunung Nyapa",
+  "lat": 1.77135,
+  "lng": 117.42567,
+  "elevation": 1290,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "kahung",
+  "name": "Gunung Kahung",
+  "lat": -3.69035,
+  "lng": 115.03069,
+  "elevation": 1285,
+  "region": "Kalimantan Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "kalimantan-selatan",
+  "name": "Gunung Kahung",
+  "lat": -3.69035,
+  "lng": 115.03069,
+  "elevation": 1285,
+  "region": "Kalimantan Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "rajabasa",
+  "name": "Gunung Rajabasa",
+  "lat": -5.78156,
+  "lng": 105.62739,
+  "elevation": 1281,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "mbeliling",
+  "name": "Gunung Mbeliling",
+  "lat": -8.6152,
+  "lng": 119.97625,
+  "elevation": 1275,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "baluran",
+  "name": "Gunung Baluran",
+  "lat": -7.845617749,
+  "lng": 114.3629307,
+  "elevation": 1265,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "dukono",
+  "name": "Gunung Dukono",
+  "lat": 1.69329,
+  "lng": 127.89414,
+  "elevation": 1259,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "maluku-utara",
+  "name": "Gunung Dukono",
+  "lat": 1.69329,
+  "lng": 127.89414,
+  "elevation": 1259,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "kundas",
+  "name": "Gunung Kundas",
+  "lat": 2.4758,
+  "lng": 116.8883,
+  "elevation": 1252,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "rogirogi",
+  "name": "Buku Rogirogi \\/ Bukit Uwatcain",
+  "lat": -0.26598,
+  "lng": 127.75694,
+  "elevation": 1250,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "ringgit",
+  "name": "Gunung Ringgit",
+  "lat": -7.724063,
+  "lng": 113.84654,
+  "elevation": 1249,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "lumut",
+  "name": "Gunung Lumut",
+  "lat": -1.39621,
+  "lng": 115.99029,
+  "elevation": 1236,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "beratus",
+  "name": "Gunung Beratus",
+  "lat": -1.02114,
+  "lng": 116.33624,
+  "elevation": 1235,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "wanggameti",
+  "name": "Gunung Wanggameti",
+  "lat": -10.11635,
+  "lng": 120.23637,
+  "elevation": 1225,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "sabatai",
+  "name": "Gunung Sabatai",
+  "lat": 2.22914,
+  "lng": 128.43367,
+  "elevation": 1220,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "tutoop",
+  "name": "Gunung Tutoop",
+  "lat": 0.9133,
+  "lng": 111.6283,
+  "elevation": 1220,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kehuma",
+  "name": "Gunung Kehuma",
+  "lat": 0.935,
+  "lng": 111.3383,
+  "elevation": 1210,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "ular",
+  "name": "Gunung Ular",
+  "lat": -1.5833,
+  "lng": 111.5908,
+  "elevation": 1208,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "buringayok",
+  "name": "Gunung Buringayok",
+  "lat": -0.00294,
+  "lng": 115.31619,
+  "elevation": 1202,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "bukit-raya-2",
+  "name": "Bukit Raya",
+  "lat": -1.5333,
+  "lng": 111.0817,
+  "elevation": 1200,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "batanta",
+  "name": "Gunung Batanta",
+  "lat": -0.85764,
+  "lng": 130.62403,
+  "elevation": 1184,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "wagura",
+  "name": "Wagura",
+  "lat": -2.7883,
+  "lng": 133.8667,
+  "elevation": 1180,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "daik",
+  "name": "Gunung Daik",
+  "lat": -0.195861457,
+  "lng": 104.550122,
+  "elevation": 1165,
+  "region": "Kepulauan Riau",
+  "pdf": false
+ },
+ {
+  "slug": "kenepai",
+  "name": "Gunung Kenepai",
+  "lat": 0.71,
+  "lng": 111.7175,
+  "elevation": 1159,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "buku-rica",
+  "name": "Buku Rica \\/ Buku Raroang",
+  "lat": -0.49216,
+  "lng": 127.61186,
+  "elevation": 1155,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "palung",
+  "name": "Gunung Palung \\u2013 Ponti",
+  "lat": -1.23344399,
+  "lng": 110.14479,
+  "elevation": 1151,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "loku",
+  "name": "Gunung Loku",
+  "lat": -1.83181,
+  "lng": 126.05247,
+  "elevation": 1135,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "osua-jauer",
+  "name": "Osua Jauer",
+  "lat": -2.9725,
+  "lng": 134.8025,
+  "elevation": 1100,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "kabawo-lambohogo",
+  "name": "Kabawo Lambohogo \\/ Wani",
+  "lat": -4.48664,
+  "lng": 122.9699,
+  "elevation": 1063,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "sahuai",
+  "name": "Gunung Sahuai",
+  "lat": -3.22026,
+  "lng": 128.01502,
+  "elevation": 1050,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "ili-werung",
+  "name": "Ili Werung",
+  "lat": -8.51978,
+  "lng": 123.56368,
+  "elevation": 1047,
+  "region": "Nusa Tenggara Timur",
+  "pdf": true
+ },
+ {
+  "slug": "buntung",
+  "name": "Gunung Buntung",
+  "lat": 1.60395,
+  "lng": 117.41156,
+  "elevation": 1042,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "salahutu",
+  "name": "Gunung Salahutu \\u2013 Gunung Simalopu",
+  "lat": -3.54568,
+  "lng": 128.2558,
+  "elevation": 1038,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "kepulauan-riau",
+  "name": "Gunung Ranai",
+  "lat": 3.975622,
+  "lng": 108.336162,
+  "elevation": 1035,
+  "region": "Kepulauan Riau",
+  "pdf": false
+ },
+ {
+  "slug": "ranai",
+  "name": "Gunung Ranai",
+  "lat": 3.975622,
+  "lng": 108.336162,
+  "elevation": 1035,
+  "region": "Kepulauan Riau",
+  "pdf": false
+ },
+ {
+  "slug": "bonsupiori",
+  "name": "Bonsupiori",
+  "lat": -0.80682,
+  "lng": 135.60561,
+  "elevation": 1034,
+  "region": "Papua",
+  "pdf": false
+ },
+ {
+  "slug": "tombia",
+  "name": "Gunung Tombia \\u2013 Puncak Satu Nappas",
+  "lat": -1.365,
+  "lng": 122.96,
+  "elevation": 1031,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "cabang",
+  "name": "Gunung Cabang",
+  "lat": -1.603402629,
+  "lng": 108.9037595,
+  "elevation": 1030,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "jailolo",
+  "name": "Gunung Jailolo",
+  "lat": 1.08038,
+  "lng": 127.43928,
+  "elevation": 1030,
+  "region": "Maluku Utara",
+  "pdf": false
+ },
+ {
+  "slug": "puruk-sandukui",
+  "name": "Puruk Sandukui",
+  "lat": -0.44691,
+  "lng": 113.52933,
+  "elevation": 1023,
+  "region": "Kalimantan Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "pulau-waigeo",
+  "name": "Gunung Samlor",
+  "lat": -0.0417,
+  "lng": 130.8517,
+  "elevation": 990,
+  "region": "Papua Barat",
+  "pdf": false
+ },
+ {
+  "slug": "pura",
+  "name": "Pulau Pura \\u2013 Gunung Maru",
+  "lat": -8.30001,
+  "lng": 124.35001,
+  "elevation": 986,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "bongkok",
+  "name": "Gunung Bongkok",
+  "lat": -6.601639,
+  "lng": 107.33736,
+  "elevation": 985,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "jawa-barat",
+  "name": "Gunung Bongkok",
+  "lat": -6.601639,
+  "lng": 107.33736,
+  "elevation": 985,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "tuntuli",
+  "name": "Gunung Tuntuli",
+  "lat": -8.3076,
+  "lng": 124.28838,
+  "elevation": 959,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "batu-daya",
+  "name": "Batu Daya",
+  "lat": -1.0165,
+  "lng": 110.335733,
+  "elevation": 958,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kalimantan-barat",
+  "name": "Bukit Kelam",
+  "lat": 0.075578,
+  "lng": 111.652602,
+  "elevation": 940,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kelam",
+  "name": "Bukit Kelam",
+  "lat": 0.075578,
+  "lng": 111.652602,
+  "elevation": 940,
+  "region": "Kalimantan Barat",
+  "pdf": false
+ },
+ {
+  "slug": "parang",
+  "name": "Gunung Parang",
+  "lat": -6.59483,
+  "lng": 107.34564,
+  "elevation": 930,
+  "region": "Jawa Barat",
+  "pdf": false
+ },
+ {
+  "slug": "kalimantan-timur",
+  "name": "Gunung Kulat South",
+  "lat": 1.25145,
+  "lng": 117.28452,
+  "elevation": 914,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "kulat-south",
+  "name": "Gunung Kulat South",
+  "lat": 1.25145,
+  "lng": 117.28452,
+  "elevation": 914,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "pulau-besar",
+  "name": "Pulau Besar \\u2013 Wolong Ladauneng",
+  "lat": -8.46278,
+  "lng": 122.36976,
+  "elevation": 913,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "wawo-lantambaga",
+  "name": "Wawo Lantambaga",
+  "lat": -4.16132,
+  "lng": 123.09554,
+  "elevation": 909,
+  "region": "Sulawesi Tenggara",
+  "pdf": false
+ },
+ {
+  "slug": "lolomatua",
+  "name": "Gunung Lolomatua",
+  "lat": 0.9225,
+  "lng": 97.7103,
+  "elevation": 886,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "sumatera-utara",
+  "name": "Gunung Lolomatua",
+  "lat": 0.9225,
+  "lng": 97.7103,
+  "elevation": 886,
+  "region": "Sumatera Utara",
+  "pdf": false
+ },
+ {
+  "slug": "rokatenda",
+  "name": "Rokatenda",
+  "lat": -8.329,
+  "lng": 121.7101,
+  "elevation": 875,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "wurlali",
+  "name": "Wurlali \\/ Bur Laly",
+  "lat": -7.12189,
+  "lng": 128.67354,
+  "elevation": 868,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "kulat-north",
+  "name": "Gunung Kulat North",
+  "lat": 1.3718,
+  "lng": 117.32754,
+  "elevation": 849,
+  "region": "Kalimantan Timur",
+  "pdf": false
+ },
+ {
+  "slug": "sebesi",
+  "name": "Gunung Sebesi",
+  "lat": -5.95434,
+  "lng": 105.48283,
+  "elevation": 844,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "ara",
+  "name": "Gunung Ara",
+  "lat": -8.5651,
+  "lng": 119.44751,
+  "elevation": 824,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "rakata",
+  "name": "Rakata",
+  "lat": -6.14581,
+  "lng": 105.43998,
+  "elevation": 813,
+  "region": "Lampung",
+  "pdf": false
+ },
+ {
+  "slug": "manado-tua",
+  "name": "Manado Tua",
+  "lat": 1.631218,
+  "lng": 124.69532,
+  "elevation": 800,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "bukiri-kalongan",
+  "name": "Bukiri Kalongan",
+  "lat": 2.34501,
+  "lng": 125.43918,
+  "elevation": 786,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "laworkawra",
+  "name": "Laworkawra",
+  "lat": -6.7408,
+  "lng": 129.51374,
+  "elevation": 781,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "batu-tara",
+  "name": "Batu Tara",
+  "lat": -7.7907,
+  "lng": 123.58522,
+  "elevation": 748,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "doro-ora",
+  "name": "Doro Ora",
+  "lat": -8.76504,
+  "lng": 119.6816,
+  "elevation": 735,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "ruang",
+  "name": "Gunung Ruang",
+  "lat": 2.30644,
+  "lng": 125.36859,
+  "elevation": 725,
+  "region": "Sulawesi Utara",
+  "pdf": false
+ },
+ {
+  "slug": "sebatung",
+  "name": "Gunung Sebatung",
+  "lat": -3.35083,
+  "lng": 116.21134,
+  "elevation": 725,
+  "region": "Kalimantan Selatan",
+  "pdf": false
+ },
+ {
+  "slug": "maras",
+  "name": "Gunung Maras \\u2013 Bukit Buik",
+  "lat": -1.864228,
+  "lng": 105.849178,
+  "elevation": 705,
+  "region": "Bangka Belitung",
+  "pdf": false
+ },
+ {
+  "slug": "bukit-jempol",
+  "name": "Bukit Jempol",
+  "lat": -3.811568,
+  "lng": 103.671023,
+  "elevation": 670,
+  "region": "Sumatera Selatan",
+  "pdf": true
+ },
+ {
+  "slug": "iya",
+  "name": "Gunung Iya",
+  "lat": -8.89128,
+  "lng": 121.64119,
+  "elevation": 657,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "pulau-bawean",
+  "name": "Pulau Bawean \\u2013 Gunung Besar",
+  "lat": -5.78967,
+  "lng": 112.652905,
+  "elevation": 655,
+  "region": "Jawa Timur",
+  "pdf": false
+ },
+ {
+  "slug": "serawerna",
+  "name": "Serawerna",
+  "lat": -6.97631,
+  "lng": 129.14408,
+  "elevation": 655,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "wuarlapna",
+  "name": "Wuarlapna",
+  "lat": -6.31232,
+  "lng": 130.01704,
+  "elevation": 641,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "banda-api",
+  "name": "Banda Api",
+  "lat": -4.52251,
+  "lng": 129.88083,
+  "elevation": 640,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "pulau-weh",
+  "name": "Pulau Weh \\u2013 Cot Kulam",
+  "lat": 5.81259,
+  "lng": 95.28168,
+  "elevation": 630,
+  "region": "Nanggroe Aceh Darussalam",
+  "pdf": true
+ },
+ {
+  "slug": "mules",
+  "name": "Pulau Mules \\u2013 Poco Kepi",
+  "lat": -8.89743,
+  "lng": 120.27021,
+  "elevation": 549,
+  "region": "Nusa Tenggara Timur",
+  "pdf": false
+ },
+ {
+  "slug": "bangka-belitung",
+  "name": "Gunung Tajam",
+  "lat": -2.785943,
+  "lng": 107.873251,
+  "elevation": 510,
+  "region": "Bangka Belitung",
+  "pdf": false
+ },
+ {
+  "slug": "tajam",
+  "name": "Gunung Tajam",
+  "lat": -2.785943,
+  "lng": 107.873251,
+  "elevation": 510,
+  "region": "Bangka Belitung",
+  "pdf": false
+ },
+ {
+  "slug": "jantan",
+  "name": "Gunung Jantan",
+  "lat": 1.09823,
+  "lng": 103.35749,
+  "elevation": 439,
+  "region": "Kepulauan Riau",
+  "pdf": false
+ },
+ {
+  "slug": "colo",
+  "name": "Colo",
+  "lat": -0.1778,
+  "lng": 121.61111,
+  "elevation": 435,
+  "region": "Sulawesi Tengah",
+  "pdf": false
+ },
+ {
+  "slug": "raksa",
+  "name": "Gunung Raksa",
+  "lat": -6.60267826,
+  "lng": 105.24261908,
+  "elevation": 329,
+  "region": "Banten",
+  "pdf": false
+ },
+ {
+  "slug": "gunungapi-wetar",
+  "name": "Gunungapi Wetar",
+  "lat": -6.63515,
+  "lng": 126.66069,
+  "elevation": 282,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "manuk",
+  "name": "Manuk",
+  "lat": -5.54344,
+  "lng": 130.30627,
+  "elevation": 282,
+  "region": "Maluku",
+  "pdf": false
+ },
+ {
+  "slug": "anak-krakatau",
+  "name": "Anak Krakatau",
+  "lat": -6.10118,
+  "lng": 105.42341,
+  "elevation": 157,
+  "region": "Lampung",
+  "pdf": true
+ }
+]
