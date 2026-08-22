@@ -32,7 +32,9 @@ class AppCard extends StatelessWidget {
     final t = ThemeController.instance.theme;
     final deco = hero
         ? BoxDecoration(
-            gradient: t.primaryGradient,
+            // Kartu hero = warna SOLID (bukan gradien) — preferensi user
+            // 2026-08-22: "card card jangan ada gradien, 1 warna aja".
+            color: t.primary,
             borderRadius: BorderRadius.circular(radius),
             boxShadow: [
               BoxShadow(
@@ -68,24 +70,41 @@ class AppCard extends StatelessWidget {
 class SectionHeader extends StatelessWidget {
   final String title;
   final Widget? trailing;
+  final EdgeInsetsGeometry padding;
 
-  const SectionHeader({super.key, required this.title, this.trailing});
+  const SectionHeader({
+    super.key,
+    required this.title,
+    this.trailing,
+    // Default menyisakan 20px kiri (pemakaian lama). Pemanggil bisa set
+    // `padding` kiri = 0 kalau ingin teks sejajar dengan batas kartu
+    // (konten sudah diberi padding oleh ListView induk).
+    this.padding = const EdgeInsets.fromLTRB(20, 20, 20, 10),
+  });
 
   @override
   Widget build(BuildContext context) {
-    final t = ThemeController.instance.theme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 20, 4, 10),
-      child: Row(
-        children: [
-          Text(title.toUpperCase(), style: t.labelCaps(size: 11)),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Container(height: 1, color: t.border),
+    // Self-listening ke ThemeController: sering dipakai `const` (mis.
+    // home_screen) — tanpa ini warna label tidak ikut berubah saat tema
+    // berganti (const = instance identik = rebuild di-skip).
+    return ListenableBuilder(
+      listenable: ThemeController.instance,
+      builder: (context, _) {
+        final t = ThemeController.instance.theme;
+        return Padding(
+          padding: padding,
+          child: Row(
+            children: [
+              Text(title.toUpperCase(), style: t.labelCaps(size: 11)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Container(height: 1, color: t.border),
+              ),
+              if (trailing != null) ...[const SizedBox(width: 10), trailing!],
+            ],
           ),
-          if (trailing != null) ...[const SizedBox(width: 10), trailing!],
-        ],
-      ),
+        );
+      },
     );
   }
 }

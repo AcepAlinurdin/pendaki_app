@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:math' show Point;
 import 'dart:typed_data';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:file_selector/file_selector.dart';
@@ -70,7 +71,6 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
   String? _topoUrl;
   String? _demDirPath;
   String? _demUrl; // URL tile DEM lokal (terrarium)
-  bool _reliefOn = true; // toggle relief 3D (hillshade)
   bool _view3D = false; // mode 3D: kamera miring 60°, atur dengan jari
   Map<String, dynamic>? _style;
 
@@ -99,7 +99,6 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
 
   // Mode tandai puncak MANUAL (ketuk peta) untuk gunung kustom
   bool _peakManualMode = false;
-  bool _addPointMode = false; // mode tandai titik: menempel ke jalur GPX
   bool _showProfile2D = false; // panel profil elevasi 2D realtime
 
   // Info "berapa meter lagi ke puncak" (jarak + sisa naik elevasi)
@@ -108,6 +107,9 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
   @override
   void initState() {
     super.initState();
+    // Catat gunung ini sebagai "peta terakhir dibuka" (dipakai Home utk
+    // kartu mini-peta). Fire-and-forget — tidak perlu menunggu selesai.
+    saveLastOpenedMountain(widget.mountain);
     _area = widget.customArea;
     _loadElevSource();
     _loadRouteAlertPref();
@@ -176,6 +178,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
             'source': 'dem',
             'minzoom': 9,
             'maxzoom': 15,
+            'layout': {'visibility': 'none'},
             'paint': {
               // Exaggeration tinggi + transparan: relief menonjol TAPI peta
               // topo (kontur & label) tetap terlihat — bukan gepeng/cuci.
@@ -194,11 +197,19 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     _loadSummitElev();
   }
 
-  /// Muat prakiraan cuaca yang tersimpan di paket gunung ini (offline).
+  /// Muat prakiraan cuaca paket gunung ini (offline), lalu OTOMATIS coba
+  /// perbarui ke data terbaru kalau ada sinyal. Gagal/offline → data lama
+  /// (yang tersimpan) tetap dipakai — tidak ditimpa.
   Future<void> _loadWeather() async {
     final w = await loadWeather(widget.mountain.slug);
     if (!mounted) return;
     setState(() => _weather = w);
+    // Auto-refresh diam-diam: refreshWeather mengembalikan null kalau
+    // jaringan/API gagal (data lama tetap utuh di disk & layar).
+    final fresh = await refreshWeather(
+        widget.mountain.slug, widget.mountain.lat, widget.mountain.lng);
+    if (!mounted) return;
+    if (fresh != null) setState(() => _weather = fresh);
   }
 
   /// Muat jalur GPX impor yang tersimpan di paket gunung ini (offline).
@@ -478,12 +489,18 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
           circleStrokeWidth: 2.5,
         ));
     // Jalur GPX impor (jalur orang lain): garis oranye menyambung
-    // (beda warna dari rekaman biru).
+    // (beda warna dari rekaman biru). Casing putih biar kontras di semua
+    // latar — termasuk area tanpa tile (peta kosong/gelap).
     await controller.addGeoJsonSource('imported-source', _emptyCollection());
+    await controller.addLineLayer('imported-source', 'imported-line-casing',
+        const LineLayerProperties(
+          lineColor: '#FFFFFF',
+          lineWidth: 12,
+        ));
     await controller.addLineLayer('imported-source', 'imported-line',
         const LineLayerProperties(
           lineColor: '#FF6B35',
-          lineWidth: 4,
+          lineWidth: 7,
         ));
     // Penanda POI dari file GPX impor: lingkaran oranye kecil.
     // Keterangan (nama + kategori) muncul saat titik diklik di peta.
@@ -509,6 +526,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
   void _syncTrack() {
     final c = _mapController;
     if (c == null || fullPath.length < 2) return;
+    final disp = _downsampleForDisplay(fullPath) ?? fullPath;
     c.setGeoJsonSource('track-source', {
       'type': 'FeatureCollection',
       'features': [
@@ -516,7 +534,8 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
           'type': 'Feature',
           'geometry': {
             'type': 'LineString',
-            'coordinates': fullPath.map((p) => [p.longitude, p.latitude]).toList(),
+            'coordinates':
+                disp.map((p) => [p.longitude, p.latitude]).toList(),
           },
           'properties': <String, dynamic>{},
         }
@@ -545,19 +564,77 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     });
   }
 
-  /// Tombol penanda diklik → tandai posisi GPS yang sedang dipijak.
-  void _addWaypointHere() {
+  /// Dialog isi NAMA penanda saat menandai (flag / ketuk peta).
+  /// Default "Tanda N" — user bisa edit (mis. "Pos 1", "Basecamp", dll).
+  /// Return null kalau dibatalkan / nama kosong.
+  Future<String?> _promptWaypointName(String defaultName) {
+    final t = theme.theme;
+    final controller = TextEditingController(text: defaultName);
+    return showDialog<String>(
+      context: context,
+      // Dialog di ANCHOR ATAS layar — tidak pernah bergeser saat keyboard
+      // muncul (tidak pakai viewInsets.bottom yang mengangkat dialog).
+      builder: (ctx) => Align(
+        alignment: Alignment.topCenter,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 84),
+          child: AlertDialog(
+            backgroundColor: t.card,
+            title: Text('Nama Penanda',
+                style: TextStyle(color: t.text, fontSize: 16)),
+            content: TextField(
+              controller: controller,
+              autofocus: true,
+              maxLength: 30,
+              style: TextStyle(color: t.text),
+              cursorColor: t.accent,
+              onSubmitted: (v) => Navigator.pop(ctx, v.trim()),
+              decoration: InputDecoration(
+                hintText: 'mis. Pos 1, Basecamp, Puncak',
+                hintStyle: TextStyle(color: t.textSecondary),
+                filled: true,
+                fillColor: t.background,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child:
+                    Text('Batal', style: TextStyle(color: t.textSecondary)),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+                child: Text('Simpan',
+                    style: TextStyle(
+                        color: t.accent, fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Tombol penanda diklik → minta nama (default "Tanda N") → tandai posisi
+  /// GPS yang sedang dipijak.
+  Future<void> _addWaypointHere() async {
     final loc = currentLoc;
     if (loc == null) {
       _showAlert('Info', 'Lokasi GPS belum tersedia.');
       return;
     }
+    final name = await _promptWaypointName('Tanda ${_waypoints.length + 1}');
+    if (!mounted || name == null || name.isEmpty) return; // dibatalkan
     setState(() {
       _waypoints = [
         ..._waypoints,
         Waypoint(
           id: 'wp-${DateTime.now().millisecondsSinceEpoch}',
-          name: 'Penanda ${_waypoints.length + 1}',
+          name: name,
           latitude: loc.latitude,
           longitude: loc.longitude,
         ),
@@ -623,24 +700,6 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     });
   }
 
-  /// Toggle relief 3D (hillshade) — tampil/sembunyi layer bayangan relief.
-  Future<void> _toggleRelief() async {
-    final on = !_reliefOn;
-    setState(() => _reliefOn = on);
-    try {
-      await _mapController?.setLayerProperties(
-        'dem-hillshade',
-        HillshadeLayerProperties(
-          visibility: on ? 'visible' : 'none',
-          hillshadeExaggeration: 2.0,
-          hillshadeShadowColor: '#1E3528',
-          hillshadeHighlightColor: '#FFF4DA',
-          hillshadeAccentColor: '#1F5433',
-        ),
-      );
-    } catch (_) {}
-  }
-
   /// Mode 3D: miringkan kamera 60° — gunung terlihat dari samping,
   /// posisi bisa diatur dengan jari (2 jari geser = miring/putar).
   Future<void> _toggle3D() async {
@@ -667,7 +726,13 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     if (_importingGpx) return; // proteksi double-klik
     _importingGpx = true;
     try {
-      const group = XTypeGroup(label: 'GPX', extensions: ['gpx']);
+      // XTypeGroup KOSONG (tanpa ekstensi/mime) → picker Android pakai
+      // setType("*/*") → SEMUA file tampil. JANGAN pakai extensions:
+      // ['gpx', 'xml'] — Android MimeTypeMap TIDAK kenal ekstensi 'gpx'
+      // (di-skip), sisa 'xml' → setType("text/xml") → file .gpx asli
+      // DISEMBUNYIKAN dari picker (gejala: "kalau xml bisa, gpx tidak").
+      // Validasi isi file tetap dilakukan parseGpx (non-GPX → alert jelas).
+      const group = XTypeGroup(label: 'GPX');
       final file = await openFile(acceptedTypeGroups: const [group]);
       if (file == null) return;
       final content = await file.readAsString();
@@ -695,15 +760,21 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
       });
       _syncImported();
       if (best != null && best.isNotEmpty) {
-        final p = best.first;
         await _mapController?.animateCamera(
-          CameraUpdate.newLatLngZoom(LatLng(p.latitude, p.longitude), 14),
+          _fitTrackCamera(best),
           duration: const Duration(milliseconds: 800),
         );
       }
       if (!mounted) return;
+      // Hint: jalur sangat pendek (rekaman diam/GPS jitter) → garis ada
+      // tapi mikrokopis, kasih tahu user supaya tidak bingung.
+      final short = best != null && _trackSpanMeters(best) < 30;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Jalur diimpor: ${data.name}')),
+        SnackBar(
+          content: Text(short
+              ? 'Jalur diimpor, tapi sangat pendek (< 30 m) — garis mungkin tak terlihat'
+              : 'Jalur diimpor: ${data.name}'),
+        ),
       );
     } catch (_) {
       if (mounted) {
@@ -712,6 +783,54 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     } finally {
       _importingGpx = false;
     }
+  }
+
+  /// Rentang jalur dalam METER (dari bounding box lat/lng) — untuk deteksi
+  /// jalur "mikrokopis" hasil rekaman diam.
+  double _trackSpanMeters(List<GpxPoint> pts) {
+    var minLat = double.infinity, maxLat = -double.infinity;
+    var minLng = double.infinity, maxLng = -double.infinity;
+    for (final p in pts) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+    final dLat = (maxLat - minLat) * 111000;
+    final dLng = (maxLng - minLng) *
+        111000 *
+        math.cos(minLat * math.pi / 180).abs();
+    return math.sqrt(dLat * dLat + dLng * dLng);
+  }
+
+  /// Kamera ke TENGAH jalur `pts` dengan zoom disesuaikan rentang rutenya
+  /// (rute pendek → zoom dalam, rute panjang → zoom luar). Sebelumnya cuma
+  /// lompat ke titik pertama zoom 14 — kalau rute panjang, ujung lain
+  /// di luar layar; kalau rute di area tanpa tile, terlihat "kosong".
+  CameraUpdate _fitTrackCamera(List<GpxPoint> pts) {
+    if (pts.length == 1) {
+      return CameraUpdate.newLatLngZoom(
+          LatLng(pts.first.latitude, pts.first.longitude), 14);
+    }
+    var minLat = double.infinity, maxLat = -double.infinity;
+    var minLng = double.infinity, maxLng = -double.infinity;
+    for (final p in pts) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+    final cLat = (minLat + maxLat) / 2;
+    final cLng = (minLng + maxLng) / 2;
+    final span = math.max(maxLat - minLat, maxLng - minLng);
+    if (span <= 0) {
+      return CameraUpdate.newLatLngZoom(LatLng(cLat, cLng), 15);
+    }
+    // ~0.0005° ≈ 50 m → zoom 16; tiap span 2× → zoom turun 1.
+    final zoom = (16 - (math.log(span / 0.0005) / math.ln2))
+        .clamp(10.0, 16.0)
+        .toDouble();
+    return CameraUpdate.newLatLngZoom(LatLng(cLat, cLng), zoom);
   }
 
   /// Hapus jalur impor (file + tampilan).
@@ -797,63 +916,21 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
                         style: TextStyle(
                             fontSize: 13, color: Color(0xFF888888)))
                   else ...[
-                    // Kondisi saat ini (saat data diambil/diperbarui)
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: t.background,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: t.border),
-                      ),
-                      child: Row(
-                        children: [
-                          Text(weatherCodeInfo(w.codeNow).emoji,
-                              style: const TextStyle(fontSize: 28)),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                    '${weatherCodeInfo(w.codeNow).label} · ${w.tempNow.round()}°C',
-                                    style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: t.text)),
-                                const SizedBox(height: 2),
-                                Text(
-                                    'Angin ${w.windNow.toStringAsFixed(0)} km/j — saat data diambil',
-                                    style: TextStyle(
-                                        fontSize: 12,
-                                        color: t.textSecondary)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: _dayCard(
-                              t, w.days.isNotEmpty ? w.days[0] : null,
-                              'Hari ini'),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _dayCard(
-                              t, w.days.length > 1 ? w.days[1] : null,
-                              'Besok'),
-                        ),
+                        _dayCard(
+                            t, w.days.isNotEmpty ? w.days[0] : null,
+                            'Hari ini', w),
+                        const SizedBox(height: 12),
+                        _dayCard(
+                            t, w.days.length > 1 ? w.days[1] : null,
+                            'Besok', w),
                       ],
                     ),
                     const SizedBox(height: 10),
-                    // 🌊 Prediksi lautan awan (jam 05-09) untuk tiap hari
+                    // ⚠️ Peringatan cuaca: badai, hujan lebat, angin, dll
                     if (w.hours.isNotEmpty) ...[
-                      _seaCloudCard(t, w),
-                      const SizedBox(height: 12),
-                      // ⚠️ Peringatan cuaca: badai, hujan lebat, angin, dll
                       _warningsCard(t, w),
                       const SizedBox(height: 14),
                     ],
@@ -899,46 +976,14 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     }
   }
 
-  /// Kartu prediksi lautan awan untuk tiap hari (jam 05-09).
-  Widget _seaCloudCard(AppTheme t, MountainWeather w) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: t.background,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: t.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('LAUTAN AWAN (pagi 05-09)', style: t.labelCaps(size: 10)),
-          const SizedBox(height: 10),
-          for (var i = 0; i < w.days.length; i++) ...[
-            _seaRow(t, w, w.days[i], i == 0 ? 'Hari ini' : 'Besok'),
-            if (i < w.days.length - 1) const SizedBox(height: 8),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            'Peluang lautan awan: awan rendah tebal di lembah + langit '
-            'atas bersih. Kalau berawan penuh, lautan awan tidak terlihat.',
-            style: TextStyle(fontSize: 10, color: t.textSecondary, height: 1.3),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _seaRow(AppTheme t, MountainWeather w, WeatherDay day, String label) {
-    final s = seaCloudInfo(w, day);
+  Widget _seaRow(AppTheme t, String slotLabel,
+      ({String label, bool good, String hours}) s) {
     return Row(
       children: [
         SizedBox(
-          width: 52,
-          child: Text(label,
-              style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: t.textSecondary)),
+          width: 70,
+          child: Text(slotLabel,
+              style: TextStyle(fontSize: 11, color: t.textSecondary)),
         ),
         const SizedBox(width: 8),
         Container(
@@ -953,7 +998,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
         Expanded(
           child: Text(s.label,
               style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: s.good ? t.success : t.text)),
         ),
@@ -961,7 +1006,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
           const SizedBox(width: 6),
           Text(s.hours,
               style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 11,
                   fontWeight: FontWeight.w800,
                   color: (s.good && s.hours != 'sudah lewat')
                       ? t.accent
@@ -999,10 +1044,10 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
         key = 'badai';
       } else if (code == 65 ||
           code == 67 ||
-          code == 80 ||
-          code == 81 ||
-          code == 82 ||
-          precip >= 80) {
+          code == 82) {
+        // Hujan DERAS: dari KODE WMO (intensitas tertanam di kode), bukan
+        // probabilitas. (Bug lama: code==80 [hujan ringan] & precip>=80
+        // dianggap "hujan lebat" — probabilitas ≠ intensitas.)
         key = 'hujan lebat';
       } else if (code == 71 ||
           code == 73 ||
@@ -1011,7 +1056,18 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
           code == 85 ||
           code == 86) {
         key = 'salju';
-      } else if (code == 61 || code == 63 || code == 66 || precip >= 60) {
+      } else if (code == 51 ||
+          code == 53 ||
+          code == 55 ||
+          code == 61 ||
+          code == 63 ||
+          code == 66 ||
+          code == 80 ||
+          code == 81) {
+        // Hujan ringan/sedang + gerimis + hujan beku + hujan deras ringan
+        key = 'hujan';
+      } else if (precip >= 70) {
+        // Probabilitas sangat tinggi meski kode "cerah/berawan" → waspada hujan
         key = 'hujan';
       } else if (h.windSpeed >= 45) {
         key = 'angin';
@@ -1089,9 +1145,27 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
             ),
             if (i < ws.length - 1) const SizedBox(height: 8),
           ],
+          const SizedBox(height: 10),
+          Text(_seasonNote(),
+              style: TextStyle(
+                  fontSize: 10, color: t.textSecondary, height: 1.3)),
         ],
       ),
     );
+  }
+
+  /// Catatan konteks musim untuk peringatan cuaca: prakiraan hujan/badai
+  /// kurang akurat di musim kemarau dibanding musim hujan.
+  String _seasonNote() {
+    // Kemarau: April–Sep (bulan 4-9). Hujan: Okt–Maret.
+    final month = DateTime.now().month;
+    const dry = [4, 5, 6, 7, 8, 9];
+    if (dry.contains(month)) {
+      return 'Konteks musim kemarau: prakiraan hujan/badai kurang akurat — '
+          'awan bisa berubah tanpa hujan. Tetap waspada.';
+    }
+    return 'Konteks musim hujan: hujan/badai lebih sering & cepat berubah. '
+        'Pastikan bawaan jas hujan & perlengkapan tahan air.';
   }
 
   /// Strip per jam (24 jam ke depan): waktu, ikon, suhu, peluang hujan.
@@ -1144,7 +1218,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     );
   }
 
-  Widget _dayCard(AppTheme t, WeatherDay? d, String label) {
+  Widget _dayCard(AppTheme t, WeatherDay? d, String label, MountainWeather w) {
     if (d == null) {
       return Container(
         padding: const EdgeInsets.all(14),
@@ -1156,7 +1230,21 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
         child: Text('—', style: TextStyle(color: t.textSecondary)),
       );
     }
-    final info = weatherCodeInfo(d.weatherCode);
+    // Kondisi & suhu diambil dari data PER JAM (konsisten dgn strip "PER JAM").
+    // Kode harian Open-Meteo (d.weatherCode) sering beda dari per jam
+    // (kode harian cenderung nyatet kondisi paling parah sepanjang hari).
+    final hr = w.hours.where((h) => h.time.startsWith(d.date)).toList();
+    final code = _dominantCode(hr, d.weatherCode);
+    final info = weatherCodeInfo(code);
+    double? tMin, tMax;
+    for (final h in hr) {
+      if (tMin == null || h.temp < tMin) tMin = h.temp;
+      if (tMax == null || h.temp > tMax) tMax = h.temp;
+    }
+    final minT = tMin ?? d.tempMin;
+    final maxT = tMax ?? d.tempMax;
+    final pagi = seaCloudRangeInfo(w.hours, d.date, 5, 9); // pagi 05–09
+    final sore = seaCloudRangeInfo(w.hours, d.date, 15, 19); // sore 15–19
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -1167,32 +1255,61 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
-              style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: t.textSecondary)),
-          const SizedBox(height: 2),
-          Text(_fmtDay(d.date),
-              style: TextStyle(fontSize: 11, color: t.textSecondary)),
-          const SizedBox(height: 8),
+          Row(
+            children: [
+              Text(label.toUpperCase(), style: t.labelCaps(size: 9)),
+              const Spacer(),
+              Text(_fmtDay(d.date),
+                  style: TextStyle(fontSize: 9.5, color: t.textSecondary)),
+            ],
+          ),
+          const SizedBox(height: 6),
           Text('${info.emoji} ${info.label}',
               style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: t.text)),
-          const SizedBox(height: 6),
-          Text('${d.tempMin.round()}° / ${d.tempMax.round()}°C',
-              style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: t.text)),
           const SizedBox(height: 4),
-          Text('💧 ${d.precipProb?.round() ?? 0}% · 🌬 ${d.windSpeed.round()} km/j',
-              style: TextStyle(fontSize: 12, color: t.textSecondary)),
+          Row(
+            children: [
+              Text('${minT.round()}° / ${maxT.round()}°C',
+                  style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: t.text)),
+              const Spacer(),
+              Text('💧${d.precipProb?.round() ?? 0}% 🌬${d.windSpeed.round()}',
+                  style: TextStyle(fontSize: 11, color: t.textSecondary)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text('LAUTAN AWAN', style: t.labelCaps(size: 9, color: t.textSecondary)),
+          const SizedBox(height: 6),
+          _seaRow(t, 'Pagi 05–09', pagi),
+          const SizedBox(height: 4),
+          _seaRow(t, 'Sore 15–19', sore),
         ],
       ),
     );
+  }
+
+  /// Kode cuaca yang paling sering muncul pada data per jam `hr` (mode).
+  /// `fallback` = kode harian Open-Meteo kalau `hr` kosong.
+  int _dominantCode(List<WeatherHour> hr, int fallback) {
+    if (hr.isEmpty) return fallback;
+    final freq = <int, int>{};
+    var best = hr.first.weatherCode;
+    var bestCount = 0;
+    for (final h in hr) {
+      final c = h.weatherCode;
+      final n = (freq[c] ?? 0) + 1;
+      freq[c] = n;
+      if (n > bestCount) {
+        bestCount = n;
+        best = c;
+      }
+    }
+    return best;
   }
 
   String _fmtDay(String iso) {
@@ -1245,18 +1362,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     });
   }
 
-  /// Tombol "Tandai Puncak" diklik → simpan posisi GPS saat ini sebagai
-  /// puncak gunung kustom ini.
-  void _setPeakHere() {
-    final loc = currentLoc;
-    if (loc == null) {
-      _showAlert('Info', 'Lokasi GPS belum tersedia.');
-      return;
-    }
-    _setPeakAt(loc.latitude, loc.longitude);
-  }
-
-  /// Simpan titik puncak (dari GPS atau ketukan manual di peta).
+  /// Simpan titik puncak (dari ketukan manual di peta).
   void _setPeakAt(double lat, double lng) {
     setState(() {
       _area = _area?.copyWith(peakLat: lat, peakLng: lng);
@@ -1316,10 +1422,6 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
       _setPeakAt(coordinates.latitude, coordinates.longitude);
       return;
     }
-    if (_addPointMode) {
-      _addPointAt(coordinates.latitude, coordinates.longitude);
-      return;
-    }
     if (!showImported || importedWaypoints.isEmpty) return;
     final c = _mapController;
     if (c == null) return;
@@ -1367,43 +1469,6 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
       return '${(meters / 1000).toStringAsFixed(1)} km';
     }
     return '${meters.round()} m';
-  }
-
-  /// Tambah titik hasil ketukan — MENEMPEL ke titik terdekat di jalur GPX.
-  void _addPointAt(double lat, double lng) {
-    final w = _snapToTrack(lat, lng);
-    setState(() {
-      _waypoints = [..._waypoints, w];
-      _addPointMode = false;
-    });
-    _syncWaypoints();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text('${w.name} ditambahkan — menempel ke jalur'),
-        duration: const Duration(seconds: 2),
-      ));
-  }
-
-  /// Pindahkan koordinat ketukan ke titik TERDEKAT di jalur GPX impor
-  /// (pakai jalur FULL resolusi biar presisi).
-  Waypoint _snapToTrack(double lat, double lng) {
-    final path = importedPathFull ?? importedPath;
-    final name = 'Titik ${_waypoints.length + 1}';
-    if (path == null || path.length < 2) {
-      return Waypoint(latitude: lat, longitude: lng, name: name);
-    }
-    var best = path[0];
-    var bestD = double.infinity;
-    for (final p in path) {
-      final d = haversine(lat, lng, p.latitude, p.longitude);
-      if (d < bestD) {
-        bestD = d;
-        best = p;
-      }
-    }
-    return Waypoint(latitude: best.latitude, longitude: best.longitude,
-        name: name);
   }
 
   /// Jarak ANTAR DUA TITIK mengikuti GARIS jalur GPX (bukan garis lurus).
@@ -1683,13 +1748,16 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
   String get _slopeLabel2D => ElevationProfile2D.formatSlopeLabel(
       ElevationProfile2D.slopeDegrees(_profileSource2D));
 
-  /// Kartu daftar jarak antar titik berurutan (mengikuti garis jalur GPX).
-  Widget _buildDistancesCard(AppTheme t, bool isDark) {
+  /// Strip PENANDA + jarak antar titik — tertanam di toolbar bawah.
+  /// Header: jumlah penanda + tombol Undo. List jarak mengikuti jalur GPX.
+  Widget _buildWaypointsStrip(AppTheme t, bool isDark) {
     final tablet = MediaQuery.sizeOf(context).width >= 600;
     return Container(
-      width: tablet ? 230 : 190,
+      width: double.infinity,
       padding: EdgeInsets.all(tablet ? 12 : 10),
       decoration: BoxDecoration(
+        // Solid cukup gelap/terang (seperti chip GPX) — jangan transparan,
+        // teks & kartu harus jelas kelihatan di atas peta.
         color: isDark ? const Color(0xE61E1E1E) : const Color(0xE6FFFFFF),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: t.border),
@@ -1702,63 +1770,89 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('JARAK ANTAR TITIK (ikut jalur)', style: t.labelCaps(size: 9)),
-          const SizedBox(height: 6),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 96),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < _waypoints.length - 1; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 3),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                                color: const Color(0xFFFF9500),
-                                shape: BoxShape.circle),
-                          ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              '${_waypoints[i].name} → ${_waypoints[i + 1].name}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: 11, color: t.textSecondary),
+          Row(
+            children: [
+              Expanded(
+                child:
+                    Text('PENANDA (${_waypoints.length})', style: t.labelCaps(size: 9)),
+              ),
+              GestureDetector(
+                onTap: _undoWaypoint,
+                behavior: HitTestBehavior.opaque,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.undo, size: 14, color: t.notification),
+                    const SizedBox(width: 3),
+                    Text('Undo',
+                        style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: t.notification)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (_waypoints.length >= 2) ...[
+            const SizedBox(height: 6),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 84),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < _waypoints.length - 1; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 3),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                  color: const Color(0xFFFF9500),
+                                  shape: BoxShape.circle),
                             ),
-                          ),
-                          Text(
-                              _fmtDist(_trackDistBetween(
-                                      _waypoints[i], _waypoints[i + 1]) *
-                                  1000),
-                              style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w800,
-                                  color: t.text)),
-                        ],
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                '${_waypoints[i].name} → ${_waypoints[i + 1].name}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                    fontSize: 11, color: t.textSecondary),
+                              ),
+                            ),
+                            Text(
+                                _fmtDist(_trackDistBetween(
+                                        _waypoints[i], _waypoints[i + 1])),
+                                style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: t.text)),
+                          ],
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
   }
 
-  /// Terbang ke puncak gunung.
+  /// Terbang ke puncak: gunung kustom → puncak yang DITANDAI manual (kalau
+  /// sudah ada), selain itu → titik pusat gunung.
   Future<void> goToSummit() async {
     final c = _mapController;
     if (c == null) return;
+    final p =
+        _peakCoords ?? (lat: widget.mountain.lat, lng: widget.mountain.lng);
     await c.animateCamera(
-      CameraUpdate.newLatLngZoom(
-          LatLng(widget.mountain.lat, widget.mountain.lng), 14),
+      CameraUpdate.newLatLngZoom(LatLng(p.lat, p.lng), 14),
       duration: const Duration(milliseconds: 1200),
     );
   }
@@ -1926,9 +2020,12 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     final mq = MediaQuery.sizeOf(context);
     final isTablet = mq.width >= 600;
     final isSmall = mq.width < 380;
-    final recSize = isTablet ? 92.0 : (isSmall ? 72.0 : 80.0);
     return Scaffold(
       backgroundColor: t.background,
+      // JANGAN resize body saat keyboard muncul (dialog nama penanda dll) —
+      // MapLibre/GL map jadi "gepeng/meleyot" kalau widget peta ke-resize
+      // (aspect ratio berubah). Dialog mengurus insets-nya sendiri.
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: t.background,
         foregroundColor: t.text,
@@ -1936,28 +2033,7 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
         scrolledUnderElevation: 0,
         title: Text(widget.mountain.name,
             style: t.title(18)),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.cloud_outlined),
-            tooltip: 'Perkiraan cuaca',
-            onPressed: _showWeatherSheet,
-          ),
-          IconButton(
-            icon: const Icon(Icons.route_outlined),
-            tooltip: 'Impor jalur GPX',
-            onPressed: _importGpx,
-          ),
-          IconButton(
-            icon: const Icon(Icons.flag_outlined),
-            tooltip: 'Lihat puncak',
-            onPressed: goToSummit,
-          ),
-          IconButton(
-            icon: const Icon(Icons.my_location),
-            tooltip: 'Lokasi saya',
-            onPressed: goToMyLocation,
-          ),
-        ],
+        // Semua tombol pindah ke toolbar bawah (Cuaca, Impor, Puncak, Lokasi)
       ),
       body: Stack(
         children: [
@@ -1999,33 +2075,49 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
             right: 16,
             child: LayoutBuilder(
               builder: (ctx, constraints) {
-                final small = constraints.maxWidth < 380;
+                final radius = isTablet ? 26.0 : 22.0;
                 return Container(
-                  padding: EdgeInsets.symmetric(
-                      vertical: isSmall ? 10 : 13,
-                      horizontal: small ? 6 : (isTablet ? 22 : 14)),
                   decoration: BoxDecoration(
-                    color:
-                        isDark ? const Color(0xE61E1E1E) : const Color(0xE6FFFFFF),
-                    borderRadius: BorderRadius.circular(isTablet ? 22 : 18),
-                    border: Border.all(color: t.border),
-                    boxShadow: const [
+                    borderRadius: BorderRadius.circular(radius),
+                    boxShadow: [
                       BoxShadow(
-                          color: Colors.black26,
-                          blurRadius: 12,
-                          offset: Offset(0, 4))
+                          color: Colors.black.withValues(alpha: 0.18),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8)),
                     ],
                   ),
-                  child: small
-                      ? Column(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(radius),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                            vertical: isSmall ? 10 : 13,
+                            horizontal: isSmall ? 8 : (isTablet ? 22 : 14)),
+                        decoration: BoxDecoration(
+                          color: (isDark
+                                  ? const Color(0xFF12160E)
+                                  : Colors.white)
+                              .withValues(alpha: isDark ? 0.72 : 0.78),
+                          borderRadius: BorderRadius.circular(radius),
+                          border: Border.all(
+                            color: Colors.white.withValues(
+                                alpha: isDark ? 0.14 : 0.45),
+                          ),
+                        ),
+                        child: Column(
                           children: [
                             Row(
                               children: [
                                 _infoCol(t, 'JARAK',
                                     '${distanceKm.toStringAsFixed(2)} km', t.text,
-                                    small: true),
-                                _infoCol(t, 'WAKTU', getTimeStr(timer), t.text,
-                                    small: true),
+                                    tablet: isTablet),
+                                _infoCol(
+                                    t,
+                                    'KECEPATAN',
+                                    '${getCurrentSpeed().toStringAsFixed(1)} km/j',
+                                    t.text,
+                                    tablet: isTablet),
                                 _infoCol(
                                     t,
                                     'ELEVASI',
@@ -2033,132 +2125,115 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
                                         ? '${_elevation!.round()} m'
                                         : '--',
                                     t.text,
-                                    small: true),
+                                    tablet: isTablet),
                               ],
                             ),
                             const SizedBox(height: 8),
                             Row(
                               children: [
-                                _infoCol(
-                                    t,
-                                    'KECEPATAN',
-                                    '${getCurrentSpeed().toStringAsFixed(1)} km/j',
-                                    t.text,
-                                    small: true),
-                                _infoCol(
-                                    t,
-                                    'ELEV+',
-                                    '${elevationGain.toStringAsFixed(0)} m',
-                                    t.accent,
-                                    small: true),
-                                const Spacer(),
+                                const Spacer(flex: 1),
+                                Expanded(
+                                  flex: 2,
+                                  child: _infoCol(
+                                      t, 'WAKTU', getTimeStr(timer), t.text,
+                                      tablet: isTablet),
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: _infoCol(
+                                      t,
+                                      'ELEV+',
+                                      '${elevationGain.toStringAsFixed(0)} m',
+                                      t.accent,
+                                      tablet: isTablet),
+                                ),
+                                const Spacer(flex: 1),
                               ],
                             ),
                           ],
-                        )
-                      : Row(
-                          children: [
-                            _infoCol(t, 'JARAK',
-                                '${distanceKm.toStringAsFixed(2)} km', t.text,
-                                tablet: isTablet),
-                            _infoCol(
-                                t,
-                                'KECEPATAN',
-                                '${getCurrentSpeed().toStringAsFixed(1)} km/j',
-                                t.text,
-                                tablet: isTablet),
-                            _infoCol(
-                                t,
-                                'ELEVASI',
-                                _elevation != null
-                                    ? '${_elevation!.round()} m'
-                                    : '--',
-                                t.text,
-                                tablet: isTablet),
-                            _infoCol(t, 'WAKTU', getTimeStr(timer), t.text,
-                                tablet: isTablet),
-                            _infoCol(
-                                t,
-                                'ELEV+',
-                                '${elevationGain.toStringAsFixed(0)} m',
-                                t.accent,
-                                tablet: isTablet),
-                          ],
                         ),
+                      ),
+                    ),
+                  ),
                 );
               },
             ),
           ),
-          // Kompas (statis/dinamis)
-          Positioned(
-            top: 120,
-            right: 16,
-            child: _buildCompass(t, isDark),
-          ),
-          // Chip jalur GPX impor (sisi kiri, sejajar kompas)
+          // Kompas pindah ke toolbar bawah (item "Kompas")
+          // Chip jalur GPX impor (sisi kiri, di bawah card stats — tidak mepet)
           if ((importedPath != null && importedPath!.isNotEmpty) ||
               importedWaypoints.isNotEmpty)
             Positioned(
-              top: 120,
+              top: 130,
               left: 16,
-              child: Container(
-                constraints: BoxConstraints(
-                    maxWidth: MediaQuery.of(context).size.width * 0.5),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                decoration: BoxDecoration(
-                  color:
-                      isDark ? const Color(0xE61E1E1E) : const Color(0xE6FFFFFF),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                      color: t.accent.withValues(alpha: 0.35), width: 1),
-                  boxShadow: const [
-                    BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 8,
-                        offset: Offset(0, 2))
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.route, color: t.accent, size: 16),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        importedName ?? 'Jalur impor',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: t.text),
+                        child: Container(
+                          constraints: BoxConstraints(
+                              maxWidth: MediaQuery.of(context).size.width * 0.5),
+                          padding:
+                              const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                          decoration: BoxDecoration(
+                            color:
+                                isDark ? const Color(0xE61E1E1E) : const Color(0xE6FFFFFF),
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(
+                                color: t.accent.withValues(alpha: 0.35), width: 1),
+                            boxShadow: const [
+                              BoxShadow(
+                                  color: Colors.black26,
+                                  blurRadius: 8,
+                                  offset: Offset(0, 2))
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.route, color: t.accent, size: 16),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  importedName ?? 'Jalur impor',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: t.text),
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() => showImported = !showImported);
+                                  _syncImported();
+                                },
+                                child: Icon(
+                                  showImported
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                  size: 16,
+                                  color: t.accent,
+                                ),
+                              ),
+                              const SizedBox(width: 2),
+                              GestureDetector(
+                                onTap: _removeImportedGpx,
+                                child: Icon(Icons.close,
+                                    color: t.notification, size: 16),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 6),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() => showImported = !showImported);
-                        _syncImported();
-                      },
-                      child: Icon(
-                        showImported
-                            ? Icons.visibility
-                            : Icons.visibility_off,
-                        color: t.textSecondary,
-                        size: 16,
+                    // Kartu keterangan penanda (sisi kanan, sejajar chip GPX)
+                    if (_waypoints.isNotEmpty)
+                      Positioned(
+                        top: 130,
+                        right: 16,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 210),
+                          child: _buildWaypointsStrip(t, isDark),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 2),
-                    GestureDetector(
-                      onTap: _removeImportedGpx,
-                      child: Icon(Icons.close,
-                          color: t.notification, size: 16),
-                    ),
-                  ],
-                ),
-              ),
-            ),
           // Panel profil elevasi 2D realtime (posisi user + kemiringan)
           if (_showProfile2D)
             Positioned(
@@ -2235,233 +2310,14 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
                 ),
               ),
             ),
-          // Banner mode tandai titik (menempel ke jalur GPX)
-          if (_addPointMode)
-            Positioned(
-              top: 120,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-                  decoration: BoxDecoration(
-                    gradient: t.primaryGradient,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: const [
-                      BoxShadow(
-                          color: Colors.black38,
-                          blurRadius: 10,
-                          offset: Offset(0, 4))
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.touch_app,
-                          color: Colors.white, size: 16),
-                      const SizedBox(width: 6),
-                      Text('Ketuk peta — titik menempel ke jalur oranye',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white)),
-                      const SizedBox(width: 6),
-                      GestureDetector(
-                        onTap: () =>
-                            setState(() => _addPointMode = false),
-                        child: const Icon(Icons.close,
-                            color: Colors.white, size: 16),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          // Tombol penanda (flag): klik → tandai posisi GPS saat ini
+          // Toolbar bawah: SEMUA kontrol peta (header + sisi + rekam) di sini
+          _buildBottomToolbar(t, isDark),
+          // Info sisa jarak ke puncak (real-time, di atas toolbar)
           Positioned(
-            top: 174,
-            right: 16,
-            child: Column(
-              children: [
-                _mapBtn(
-                    icon: Icons.flag,
-                    onTap: _addWaypointHere,
-                    active: false,
-                    t: t,
-                    isDark: isDark),
-                const SizedBox(height: 10),
-                // Relief 3D (hillshade dari DEM) — biar tampilan lebih realistis
-                _mapBtn(
-                    icon: Icons.terrain,
-                    onTap: _toggleRelief,
-                    active: _reliefOn,
-                    t: t,
-                    isDark: isDark),
-                const SizedBox(height: 10),
-                // Mode 3D: miringkan kamera (tilt 60°) — atur dengan jari
-                _mapBtn(
-                    icon: Icons.threed_rotation,
-                    onTap: _toggle3D,
-                    active: _view3D,
-                    t: t,
-                    isDark: isDark),
-                const SizedBox(height: 10),
-                // Tandai titik sendiri: ketuk peta → menempel ke jalur GPX
-                _mapBtn(
-                    icon: _addPointMode
-                        ? Icons.my_location
-                        : Icons.add_location_alt,
-                    onTap: () => setState(() {
-                          _addPointMode = !_addPointMode;
-                          _peakManualMode = false;
-                        }),
-                    active: _addPointMode,
-                    t: t,
-                    isDark: isDark),
-                const SizedBox(height: 10),
-                // Profil elevasi 2D realtime (posisi + kemiringan)
-                _mapBtn(
-                    icon: Icons.show_chart,
-                    onTap: () =>
-                        setState(() => _showProfile2D = !_showProfile2D),
-                    active: _showProfile2D,
-                    t: t,
-                    isDark: isDark),
-                if (_waypoints.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  _mapBtn(
-                      icon: Icons.undo,
-                      onTap: _undoWaypoint,
-                      active: false,
-                      size: 38,
-                      t: t,
-                      isDark: isDark),
-                ],
-                // Kartu jarak antar titik (mengikuti garis jalur GPX)
-                if (_waypoints.length >= 2) ...[
-                  const SizedBox(height: 10),
-                  _buildDistancesCard(t, isDark),
-                ],
-                if (widget.customArea != null) ...[
-                  const SizedBox(height: 10),
-                  _mapBtn(
-                      icon: Icons.star,
-                      onTap: _setPeakHere,
-                      active: _area?.hasPeak == true,
-                      activeColor: const Color(0xFFFFD700),
-                      t: t,
-                      isDark: isDark),
-                  const SizedBox(height: 10),
-                  // Tandai puncak MANUAL: aktifkan → ketuk peta
-                  _mapBtn(
-                      icon: Icons.touch_app,
-                      onTap: () => setState(() {
-                            _peakManualMode = !_peakManualMode;
-                            _addPointMode = false;
-                          }),
-                      active: _peakManualMode,
-                      t: t,
-                      isDark: isDark),
-                ],
-              ],
-            ),
-          ),
-          // Info sisa jarak ke puncak (real-time, di atas tombol rekam)
-          Positioned(
-            bottom: 130,
+            bottom: 180,
             left: 0,
             right: 0,
             child: Center(child: _buildPeakInfoChip(t, isDark)),
-          ),
-          // Tombol rekam
-          Positioned(
-            bottom: 32,
-            left: 0,
-            right: 0,
-            child: Column(
-              children: [
-                // Ring luar lembut + tombol gradien (responsif)
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Container(
-                      width: recSize + 14,
-                      height: recSize + 14,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: (activeRecording ? t.notification : t.primary)
-                              .withValues(alpha: 0.3),
-                          width: 2,
-                        ),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: toggleRecording,
-                      child: Container(
-                        width: recSize,
-                        height: recSize,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: activeRecording
-                                ? const [Color(0xFFE5484D), Color(0xFFB91C1C)]
-                                : t.primaryGradient.colors,
-                          ),
-                          border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.35),
-                              width: 3),
-                          boxShadow: const [
-                            BoxShadow(
-                                color: Colors.black38,
-                                blurRadius: 14,
-                                offset: Offset(0, 5))
-                          ],
-                        ),
-                        child: Icon(
-                          activeRecording ? Icons.stop : Icons.play_arrow,
-                          color: Colors.white,
-                          size: 30,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                if (activeRecording)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: t.notification.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 7,
-                            height: 7,
-                            decoration: BoxDecoration(
-                                color: t.notification, shape: BoxShape.circle),
-                          ),
-                          const SizedBox(width: 5),
-                          Text('REC',
-                              style: TextStyle(
-                                  color: t.notification,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.5)),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
           ),
           if (showSummaryModal) _buildSummaryModal(t, isDark),
         ],
@@ -2520,39 +2376,263 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
     );
   }
 
-  /// Tombol bulat kaca modern — konsisten & responsif (44 HP / 48 tablet).
-  Widget _mapBtn({
+  // MARK: - toolbar bawah (semua kontrol peta)
+
+  /// Toolbar glass di bawah peta: tombol header + tombol sisi + rekam,
+  /// masing-masing ikon + label. Kondisional: baris custom area & penanda.
+  Widget _buildBottomToolbar(AppTheme t, bool isDark) {
+    return Positioned(
+      bottom: 10,
+      left: 10,
+      right: 10,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(4, 10, 4, 10),
+            decoration: BoxDecoration(
+              color:
+                  isDark ? const Color(0x8A12160E) : const Color(0x8AFFFFFF),
+              border: Border.all(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.14)
+                    : Colors.black.withValues(alpha: 0.10),
+                width: 1,
+              ),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: const [
+                BoxShadow(
+                    color: Colors.black38, blurRadius: 20, offset: Offset(0, 8))
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _toolbarItem(
+                        icon: Icons.cloud_outlined,
+                        label: 'Cuaca',
+                        onTap: _showWeatherSheet,
+                        active: false,
+                        t: t),
+                    _toolbarItem(
+                        icon: Icons.route_outlined,
+                        label: 'Impor',
+                        onTap: _importGpx,
+                        active: showImported,
+                        t: t),
+                    _recItem(t),
+                    _toolbarItem(
+                        icon: Icons.flag_outlined,
+                        label: 'Tandai Pos',
+                        onTap: _addWaypointHere,
+                        // Menyala saat sudah ada penanda (pos) yang ditandai
+                        active: _waypoints.isNotEmpty,
+                        t: t),
+                    _toolbarItem(
+                        icon: Icons.threed_rotation,
+                        label: '3D',
+                        onTap: _toggle3D,
+                        active: _view3D,
+                        t: t),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _toolbarItem(
+                        icon: Icons.show_chart,
+                        label: 'Elevasi',
+                        onTap: () => setState(
+                            () => _showProfile2D = !_showProfile2D),
+                        active: _showProfile2D,
+                        t: t),
+                    _toolbarItem(
+                        icon: Icons.flag,
+                        label: 'Puncak',
+                        onTap: goToSummit,
+                        active: false,
+                        t: t),
+                    _toolbarItem(
+                        icon: Icons.my_location,
+                        label: 'Lokasi',
+                        onTap: goToMyLocation,
+                        active: false,
+                        t: t),
+                    _compassItem(t),
+                    // Tombol ketuk peta → tandai puncak manual (khusus gunung kustom)
+                    if (widget.customArea != null)
+                      _toolbarItem(
+                          icon: Icons.touch_app,
+                          label: 'Tandai Puncak',
+                          onTap: () => setState(
+                              () => _peakManualMode = !_peakManualMode),
+                          // Menyala saat mode ketuk aktif ATAU puncak sudah
+                          // ditandai manual.
+                          active:
+                              _peakManualMode || _area?.hasPeak == true,
+                          t: t),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Item toolbar: ikon bulat + label kecil di bawahnya.
+  Widget _toolbarItem({
     required IconData icon,
+    required String label,
     required VoidCallback onTap,
     required bool active,
     required AppTheme t,
-    required bool isDark,
-    double? size,
     Color? activeColor,
-    Widget? child,
+    double iconSize = 21,
   }) {
-    final s = size ?? (MediaQuery.sizeOf(context).width >= 600 ? 48.0 : 44.0);
     final col = activeColor ?? t.accent;
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width: s,
-        height: s,
-        decoration: BoxDecoration(
-          color: active
-              ? col
-              : (isDark ? const Color(0xE61E1E1E) : const Color(0xE6FFFFFF)),
-          shape: BoxShape.circle,
-          border: Border.all(
-              color: active ? col : t.border, width: active ? 1.5 : 1),
-          boxShadow: const [
-            BoxShadow(
-                color: Colors.black26, blurRadius: 6, offset: Offset(0, 2))
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox(
+        width: 58,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color:
+                    active ? col.withValues(alpha: 0.22) : Colors.transparent,
+                border: Border.all(
+                    color: active ? col : t.border.withValues(alpha: 0.6),
+                    width: active ? 1.6 : 1),
+                boxShadow: active
+                    ? [
+                        BoxShadow(
+                            color: col.withValues(alpha: 0.35),
+                            blurRadius: 8,
+                            offset: Offset(0, 2))
+                      ]
+                    : null,
+              ),
+              child: Icon(icon,
+                  size: iconSize, color: active ? col : t.textSecondary),
+            ),
+            const SizedBox(height: 3),
+            Text(label,
+                maxLines: 2, // label panjang ("Tandai Puncak") wrap 2 baris
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: 9.5,
+                    height: 1.15,
+                    fontWeight: FontWeight.w600,
+                    color: active ? col : t.textSecondary)),
           ],
         ),
-        child: child ??
-            Icon(icon,
-                color: active ? Colors.white : t.accent, size: s * 0.46),
+      ),
+    );
+  }
+
+  /// Item REKAM di tengah toolbar — tombol gradien, label = timer saat
+  /// merekam / "Rekam" saat idle.
+  Widget _recItem(AppTheme t) {
+    final rec = activeRecording;
+    return GestureDetector(
+      onTap: toggleRecording,
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox(
+        width: 62,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: rec
+                      ? const [Color(0xFFE5484D), Color(0xFFB91C1C)]
+                      : t.primaryGradient.colors,
+                ),
+                border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.4), width: 2.5),
+                boxShadow: const [
+                  BoxShadow(
+                      color: Colors.black38,
+                      blurRadius: 12,
+                      offset: Offset(0, 4))
+                ],
+              ),
+              child: Icon(rec ? Icons.stop : Icons.play_arrow,
+                  color: Colors.white, size: 26),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              rec ? getTimeStr(timer) : 'Rekam',
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 9.5,
+                fontWeight: FontWeight.w700,
+                color: rec ? t.notification : t.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Item KOMPAS di toolbar — jarum berputar mengikuti bearing, tap = utara.
+  Widget _compassItem(AppTheme t) {
+    const s = 42.0;
+    return GestureDetector(
+      onTap: _resetNorth,
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox(
+        width: 58,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: s,
+              height: s,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: compassMode
+                    ? t.accent.withValues(alpha: 0.16)
+                    : Colors.transparent,
+                border: Border.all(
+                    color: compassMode
+                        ? t.accent
+                        : t.border.withValues(alpha: 0.6),
+                    width: 1),
+              ),
+              child: Transform.rotate(
+                angle: -_bearing * math.pi / 180,
+                child: CustomPaint(
+                    painter: _CompassPainter(), size: const Size(s, s)),
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text('Kompas',
+                style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w600,
+                    color: compassMode ? t.accent : t.textSecondary)),
+          ],
+        ),
       ),
     );
   }
@@ -2799,39 +2879,8 @@ class _MountainMapScreenState extends State<MountainMapScreen> {
 
   // MARK: - kompas
 
-  /// Kompas statis+dinamis seperti Google Maps.
-  /// - Mode statis (default): utara selalu di atas, peta tidak ikut berputar.
-  /// - Mode dinamis: peta ikut berputar mengikuti arah hadap HP
-  ///   (myLocationTrackingMode.trackingCompass).
-  /// Tap kompas → kembali ke utara (mode statis).
-  Widget _buildCompass(AppTheme t, bool isDark) {
-    final s = MediaQuery.sizeOf(context).width >= 600 ? 48.0 : 44.0;
-    return GestureDetector(
-      onTap: _resetNorth,
-      child: Container(
-        width: s,
-        height: s,
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xE61E1E1E) : const Color(0xE6FFFFFF),
-          shape: BoxShape.circle,
-          border: Border.all(
-              color: compassMode ? t.accent : t.border, width: 1.5),
-          boxShadow: const [
-            BoxShadow(
-                color: Colors.black26, blurRadius: 6, offset: Offset(0, 2))
-          ],
-        ),
-        child: Transform.rotate(
-          angle: -_bearing * math.pi / 180,
-          child: CustomPaint(
-            painter: _CompassPainter(),
-            size: Size(s, s),
-          ),
-        ),
-      ),
-    );
-  }
-
+  /// Kompas sudah pindah ke toolbar bawah (item "Kompas", `_compassItem`).
+  /// Kembalikan kamera ke utara (mode statis).
   Future<void> _resetNorth() async {
     final c = _mapController;
     setState(() => compassMode = false);

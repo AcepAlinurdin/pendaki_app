@@ -313,6 +313,9 @@ class _MountainListScreenState extends State<MountainListScreen> {
   }
 
   void _showDetail(Mountain m) {
+    // Catat sebagai "peta terakhir dibuka" supaya kartu mini-peta di Home
+    // otomatis ter-update (notifier global + prefs) saat user membuka gunung.
+    saveLastOpenedMountain(m);
     final t = theme.theme;
     showModalBottomSheet(
       context: context,
@@ -374,7 +377,8 @@ class _MountainListScreenState extends State<MountainListScreen> {
                   message: 'Coba kata kunci lain atau nama provinsi.',
                 )
               : ListView(
-                  padding: EdgeInsets.zero,
+                  // bottom 110 = ruang konten terakhir di bawah navbar kaca
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 110),
                   children: [
                     _buildHero(t, totalMountains, totalProvinces),
                     // Beri jarak lebih lega dari search pill
@@ -404,11 +408,7 @@ class _MountainListScreenState extends State<MountainListScreen> {
   Widget _buildHero(AppTheme t, int totalMountains, int totalProvinces) {
     return Container(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.primary, AppColors.primaryDark],
-        ),
+        color: AppColors.primary,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       clipBehavior: Clip.antiAlias,
@@ -452,7 +452,7 @@ class _MountainListScreenState extends State<MountainListScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Text('Jelajahi Gunung\nIndonesia',
+                  const Text('Cari gunung yang akan anda kunjungi',
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 27,

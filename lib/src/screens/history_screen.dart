@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/app_widgets.dart';
+import '../widgets/route_silhouette.dart';
 import 'trip_detail_screen.dart';
 
 /// Port dari src/screens/HistoryScreen.tsx
@@ -124,71 +125,153 @@ class _TripCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = ThemeController.instance.theme;
+    final rawName = trip.mountainName ?? '';
+    final name =
+        rawName.trim().isEmpty ? 'Pendakian Gunung' : rawName;
     return AppCard(
       onTap: onTap,
       margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: t.accent.withValues(
-                      alpha: t.isDark ? 0.18 : 0.10),
-                  borderRadius: BorderRadius.circular(AppRadii.pill),
+          // Hero gradien hutan + siluet gunung (kartu tidak monoton lagi)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: t.primary,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(AppRadii.lg),
+              ),
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  right: -10,
+                  bottom: -16,
+                  width: 160,
+                  child: MountainBackdrop(
+                    height: 76,
+                    layers: [
+                      Colors.white.withValues(alpha: 0.05),
+                      Colors.white.withValues(alpha: 0.09),
+                    ],
+                  ),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                Row(
                   children: [
-                    Icon(Icons.calendar_today, color: t.accent, size: 11),
-                    const SizedBox(width: 5),
-                    Text(trip.date,
-                        style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: t.accent)),
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.16),
+                        border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.35)),
+                      ),
+                      child: const Icon(Icons.landscape_rounded,
+                          color: Colors.white, size: 22),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white),
+                          ),
+                          const SizedBox(height: 3),
+                          Row(
+                            children: [
+                              const Icon(Icons.calendar_today,
+                                  color: Colors.white70, size: 10),
+                              const SizedBox(width: 4),
+                              Text(
+                                trip.date,
+                                style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white
+                                        .withValues(alpha: 0.75)),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: onDelete,
+                      child: Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white.withValues(alpha: 0.14),
+                        ),
+                        child: Icon(
+                            Icons.delete_outline,
+                            color: Colors.white.withValues(alpha: 0.9),
+                            size: 17),
+                      ),
+                    ),
                   ],
                 ),
-              ),
-              GestureDetector(
-                onTap: onDelete,
-                child: Icon(Icons.delete_outline,
-                    color: t.textSecondary, size: 19),
-              ),
-            ],
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
-          Text(trip.mountainName ?? 'Pendakian Gunung',
-              style: t.title(17)),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: StatTile(
-                  value: trip.distance.toDouble().toStringAsFixed(1),
-                  label: 'km · Jarak',
+          // Body: statistik (elevasi dibulatkan) + kartu mini siluet rute
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      StatTile(
+                        value: trip.distance.toDouble().toStringAsFixed(1),
+                        label: 'km · Jarak',
+                      ),
+                      const SizedBox(height: 10),
+                      StatTile(
+                        value: trip.maxElev != null
+                            ? '${trip.maxElev!.round()}'
+                            : '—',
+                        label: 'm · Tertinggi',
+                        valueColor: trip.maxElev != null
+                            ? t.accent
+                            : t.textSecondary,
+                      ),
+                      const SizedBox(height: 10),
+                      StatTile(value: trip.durationStr, label: 'Durasi'),
+                    ],
+                  ),
                 ),
-              ),
-              Expanded(
-                child: StatTile(
-                  value: trip.maxElev != null ? '${trip.maxElev}' : '—',
-                  label: 'm · Tertinggi',
-                  valueColor:
-                      trip.maxElev != null ? t.accent : t.textSecondary,
+                const SizedBox(width: 12),
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: t.accent.withValues(
+                        alpha: t.isDark ? 0.16 : 0.08),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                        color: t.accent.withValues(alpha: 0.18)),
+                  ),
+                  child: Center(
+                    child: RouteSilhouette(
+                        points: trip.path, color: t.accent, size: 34),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: StatTile(
-                  value: trip.durationStr,
-                  label: 'Durasi',
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

@@ -24,6 +24,10 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // NOTE: abiFilters di ndk{} TIDAK memfilter .so dari plugin AAR
+        // (terbukti APK tetap berisi 3 ABI) dan bentrok dengan
+        // `--split-per-abi`. Batasi ABI via flag flutter:
+        //   flutter build apk --release --target-platform android-arm64
     }
 
     buildTypes {

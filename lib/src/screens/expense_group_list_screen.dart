@@ -110,7 +110,7 @@ class _ExpenseGroupListScreenState extends State<ExpenseGroupListScreen> {
         foregroundColor: t.text,
         elevation: 0,
         centerTitle: false,
-        title: Text('Iuran',
+        title: Text('Patungan',
             style: t.title(20)),
       ),
       body: SafeArea(
@@ -166,7 +166,7 @@ class _ExpenseGroupListScreenState extends State<ExpenseGroupListScreen> {
                           'Buat grup untuk mulai mencatat dan membagi pengeluaran pendakian.',
                     )
                   : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+                      padding: const EdgeInsets.fromLTRB(20, 10, 20, 110),
                       itemCount: sorted.length,
                       itemBuilder: (context, i) {
                         final item = sorted[i];

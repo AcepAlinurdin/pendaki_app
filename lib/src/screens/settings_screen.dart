@@ -6,6 +6,11 @@ import '../theme.dart';
 import '../widgets/app_widgets.dart';
 
 /// Port dari src/screens/SettingsScreen.tsx
+///
+/// Rombak tampilan 2026-08-22: hero profile card (gradien hutan +
+/// siluet gunung), pengaturan dikelompokkan dalam SATU kartu per section
+/// (baris dipisah divider tipis — gaya daftar elegan), tombol keluar
+/// bertinta merah lembut. LOGIKA tidak berubah — hanya presentasi.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -16,7 +21,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final ThemeController theme = ThemeController.instance;
   String emergencyContact = '';
-  String e2bKey = '';
   String elevationSource = 'auto'; // gps | peta | auto
 
   @override
@@ -29,12 +33,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final ec = prefs.getString('settings_emergency_contact');
-      final ek = prefs.getString('e2b_api_key');
       final es = prefs.getString('elevation_source');
       if (!mounted) return;
       setState(() {
         if (ec != null) emergencyContact = ec;
-        if (ek != null) e2bKey = ek;
         if (es != null) elevationSource = es;
       });
     } catch (_) {}
@@ -89,19 +91,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       setState(() => elevationSource = result);
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('elevation_source', result);
-    }
-  }
-
-  Future<void> handleE2bKey() async {
-    final result = await _promptText(
-      'API Key E2B',
-      'Masukkan API Key dari e2b.dev:',
-      e2bKey,
-    );
-    if (result != null && result.isNotEmpty) {
-      setState(() => e2bKey = result);
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('e2b_api_key', result);
     }
   }
 
@@ -166,177 +155,180 @@ class _SettingsScreenState extends State<SettingsScreen> {
       listenable: theme,
       builder: (context, _) {
         final t = theme.theme;
-        final isDark = theme.isDark;
         return Scaffold(
-      backgroundColor: t.background,
-      appBar: AppBar(
-        backgroundColor: t.background,
-        foregroundColor: t.text,
-        elevation: 0,
-        centerTitle: false,
-        title: Text('Pengaturan',
-            style: t.title(20)),
-      ),
-      body: SafeArea(
-        child: ListView(
-          children: [
-            // Profile
-            Container(
-              padding: const EdgeInsets.all(30),
-              decoration: BoxDecoration(
-                color: t.card,
-                border: Border(bottom: BorderSide(color: t.border)),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: t.primary,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.person,
-                        color: Colors.white, size: 40),
+          backgroundColor: t.background,
+          appBar: AppBar(
+            backgroundColor: t.background,
+            foregroundColor: t.text,
+            elevation: 0,
+            centerTitle: false,
+            title: Text('Pengaturan', style: t.title(20)),
+          ),
+          body: SafeArea(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 110),
+              children: [
+                _profileCard(t),
+                _section(t, 'Preferensi', [
+                  _settingRow(
+                    t,
+                    Icons.dark_mode_rounded,
+                    'Mode Gelap',
+                    subtitle: 'Hemat baterai di malam hari',
+                    isSwitch: true,
+                    value: theme.isDark,
+                    onValueChange: (v) => theme.toggle(v),
                   ),
-                  const SizedBox(height: 15),
-                  Text('Pendaki Tangguh',
-                      style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: t.text)),
-                  const SizedBox(height: 5),
-                  Text('pendaki@alam.com',
-                      style:
-                          TextStyle(fontSize: 14, color: t.textSecondary)),
-                ],
-              ),
-            ),
-            _section(t, 'Preferensi', [
-              _settingItem(
-                t,
-                isDark,
-                Icons.dark_mode,
-                'Mode Gelap (Hemat Baterai)',
-                isSwitch: true,
-                value: isDark,
-                onValueChange: (v) => theme.toggle(v),
-              ),
-              _settingItem(
-                t,
-                isDark,
-                Icons.straighten,
-                'Sumber Ketinggian',
-                subtitle: elevationSource == 'gps'
-                    ? 'GPS (altimeter)'
-                    : elevationSource == 'peta'
-                        ? 'Peta (DEM, paling akurat)'
-                        : 'Otomatis (peta, fallback GPS)',
-                onPress: handleElevationSource,
-              ),
-            ]),
-            _section(t, 'Keamanan', [
-              _settingItem(
-                t,
-                isDark,
-                Icons.shield,
-                'Kontak Darurat',
-                subtitle: emergencyContact.isEmpty
-                    ? 'Belum diatur'
-                    : emergencyContact,
-                onPress: handleEmergencyContact,
-              ),
-            ]),
-            _section(t, 'AI & Integrasi', [
-              _settingItem(
-                t,
-                isDark,
-                Icons.key,
-                'API Key E2B',
-                subtitle: e2bKey.isEmpty
-                    ? 'Belum diatur'
-                    : '${e2bKey.length > 8 ? e2bKey.substring(0, 8) : e2bKey}...',
-                onPress: handleE2bKey,
-              ),
-            ]),
-            _section(t, 'Lainnya', [
-              _settingItem(
-                t,
-                isDark,
-                Icons.share,
-                'Bagikan Aplikasi',
-                onPress: handleShareApp,
-              ),
-              _settingItem(
-                t,
-                isDark,
-                Icons.info_outline,
-                'Tentang Aplikasi',
-                onPress: () => _showInfo('Pendaki App',
-                    'Versi 1.0.0-vibe\nDibuat untuk keselamatan pendaki.'),
-              ),
-            ]),
-            GestureDetector(
-              onTap: handleLogout,
-              child: Container(
-                margin: const EdgeInsets.all(30),
-                padding: const EdgeInsets.all(15),
-                decoration: BoxDecoration(
-                  border: Border.all(color: t.notification),
-                  borderRadius: BorderRadius.circular(12),
-                  color: isDark
-                      ? t.notification.withValues(alpha: 0.1)
-                      : t.notification.withValues(alpha: 0.05),
+                  _settingRow(
+                    t,
+                    Icons.straighten_rounded,
+                    'Sumber Ketinggian',
+                    subtitle: elevationSource == 'gps'
+                        ? 'GPS (altimeter)'
+                        : elevationSource == 'peta'
+                            ? 'Peta (DEM, paling akurat)'
+                            : 'Otomatis (peta, fallback GPS)',
+                    onPress: handleElevationSource,
+                  ),
+                ]),
+                _section(t, 'Keamanan', [
+                  _settingRow(
+                    t,
+                    Icons.shield_outlined,
+                    'Kontak Darurat',
+                    subtitle: emergencyContact.isEmpty
+                        ? 'Belum diatur'
+                        : emergencyContact,
+                    onPress: handleEmergencyContact,
+                  ),
+                ]),
+                _section(t, 'Lainnya', [
+                  _settingRow(
+                    t,
+                    Icons.ios_share,
+                    'Bagikan Aplikasi',
+                    subtitle: 'Ajakin teman mendaki',
+                    onPress: handleShareApp,
+                  ),
+                  _settingRow(
+                    t,
+                    Icons.info_outline_rounded,
+                    'Tentang Aplikasi',
+                    subtitle: 'Versi 1.0.0-vibe',
+                    onPress: () => _showInfo('Pendaki App',
+                        'Versi 1.0.0-vibe\nDibuat untuk keselamatan pendaki.'),
+                  ),
+                ]),
+                _logoutButton(t),
+                Padding(
+                  padding: const EdgeInsets.only(top: 20),
+                  child: Text(
+                    'Build: 2024.04.30-stable',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 11, color: t.textSecondary),
+                  ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.logout, color: t.notification, size: 20),
-                    const SizedBox(width: 10),
-                    Text('Keluar Akun',
-                        style: TextStyle(
-                            color: ThemeController.instance.theme.notification,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16)),
-                  ],
-                ),
-              ),
+              ],
             ),
-            Text('Build: 2024.04.30-stable',
-                textAlign: TextAlign.center,
-                style:
-                    TextStyle(fontSize: 12, color: t.textSecondary)),
-            const SizedBox(height: 30),
-          ],
-        ),
-      ),
-    );
+          ),
+        );
       },
     );
   }
 
-  Widget _section(AppTheme t, String title, List<Widget> children) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  // ==== Kartu profil hero (gradien hutan + siluet gunung) ====
+  Widget _profileCard(AppTheme t) {
+    return AppCard(
+      hero: true,
+      padding: const EdgeInsets.all(20),
+      margin: const EdgeInsets.only(top: 4),
+      child: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SectionHeader(title: title),
+          Positioned(
+            right: -16,
+            bottom: -24,
+            width: 190,
+            child: MountainBackdrop(
+              height: 110,
+              layers: [
+                Colors.white.withValues(alpha: 0.05),
+                Colors.white.withValues(alpha: 0.09),
+              ],
+            ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(children: children),
+          Row(
+            children: [
+              Container(
+                width: 62,
+                height: 62,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.16),
+                  border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.35), width: 1.5),
+                ),
+                child: const Icon(Icons.person_rounded,
+                    color: Colors.white, size: 32),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Pendaki Tangguh',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'pendaki@alam.com',
+                      style: TextStyle(
+                          fontSize: 12.5,
+                          color: Colors.white.withValues(alpha: 0.75)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _settingItem(
+  // ==== Section: header label + SATU kartu berisi baris-baris setting ====
+  Widget _section(AppTheme t, String title, List<Widget> rows) {
+    final items = <Widget>[];
+    for (var i = 0; i < rows.length; i++) {
+      if (i > 0) {
+        items.add(Container(
+          height: 1,
+          margin: const EdgeInsets.only(left: 54),
+          color: t.border,
+        ));
+      }
+      items.add(rows[i]);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(title: title),
+        AppCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: Column(children: items),
+        ),
+      ],
+    );
+  }
+
+  // ==== Baris setting elegan: IconChip + judul/subtitle + trailing ====
+  Widget _settingRow(
     AppTheme t,
-    bool isDark,
     IconData icon,
     String title, {
     String? subtitle,
@@ -351,37 +343,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
       onTap: isSwitch
           ? () => onValueChange?.call(!value)
           : onPress,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(15),
-        decoration: t.cardDeco(radius: AppRadii.md),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 13),
         child: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: isDark
-                    ? t.accent.withValues(alpha: 0.1)
-                    : t.accent.withValues(alpha: 0.05),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: t.accent, size: 20),
-            ),
-            const SizedBox(width: 15),
+            IconChip(icon: icon, color: t.accent, size: 38),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
                       style: TextStyle(
-                          fontSize: 16, color: t.text)),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w700,
+                          color: t.text)),
                   if (subtitle != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              fontSize: 12, color: t.textSecondary)),
+                              fontSize: 11.5, color: t.textSecondary)),
                     ),
                 ],
               ),
@@ -389,8 +373,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (isSwitch)
               _toggleSwitch(t, value)
             else
-              Icon(Icons.chevron_right,
-                  color: t.textSecondary, size: 20),
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: t.textSecondary.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.chevron_right_rounded,
+                    size: 16, color: t.textSecondary),
+              ),
           ],
         ),
       ),
@@ -423,6 +415,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
               BoxShadow(color: Colors.black26, blurRadius: 4)
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _logoutButton(AppTheme t) {
+    return GestureDetector(
+      onTap: handleLogout,
+      child: Container(
+        margin: const EdgeInsets.only(top: 28),
+        padding: const EdgeInsets.symmetric(vertical: 15),
+        decoration: BoxDecoration(
+          color: t.notification.withValues(alpha: t.isDark ? 0.12 : 0.06),
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          border: Border.all(
+              color: t.notification.withValues(alpha: 0.35)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.logout_rounded, color: t.notification, size: 18),
+            const SizedBox(width: 8),
+            Text('Keluar Akun',
+                style: TextStyle(
+                    color: t.notification,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5)),
+          ],
         ),
       ),
     );

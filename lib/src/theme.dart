@@ -1,25 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Design system "Jejak" — outdoor editorial, bukan template AI generik.
-/// - Palet: hutan (primary), ember (accent), kertas hangat (background).
+/// Design system "Jejak" — outdoor editorial modern, high-tech.
+/// Referensi tema: dark charcoal + aksen NEON LIME (hijau limau menyala),
+/// bentuk pill/rounded besar, tipografi sans-serif tebal & minimal.
+/// - Palet: hutan (primary), neon lime (accent), charcoal (background).
 /// - Tipografi: angka display tebal (w800), label kapital renggang.
-/// - Bentuk: kartu radius 20, pill radius 999, bayangan sangat halus.
+/// - Bentuk: kartu radius besar, pill radius 999, bayangan sangat halus.
 /// - Semua layar memakai token di sini — ubah sekali, ikut semua.
 
 class AppColors {
   static const Color primary = Color(0xFF1F5433); // hutan
-  static const Color primaryDark = Color(0xFF14351F); // hutan dalam
-  static const Color accent = Color(0xFFE86A33); // ember
-  static const Color success = Color(0xFF2E9E5B);
+  static const Color primaryDark = Color(0xFF123020); // hutan dalam
+  static const Color accent = Color(0xFFBFF205); // neon limau (chartreuse)
+  static const Color accentDark = Color(0xFF5E8B00); // limau dalam (teks di mode terang)
+  static const Color success = Color(0xFF3FC24C);
   static const Color warning = Color(0xFFF5A524);
   static const Color notification = Color(0xFFE5484D);
 }
 
 class AppRadii {
   static const double sm = 12;
-  static const double md = 16;
-  static const double lg = 20;
+  static const double md = 18;
+  static const double lg = 24;
   static const double pill = 999;
 }
 
@@ -112,11 +115,11 @@ class AppTheme {
 }
 
 const AppTheme darkTheme = AppTheme(
-  background: Color(0xFF10130F),
-  card: Color(0xFF191D18),
-  text: Color(0xFFF2F4EF),
-  textSecondary: Color(0xFF9BA39B),
-  border: Color(0xFF272C26),
+  background: Color(0xFF090B08),
+  card: Color(0xFF12160E),
+  text: Color(0xFFF1F4EC),
+  textSecondary: Color(0xFF9AA39A),
+  border: Color(0xFF242A20),
   primary: AppColors.primary,
   primaryDark: AppColors.primaryDark,
   accent: AppColors.accent,
@@ -127,14 +130,14 @@ const AppTheme darkTheme = AppTheme(
 );
 
 const AppTheme lightTheme = AppTheme(
-  background: Color(0xFFF4F5F1),
+  background: Color(0xFFF3F5EF),
   card: Color(0xFFFFFFFF),
-  text: Color(0xFF161B17),
-  textSecondary: Color(0xFF6B726C),
-  border: Color(0xFFE2E5DE),
+  text: Color(0xFF14180F),
+  textSecondary: Color(0xFF6B7266),
+  border: Color(0xFFDEE2D6),
   primary: AppColors.primary,
   primaryDark: AppColors.primaryDark,
-  accent: AppColors.accent,
+  accent: AppColors.accentDark,
   success: AppColors.success,
   warning: AppColors.warning,
   notification: AppColors.notification,

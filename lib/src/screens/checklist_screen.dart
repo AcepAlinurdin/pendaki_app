@@ -104,6 +104,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
       body: Column(
         children: [
           AppCard(
+            margin: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

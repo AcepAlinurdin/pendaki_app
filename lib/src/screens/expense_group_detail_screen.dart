@@ -313,7 +313,7 @@ class _ExpenseGroupDetailScreenState extends State<ExpenseGroupDetailScreen> {
                             child: const Text('Tambah Entri',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    color: Colors.white,
+                                    color: Color(0xFF081207),
                                     fontWeight: FontWeight.bold)),
                           ),
                         ),

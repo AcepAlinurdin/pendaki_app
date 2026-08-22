@@ -25,8 +25,11 @@ class HikingCard extends StatelessWidget {
   final String pace;
   final String maxElev;
   final String duration;
+  final String? elevGain; // kenaikan elevasi (ELEV+), opsional
+  final String? avgSpeed; // kecepatan rata-rata, opsional
   final List<GpxPoint> points;
   final double routeSize;
+  final double aspectRatio; // 1 = kotak, 4/3, 16/9, 3/4 (portrait)
 
   const HikingCard({
     super.key,
@@ -38,9 +41,16 @@ class HikingCard extends StatelessWidget {
     required this.pace,
     required this.maxElev,
     required this.duration,
+    this.elevGain,
+    this.avgSpeed,
     required this.points,
     this.routeSize = 50,
+    this.aspectRatio = 1,
   });
+
+  /// Rasio lebar/tinggi >= 1.4 (mis. 16:9) → kartu pendek: overlay
+  /// statistik dipadatkan (font & jarak lebih kecil) supaya tidak overflow.
+  bool get _compact => aspectRatio >= 1.4;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +60,7 @@ class HikingCard extends StatelessWidget {
         width: double.infinity,
         constraints: const BoxConstraints(maxWidth: 380),
         child: AspectRatio(
-          aspectRatio: 1,
+          aspectRatio: aspectRatio,
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -64,7 +74,7 @@ class HikingCard extends StatelessWidget {
                     colors: [Colors.transparent, Color(0x99000000)],
                   ),
                 ),
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(_compact ? 12 : 20),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,25 +82,25 @@ class HikingCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'HIKING ADVENTURE',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: _compact ? 9 : 11,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 2,
                           ),
                         ),
                         Text(
                           date,
-                          style: const TextStyle(
-                            color: Color(0x80FFFFFF),
-                            fontSize: 8,
+                          style: TextStyle(
+                            color: const Color(0x80FFFFFF),
+                            fontSize: _compact ? 7 : 8,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 15),
+                    SizedBox(height: _compact ? 10 : 15),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -99,8 +109,12 @@ class HikingCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _stat('DISTANCE', distance),
-                              const SizedBox(height: 12),
+                              SizedBox(height: _compact ? 8 : 12),
                               _stat('AVG PACE', pace),
+                              if (elevGain != null) ...[
+                                SizedBox(height: _compact ? 8 : 12),
+                                _stat('ELEV GAIN', elevGain!),
+                              ],
                             ],
                           ),
                         ),
@@ -109,8 +123,12 @@ class HikingCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _stat('MAX ELEV', maxElev),
-                              const SizedBox(height: 12),
+                              SizedBox(height: _compact ? 8 : 12),
                               _stat('DURATION', duration),
+                              if (avgSpeed != null) ...[
+                                SizedBox(height: _compact ? 8 : 12),
+                                _stat('AVG SPEED', avgSpeed!),
+                              ],
                             ],
                           ),
                         ),
@@ -120,7 +138,7 @@ class HikingCard extends StatelessWidget {
                             child: RouteSilhouette(
                               points: points,
                               color: const Color(0xFFFF9500),
-                              size: routeSize,
+                              size: _compact ? 40 : routeSize,
                             ),
                           ),
                       ],
@@ -141,18 +159,18 @@ class HikingCard extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: Color(0x66FFFFFF),
-            fontSize: 8,
+          style: TextStyle(
+            color: const Color(0x66FFFFFF),
+            fontSize: _compact ? 7 : 8,
             fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             color: Colors.white,
-            fontSize: 22,
+            fontSize: _compact ? 16 : 22,
             fontWeight: FontWeight.bold,
           ),
         ),

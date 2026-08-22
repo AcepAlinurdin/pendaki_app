@@ -1,7 +1,7 @@
 [
  {
   "slug": "papua",
-  "name": "Puncak Jaya \\u2013 Carstensz Pyramid",
+  "name": "Puncak Jaya \u2013 Carstensz Pyramid",
   "lat": -4.07888,
   "lng": 137.15953,
   "elevation": 4884,
@@ -10,7 +10,7 @@
  },
  {
   "slug": "puncak-jaya",
-  "name": "Puncak Jaya \\u2013 Carstensz Pyramid",
+  "name": "Puncak Jaya \u2013 Carstensz Pyramid",
   "lat": -4.07888,
   "lng": 137.15953,
   "elevation": 4884,
@@ -19,7 +19,7 @@
  },
  {
   "slug": "puncak-mandala",
-  "name": "Puncak Mandala \\u2013 Aplim Apom",
+  "name": "Puncak Mandala \u2013 Aplim Apom",
   "lat": -4.70873,
   "lng": 140.28942,
   "elevation": 4758,
@@ -118,7 +118,7 @@
  },
  {
   "slug": "kobowre",
-  "name": "Pegunungan Weyland \\u2013 Kobowre",
+  "name": "Pegunungan Weyland \u2013 Kobowre",
   "lat": -3.8708,
   "lng": 135.8708,
   "elevation": 3750,
@@ -163,7 +163,7 @@
  },
  {
   "slug": "leuser",
-  "name": "Gunung Leuser \\u2013 Puncak Tanpa Nama",
+  "name": "Gunung Leuser \u2013 Puncak Tanpa Nama",
   "lat": 3.79758,
   "lng": 97.21928,
   "elevation": 3466,
@@ -172,7 +172,7 @@
  },
  {
   "slug": "rantemario",
-  "name": "Latimojong \\u2013 Bulu Rantemario",
+  "name": "Latimojong \u2013 Bulu Rantemario",
   "lat": -3.38513,
   "lng": 120.0243,
   "elevation": 3440,
@@ -190,7 +190,7 @@
  },
  {
   "slug": "sumbing",
-  "name": "Gunung Sumbing \\u2013 Puncak Rajawali",
+  "name": "Gunung Sumbing \u2013 Puncak Rajawali",
   "lat": -7.38343,
   "lng": 110.07121,
   "elevation": 3371,
@@ -217,7 +217,7 @@
  },
  {
   "slug": "raung",
-  "name": "Gunung Raung \\u2013 Puncak Sejati",
+  "name": "Gunung Raung \u2013 Puncak Sejati",
   "lat": -8.12558,
   "lng": 114.04666,
   "elevation": 3332,
@@ -289,7 +289,7 @@
  },
  {
   "slug": "merbabu",
-  "name": "Gunung Merbabu \\u2013 Puncak Triangulasi",
+  "name": "Gunung Merbabu \u2013 Puncak Triangulasi",
   "lat": -7.45422,
   "lng": 110.43968,
   "elevation": 3145,
@@ -361,7 +361,7 @@
  },
  {
   "slug": "binaiya",
-  "name": "Gunung Binaiya \\u2013 Puncak Siale",
+  "name": "Gunung Binaiya \u2013 Puncak Siale",
   "lat": -3.17333,
   "lng": 129.45557,
   "elevation": 3030,
@@ -370,7 +370,7 @@
  },
  {
   "slug": "maluku",
-  "name": "Gunung Binaiya \\u2013 Puncak Siale",
+  "name": "Gunung Binaiya \u2013 Puncak Siale",
   "lat": -3.17333,
   "lng": 129.45557,
   "elevation": 3030,
@@ -424,7 +424,7 @@
  },
  {
   "slug": "arfak",
-  "name": "Pegunungan Arfak \\u2013 Gunung Mebo",
+  "name": "Pegunungan Arfak \u2013 Gunung Mebo",
   "lat": -1.15633,
   "lng": 133.97956,
   "elevation": 2955,
@@ -469,7 +469,7 @@
  },
  {
   "slug": "marapi",
-  "name": "Gunung Marapi \\u2013 Puncak Garuda",
+  "name": "Gunung Marapi \u2013 Puncak Garuda",
   "lat": -0.38039,
   "lng": 100.47357,
   "elevation": 2891,
@@ -523,7 +523,7 @@
  },
  {
   "slug": "kandela",
-  "name": "Bulu Kandela \\/ Buyu Kondorung",
+  "name": "Bulu Kandela · Buyu Kondorung",
   "lat": -1.29914,
   "lng": 121.54292,
   "elevation": 2870,
@@ -541,7 +541,7 @@
  },
  {
   "slug": "kambuno",
-  "name": "Gunung Kambuno \\/ Lantangunta",
+  "name": "Gunung Kambuno · Lantangunta",
   "lat": -2.35468,
   "lng": 120.07109,
   "elevation": 2855,
@@ -604,7 +604,7 @@
  },
  {
   "slug": "peuet-sagoe",
-  "name": "Peuet Sagoe \\u2013 Gunung Kemiki",
+  "name": "Peuet Sagoe \u2013 Gunung Kemiki",
   "lat": 4.91508,
   "lng": 96.3288,
   "elevation": 2801,
@@ -613,7 +613,7 @@
  },
  {
   "slug": "bromo",
-  "name": "Gunung Bromo \\u2013 Gunung Penanjakan",
+  "name": "Gunung Bromo \u2013 Gunung Penanjakan",
   "lat": -7.903737765,
   "lng": 112.9521129,
   "elevation": 2782,
@@ -640,7 +640,7 @@
  },
  {
   "slug": "niefeb",
-  "name": "Niefeb \\/ Oranfebi",
+  "name": "Niefeb · Oranfebi",
   "lat": -1.12589,
   "lng": 133.54334,
   "elevation": 2726,
@@ -676,7 +676,7 @@
  },
  {
   "slug": "papandayan",
-  "name": "Gunung Papandayan \\u2013 Gunung Malang",
+  "name": "Gunung Papandayan \u2013 Gunung Malang",
   "lat": -7.32893,
   "lng": 107.71585,
   "elevation": 2675,
@@ -712,7 +712,7 @@
  },
  {
   "slug": "dieng",
-  "name": "Dieng Plateau \\u2013 Gunung Prau",
+  "name": "Dieng Plateau \u2013 Gunung Prau",
   "lat": -7.19716,
   "lng": 109.93217,
   "elevation": 2600,
@@ -811,7 +811,7 @@
  },
  {
   "slug": "daun",
-  "name": "Bukit Daun \\u2013 Gunung Hulu Palik",
+  "name": "Bukit Daun \u2013 Gunung Hulu Palik",
   "lat": -3.391989,
   "lng": 102.3425,
   "elevation": 2493,
@@ -820,7 +820,7 @@
  },
  {
   "slug": "tohkier",
-  "name": "Tohkier \\/ Kwoka",
+  "name": "Tohkier · Kwoka",
   "lat": -0.65416,
   "lng": 132.3134,
   "elevation": 2461,
@@ -883,7 +883,7 @@
  },
  {
   "slug": "osu-nondoto",
-  "name": "Osu Nando\\u2019oto",
+  "name": "Osu Nando\u2019oto",
   "lat": -3.38606,
   "lng": 121.55774,
   "elevation": 2421,
@@ -937,7 +937,7 @@
  },
  {
   "slug": "poco-ngandonalu",
-  "name": "Poco Ngandonalu \\/ Poco Pajung",
+  "name": "Poco Ngandonalu · Poco Pajung",
   "lat": -8.65171,
   "lng": 120.44799,
   "elevation": 2367,
@@ -946,7 +946,7 @@
  },
  {
   "slug": "malabar",
-  "name": "Gunung Malabar \\u2013 Puncak Besar",
+  "name": "Gunung Malabar \u2013 Puncak Besar",
   "lat": -7.1514397,
   "lng": 107.62513222,
   "elevation": 2343,
@@ -1072,7 +1072,7 @@
  },
  {
   "slug": "guntur",
-  "name": "Gunung Guntur \\u2013 Gunung Masigit",
+  "name": "Gunung Guntur \u2013 Gunung Masigit",
   "lat": -7.14263954,
   "lng": 107.8412575,
   "elevation": 2249,
@@ -1090,7 +1090,7 @@
  },
  {
   "slug": "galunggung",
-  "name": "Gunung Galunggung \\u2013 Gunung Beuticanar",
+  "name": "Gunung Galunggung \u2013 Gunung Beuticanar",
   "lat": -7.234457,
   "lng": 108.069087,
   "elevation": 2240,
@@ -1171,7 +1171,7 @@
  },
  {
   "slug": "sibayak",
-  "name": "Gunung Sibayak \\u2013 Gunung Pintau",
+  "name": "Gunung Sibayak \u2013 Gunung Pintau",
   "lat": 3.24736,
   "lng": 98.50061,
   "elevation": 2212,
@@ -1378,7 +1378,7 @@
  },
  {
   "slug": "ungaran",
-  "name": "Gunung Ungaran \\u2013 Puncak Botak",
+  "name": "Gunung Ungaran \u2013 Puncak Botak",
   "lat": -7.18724,
   "lng": 110.3445,
   "elevation": 2050,
@@ -1387,7 +1387,7 @@
  },
  {
   "slug": "cyclops",
-  "name": "Cyclops \\u2013 Gunung Dafonsoro",
+  "name": "Cyclops \u2013 Gunung Dafonsoro",
   "lat": -2.5067,
   "lng": 140.5255,
   "elevation": 2034,
@@ -1441,7 +1441,7 @@
  },
  {
   "slug": "curunumbeng",
-  "name": "Gunung Curunumbeng \\/ Poco Desu",
+  "name": "Gunung Curunumbeng · Poco Desu",
   "lat": -8.71725,
   "lng": 120.32712,
   "elevation": 1992,
@@ -1603,7 +1603,7 @@
  },
  {
   "slug": "besar",
-  "name": "Gunung Besar \\u2013 Halau-halau",
+  "name": "Gunung Besar \u2013 Halau-halau",
   "lat": -2.71055,
   "lng": 115.62599,
   "elevation": 1901,
@@ -1666,7 +1666,7 @@
  },
  {
   "slug": "nusa-tenggara-barat",
-  "name": "Olet Sangenges \\/ Puncak Ngengas",
+  "name": "Olet Sangenges · Puncak Ngengas",
   "lat": -8.58033,
   "lng": 117.12222,
   "elevation": 1871,
@@ -1675,7 +1675,7 @@
  },
  {
   "slug": "olet-sangenges",
-  "name": "Olet Sangenges \\/ Puncak Ngengas",
+  "name": "Olet Sangenges · Puncak Ngengas",
   "lat": -8.58033,
   "lng": 117.12222,
   "elevation": 1871,
@@ -1774,7 +1774,7 @@
  },
  {
   "slug": "sidole",
-  "name": "Gunung Sidole \\/ Bulu Sinio",
+  "name": "Gunung Sidole · Bulu Sinio",
   "lat": -0.54335,
   "lng": 119.95919,
   "elevation": 1785,
@@ -1837,7 +1837,7 @@
  },
  {
   "slug": "sawal",
-  "name": "Gunung Sawal \\u2013 Karantenan",
+  "name": "Gunung Sawal \u2013 Karantenan",
   "lat": -7.189202179,
   "lng": 108.2716727,
   "elevation": 1764,
@@ -2017,7 +2017,7 @@
  },
  {
   "slug": "lamongan",
-  "name": "Gunung Lamongan \\u2013 Gunung Tarub",
+  "name": "Gunung Lamongan \u2013 Gunung Tarub",
   "lat": -7.97542,
   "lng": 113.3463,
   "elevation": 1667,
@@ -2026,7 +2026,7 @@
  },
  {
   "slug": "fudi",
-  "name": "Gunung Fudi \\/ Bukit Gnowo",
+  "name": "Gunung Fudi · Bukit Gnowo",
   "lat": -3.36167,
   "lng": 133.86418,
   "elevation": 1663,
@@ -2116,7 +2116,7 @@
  },
  {
   "slug": "muria",
-  "name": "Gunung Muria \\u2013 Puncak Songolikur",
+  "name": "Gunung Muria \u2013 Puncak Songolikur",
   "lat": -6.616241,
   "lng": 110.890289,
   "elevation": 1610,
@@ -2188,7 +2188,7 @@
  },
  {
   "slug": "berumput",
-  "name": "Gunung Berumput \\u2013 Gunung Kanyi",
+  "name": "Gunung Berumput \u2013 Gunung Kanyi",
   "lat": 1.72075,
   "lng": 109.6686,
   "elevation": 1570,
@@ -2233,7 +2233,7 @@
  },
  {
   "slug": "tompotika",
-  "name": "Gunung Tompotika \\u2013 Bungkutnyo Seasea",
+  "name": "Gunung Tompotika \u2013 Bungkutnyo Seasea",
   "lat": -0.68089,
   "lng": 123.11115,
   "elevation": 1540,
@@ -2368,7 +2368,7 @@
  },
  {
   "slug": "merdai",
-  "name": "Gunung Merdai \\/ Gunung Bentuang",
+  "name": "Gunung Merdai · Gunung Bentuang",
   "lat": 0.877556,
   "lng": 110.250554,
   "elevation": 1421,
@@ -2377,7 +2377,7 @@
  },
  {
   "slug": "pulau-taliabu",
-  "name": "Pulau Taliabu \\u2013 Lida Godo",
+  "name": "Pulau Taliabu \u2013 Lida Godo",
   "lat": -1.79388,
   "lng": 124.72475,
   "elevation": 1415,
@@ -2476,7 +2476,7 @@
  },
  {
   "slug": "toplana",
-  "name": "Gunung Toplana \\/ Totaniwel",
+  "name": "Gunung Toplana · Totaniwel",
   "lat": -3.38354,
   "lng": 128.5,
   "elevation": 1334,
@@ -2629,7 +2629,7 @@
  },
  {
   "slug": "rogirogi",
-  "name": "Buku Rogirogi \\/ Bukit Uwatcain",
+  "name": "Buku Rogirogi · Bukit Uwatcain",
   "lat": -0.26598,
   "lng": 127.75694,
   "elevation": 1250,
@@ -2764,7 +2764,7 @@
  },
  {
   "slug": "buku-rica",
-  "name": "Buku Rica \\/ Buku Raroang",
+  "name": "Buku Rica · Buku Raroang",
   "lat": -0.49216,
   "lng": 127.61186,
   "elevation": 1155,
@@ -2773,7 +2773,7 @@
  },
  {
   "slug": "palung",
-  "name": "Gunung Palung \\u2013 Ponti",
+  "name": "Gunung Palung \u2013 Ponti",
   "lat": -1.23344399,
   "lng": 110.14479,
   "elevation": 1151,
@@ -2800,7 +2800,7 @@
  },
  {
   "slug": "kabawo-lambohogo",
-  "name": "Kabawo Lambohogo \\/ Wani",
+  "name": "Kabawo Lambohogo · Wani",
   "lat": -4.48664,
   "lng": 122.9699,
   "elevation": 1063,
@@ -2836,7 +2836,7 @@
  },
  {
   "slug": "salahutu",
-  "name": "Gunung Salahutu \\u2013 Gunung Simalopu",
+  "name": "Gunung Salahutu \u2013 Gunung Simalopu",
   "lat": -3.54568,
   "lng": 128.2558,
   "elevation": 1038,
@@ -2872,7 +2872,7 @@
  },
  {
   "slug": "tombia",
-  "name": "Gunung Tombia \\u2013 Puncak Satu Nappas",
+  "name": "Gunung Tombia \u2013 Puncak Satu Nappas",
   "lat": -1.365,
   "lng": 122.96,
   "elevation": 1031,
@@ -2917,7 +2917,7 @@
  },
  {
   "slug": "pura",
-  "name": "Pulau Pura \\u2013 Gunung Maru",
+  "name": "Pulau Pura \u2013 Gunung Maru",
   "lat": -8.30001,
   "lng": 124.35001,
   "elevation": 986,
@@ -3007,7 +3007,7 @@
  },
  {
   "slug": "pulau-besar",
-  "name": "Pulau Besar \\u2013 Wolong Ladauneng",
+  "name": "Pulau Besar \u2013 Wolong Ladauneng",
   "lat": -8.46278,
   "lng": 122.36976,
   "elevation": 913,
@@ -3052,7 +3052,7 @@
  },
  {
   "slug": "wurlali",
-  "name": "Wurlali \\/ Bur Laly",
+  "name": "Wurlali · Bur Laly",
   "lat": -7.12189,
   "lng": 128.67354,
   "elevation": 868,
@@ -3160,7 +3160,7 @@
  },
  {
   "slug": "maras",
-  "name": "Gunung Maras \\u2013 Bukit Buik",
+  "name": "Gunung Maras \u2013 Bukit Buik",
   "lat": -1.864228,
   "lng": 105.849178,
   "elevation": 705,
@@ -3187,7 +3187,7 @@
  },
  {
   "slug": "pulau-bawean",
-  "name": "Pulau Bawean \\u2013 Gunung Besar",
+  "name": "Pulau Bawean \u2013 Gunung Besar",
   "lat": -5.78967,
   "lng": 112.652905,
   "elevation": 655,
@@ -3223,7 +3223,7 @@
  },
  {
   "slug": "pulau-weh",
-  "name": "Pulau Weh \\u2013 Cot Kulam",
+  "name": "Pulau Weh \u2013 Cot Kulam",
   "lat": 5.81259,
   "lng": 95.28168,
   "elevation": 630,
@@ -3232,7 +3232,7 @@
  },
  {
   "slug": "mules",
-  "name": "Pulau Mules \\u2013 Poco Kepi",
+  "name": "Pulau Mules \u2013 Poco Kepi",
   "lat": -8.89743,
   "lng": 120.27021,
   "elevation": 549,

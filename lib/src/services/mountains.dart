@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Bersihkan nama gunung dari literal \u2013 (en-dash) yang salah
 /// escape di file JSON. Tampilkan sebagai en-dash proper.
@@ -38,10 +40,50 @@ class Mountain {
         pdf: json['pdf'] == true,
       );
 
+  Map<String, dynamic> toJson() => {
+        'slug': slug,
+        'name': name,
+        'lat': lat,
+        'lng': lng,
+        'elevation': elevation,
+        'region': region,
+        'pdf': pdf,
+      };
+
   /// Setengah ukuran kotak area download di sekitar puncak.
   /// Gunung biasa: ~6.7 km radius (hanya sekitar gunung itu saja).
   /// Gunung sangat tinggi (>= 3500 m, jalur panjang): ~11 km radius.
   double get bboxHalf => elevation >= 3500 ? 0.10 : 0.06;
+}
+
+/// Kunci prefs untuk menyimpan gunung yang terakhir dibuka petanya.
+const String _lastOpenedKey = 'last_opened_mountain';
+
+/// Notifier LIVE dari gunung peta terakhir dibuka. [MountainMapScreen]
+/// menulis saat map dibuka; [HomeScreen] mendengarkan (via listener)
+/// sehingga kartu mini-peta-nya langsung ter-update tanpa perlu reload tab.
+final ValueNotifier<Mountain?> lastOpenedMountainNotifier =
+    ValueNotifier<Mountain?>(null);
+
+/// Simpan gunung terakhir dibuka (dipanggil setiap kali peta gunung dibuka).
+Future<void> saveLastOpenedMountain(Mountain m) async {
+  lastOpenedMountainNotifier.value = m;
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_lastOpenedKey, jsonEncode(m.toJson()));
+  } catch (_) {}
+}
+
+/// Ambil gunung terakhir dibuka dari disk (dipakai saat cold start).
+Future<Mountain?> lastOpenedMountain() async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_lastOpenedKey);
+    if (raw == null) return null;
+    return Mountain.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  } catch (_) {
+    return null;
+  }
 }
 
 Future<List<Mountain>>? _cached;
