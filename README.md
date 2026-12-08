@@ -1,17 +1,29 @@
-# pendaki_app
+# ⛰️ Jejak — Aplikasi Pendaki Gunung
 
-A new Flutter project.
+Aplikasi mobile Flutter untuk pendaki gunung: peta topografi, pelacakan GPS, dan perekaman jejak pendakian.
 
-## Getting Started
+Aplikasi ini bernama **Jejak** (lihat `pubspec.yaml`).
 
-This project is a starting point for a Flutter application.
+## Fitur Utama
 
-A few resources to get you started if this is your first Flutter project:
+- **Peta topografi offline:** peta MapLibre/Leaflet dengan gaya topografi (`assets/map-style.json`, `assets/topo-style.json`) dan data gunung (`assets/mountains.json`).
+- **Pelacakan GPS:** pencatatan posisi dan rute pendakian, disimpan sebagai file GPX (contoh: `Gunung Gede-Pangrango.gpx`).
+- **Kompas dan sensor:** kompas digital dan pembacaan sensor perangkat.
+- **Catatan pendakian:** layar dan layanan untuk mengelola data pendakian (`lib/src/screens`, `lib/src/services`).
+- **Dokumen perencanaan:** PRD aplikasi pendakian tersedia di `PRD_Aplikasi_Pendakian_VibeCoding.md`, beserta riset di folder `riset/`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech Stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter 3.12, Dart
+- MapLibre GL, Leaflet (peta), Geolocator (GPS), flutter_compass, sensors_plus
+- Dio (HTTP), shared_preferences, path_provider
+- image_picker, file_selector, gal, screenshot, ffmpeg_kit
+
+## Cara Menjalankan
+
+```bash
+flutter pub get
+flutter run
+```
+
+Pilih emulator atau perangkat yang tersedia saat menjalankan `flutter run`.
